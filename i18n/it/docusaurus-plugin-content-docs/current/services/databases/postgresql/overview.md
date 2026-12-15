@@ -59,7 +59,8 @@ graph TD
 | Utenti, diritti per database (admin / sola lettura), rotazione della password | Sì |
 | Aggiornamento di versione, cambio di preset, aumento della dimensione del disco, modifica dell'accesso esterno | Sì |
 | Riavvio del cluster | Sì |
-| Modifica del numero di repliche dopo la creazione | No, [contatti il supporto](mailto:support@hidora.io) |
+| Modifica del numero di repliche di un cluster (da 2 a 8) | Sì |
+| Passaggio da uno standalone a un cluster, o viceversa, dopo la creazione | No, [contatti il supporto](mailto:support@hidora.io) |
 | Backup pianificati o su richiesta, ripristino (anche a un istante preciso) | Sì, scheda **Backups** (vedere [Backup](../../backups/overview.md)) |
 
 ---

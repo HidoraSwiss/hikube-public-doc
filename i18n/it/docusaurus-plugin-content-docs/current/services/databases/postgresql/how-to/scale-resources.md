@@ -21,9 +21,9 @@ Questa guida spiega come adattare un cluster PostgreSQL esistente dalla [console
 | **Preset** | Sì |
 | **Disk size (GB)** | Sì, solo in aumento |
 | **External access** | Sì |
-| **Number of replicas** | No, « The mode cannot be changed after creation ». Il modulo mostra il valore attuale (1, 2 o 3) |
+| **Number of replicas** | Da 2 a 8 per un cluster. Uno standalone (1 replica) lo resta: « The mode cannot be changed after creation » |
 
-Per cambiare il numero di repliche di un cluster esistente, [contatti il supporto](mailto:support@hidora.io).
+Per passare da uno standalone a un cluster, o viceversa, crei un nuovo cluster oppure [contatti il supporto](mailto:support@hidora.io).
 
 ## Preset disponibili
 
@@ -65,6 +65,7 @@ La pagina **Edit PostgreSQL cluster** mostra il riquadro **Cluster settings** e 
 - **Preset**: selezioni un preset superiore per aumentare la CPU e la memoria di ogni nodo.
 - **Disk size (GB)**: inserisca la nuova capacità, almeno pari alla dimensione attuale. Un valore inferiore mostra « The disk size cannot be reduced: N GB minimum. » e non viene salvato.
 - **PostgreSQL Version**: selezioni la versione di destinazione. Il modulo propone solo la versione attuale e le versioni superiori. Un aggiornamento di versione maggiore (ad esempio 17 → 18) avviene sul posto: l'istanza viene arrestata durante la migrazione dei dati.
+- **Number of replicas**: su un cluster, scelga da 2 a 8 nodi. Il campo è disattivato su uno standalone.
 - **External access**: attivi o disattivi l'esposizione sull'Internet pubblico.
 
 Quando cambia il preset o la versione, compare l'avviso « The cluster instances will restart »; per un cambio di versione, ricorda che una versione aggiornata non può più essere riportata indietro.

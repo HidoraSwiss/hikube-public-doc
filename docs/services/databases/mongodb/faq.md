@@ -17,7 +17,7 @@ L'assistant propose **6.0**, **7.0** et **8.0** (par défaut). Choisissez la plu
 - **3 (Haute disponibilité max)** : recommandé en production ; le cluster reste disponible si un membre tombe.
 - **5 (Très haute disponibilité)** : tolère la perte de deux membres.
 
-Le nombre de réplicas ne peut pas être modifié après la création.
+Un standalone ne peut pas devenir un replica set après la création ; un replica set peut compter de 2 à 8 réplicas.
 
 ### Quand activer le sharding ?
 
@@ -47,7 +47,7 @@ La **Préconfiguration (Preset)** fixe le CPU et la mémoire de chaque nœud. Le
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-La liste affichée par l'assistant fait foi. La préconfiguration ne peut pas être modifiée après la création.
+La liste affichée par l'assistant fait foi. La préconfiguration peut être changée après la création depuis **Modifier** ; les instances du cluster redémarrent (voir [Modifier les ressources d'un cluster](./how-to/scale-resources.md)).
 
 ### Où trouver l'adresse de connexion ?
 

@@ -63,7 +63,8 @@ graph TD
 | Benutzer und Zugriff pro Datenbank (Admin / nur Lesen), Passwortrotation | Ja |
 | Versions-Upgrade, Vergrößerung der Disk, Änderung des externen Zugriffs | Ja |
 | Neustart des Clusters | Ja |
-| Änderung des Presets oder der Anzahl der Replicas nach der Erstellung | Nein, [wenden Sie sich an den Support](mailto:support@hidora.io) |
+| Änderung des Presets und der Anzahl der Replicas eines Clusters (2 bis 8) | Ja |
+| Wechsel von einem Standalone zu einem Cluster oder umgekehrt nach der Erstellung | Nein, [wenden Sie sich an den Support](mailto:support@hidora.io) |
 | Geplante Backups oder Backups auf Abruf, Wiederherstellung | Ja, Registerkarte **Backups** (siehe [Backups](../../backups/overview.md)) |
 
 ---

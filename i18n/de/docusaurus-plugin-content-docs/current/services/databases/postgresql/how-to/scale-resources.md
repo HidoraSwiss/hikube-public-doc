@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Die Ressourcen eines Clusters ändern
 
-Diese Anleitung erklärt, wie Sie einen bestehenden PostgreSQL-Cluster in der [Hikube-Konsole](https://console.hikube.cloud) anpassen: Instanz-Preset (CPU und Arbeitsspeicher), Disk-Größe, Version und externer Zugriff.
+Diese Anleitung erklärt, wie Sie einen bestehenden PostgreSQL-Cluster in der [Hikube-Konsole](https://console.hikube.cloud) anpassen: Instanz-Preset (CPU und Arbeitsspeicher), Disk-Größe, Anzahl der Replicas, Version und externer Zugriff.
 
 ## Voraussetzungen
 
@@ -21,9 +21,9 @@ Diese Anleitung erklärt, wie Sie einen bestehenden PostgreSQL-Cluster in der [H
 | **Preset** | Ja |
 | **Disk size (GB)** | Ja, nur Vergrößerung |
 | **External access** | Ja |
-| **Number of replicas** | Nein, „The mode cannot be changed after creation“. Das Formular zeigt den aktuellen Wert an (1, 2 oder 3) |
+| **Number of replicas** | 2 bis 8 bei einem Cluster. Ein Standalone (1 Replica) bleibt einer: „The mode cannot be changed after creation“ |
 
-Um die Anzahl der Replicas eines bestehenden Clusters zu ändern, [wenden Sie sich an den Support](mailto:support@hidora.io).
+Um von einem Standalone zu einem Cluster zu wechseln oder umgekehrt, erstellen Sie einen neuen Cluster oder [wenden Sie sich an den Support](mailto:support@hidora.io).
 
 ## Verfügbare Presets
 
@@ -65,6 +65,7 @@ Die Seite **Edit PostgreSQL cluster** zeigt die Karte **Cluster settings** und d
 - **Preset**: Wählen Sie ein größeres Preset, um CPU und Arbeitsspeicher jedes Knotens zu erhöhen.
 - **Disk size (GB)**: Geben Sie die neue Kapazität ein, mindestens die aktuelle Größe. Ein kleinerer Wert zeigt „The disk size cannot be reduced: N GB minimum.“ an und wird nicht gespeichert.
 - **PostgreSQL Version**: Wählen Sie die Zielversion aus. Das Formular bietet nur die aktuelle Version und höhere Versionen an. Ein Major-Upgrade (zum Beispiel 17 → 18) erfolgt in-place: Die Instanz wird während der Datenmigration angehalten.
+- **Number of replicas**: Wählen Sie bei einem Cluster 2 bis 8 Knoten. Das Feld ist bei einem Standalone ausgegraut.
 - **External access**: Aktivieren oder deaktivieren Sie die Verfügbarkeit im öffentlichen Internet.
 
 Wenn Sie das Preset oder die Version ändern, erscheint die Warnung „The cluster instances will restart“; bei einer Versionsänderung weist sie darauf hin, dass eine aktualisierte Version nicht mehr herabgestuft werden kann.

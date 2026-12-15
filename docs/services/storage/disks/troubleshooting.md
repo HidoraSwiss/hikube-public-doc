@@ -75,6 +75,14 @@ description: "Résolvez les problèmes courants des disques Hikube : quota dépa
 
 ---
 
+### La VM ne démarre pas : « Copie de disque en cours »
+
+**Cause** : un disque de la VM est en cours de copie. La VM ne peut pas démarrer pendant la copie (code `20211` avec l'API).
+
+**Solution** : suivez la progression sur la page de la copie, puis démarrez la VM une fois la copie au statut **Prêt**. Voir [Copier un disque](./how-to/copy-disk.md).
+
+---
+
 ### La suppression du disque échoue
 
 **Cause** : une VM utilise encore le disque, ou le service est momentanément indisponible. La console affiche l'un de ces messages :

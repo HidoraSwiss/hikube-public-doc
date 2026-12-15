@@ -60,7 +60,8 @@ graph TD
 | Rotation du mot de passe | Oui |
 | Montée de version, changement de préconfiguration, augmentation de la taille du volume, modification de l'accès externe et de l'authentification | Oui |
 | Redémarrage du cluster | Oui |
-| Modification du nombre de réplicas après création | Non, [contactez le support](mailto:support@hidora.io) |
+| Modification du nombre de réplicas d'un cluster (2 à 8) | Oui |
+| Passage d'un standalone à un cluster, ou l'inverse, après création | Non, [contactez le support](mailto:support@hidora.io) |
 
 ---
 

@@ -39,7 +39,7 @@ The preset can be changed after creation from **Edit**. Defining custom CPU/memo
 - **2 (High Availability)**: a standby ready to take over if the primary fails.
 - **3 (Max High Availability)**: recommended for critical production.
 
-The number of replicas cannot be changed after creation; contact support if you need to change it.
+A standalone cannot become a cluster after creation; contact support if you need this. A cluster can have between 2 and 8 replicas, set from **Edit**.
 
 ### Where can I find the connection address?
 

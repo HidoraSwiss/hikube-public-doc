@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Come modificare le risorse di un cluster
 
-Questa guida spiega come adattare un cluster MariaDB esistente dalla [console Hikube](https://console.hikube.cloud): dimensione del disco, versione e accesso esterno.
+Questa guida spiega come adattare un cluster MariaDB esistente dalla [console Hikube](https://console.hikube.cloud): preset (CPU e memoria), dimensione del disco, numero di repliche, versione e accesso esterno.
 
 ## Prerequisiti
 
@@ -20,10 +20,10 @@ Questa guida spiega come adattare un cluster MariaDB esistente dalla [console Hi
 | **MariaDB Version** | Sì, solo verso una versione superiore |
 | **Disk size (GB)** | Sì, solo in aumento |
 | **External access** | Sì |
-| **Preset** | No, « The resources preset cannot be changed after creation » |
-| **Number of replicas** | No, « The mode cannot be changed after creation » |
+| **Preset** | Sì, le istanze si riavviano |
+| **Number of replicas** | Da 2 a 8 per un cluster. Uno standalone (1 replica) lo resta: « The mode cannot be changed after creation » |
 
-Per cambiare il preset (CPU e memoria) o il numero di repliche di un cluster esistente, [contatti il supporto](mailto:support@hidora.io).
+Per passare da uno standalone a un cluster, o viceversa, crei un nuovo cluster oppure [contatti il supporto](mailto:support@hidora.io).
 
 ## Passaggi
 
@@ -36,11 +36,13 @@ La pagina **Edit MariaDB cluster** mostra il riquadro **Cluster settings** e l'i
 
 ### 2. Adattare i parametri
 
+- **Preset**: scelga la nuova taglia (CPU e memoria di ogni nodo).
 - **Disk size (GB)**: inserisca la nuova capacità, almeno pari alla dimensione attuale. Un valore inferiore mostra « The disk size cannot be reduced: N GB minimum. » e non viene salvato.
 - **MariaDB Version**: selezioni la versione di destinazione. Il modulo propone solo la versione attuale e le versioni superiori: MariaDB non supporta il downgrade.
+- **Number of replicas**: su un cluster, scelga da 2 a 8 nodi. Il campo è disattivato su uno standalone.
 - **External access**: attivi o disattivi l'esposizione sull'Internet pubblico.
 
-Quando cambia la versione, compare l'avviso « The cluster instances will restart »: la modifica riavvia le istanze del cluster al salvataggio, e una versione aggiornata non può più essere riportata indietro. La pianifichi al di fuori dei periodi di forte attività.
+Quando cambia la versione o il preset, compare l'avviso « The cluster instances will restart »: la modifica riavvia le istanze del cluster al salvataggio. Una versione aggiornata non può più essere riportata indietro. La pianifichi al di fuori dei periodi di forte attività.
 
 ### 3. Salvare
 
@@ -62,7 +64,7 @@ GROUP BY table_schema;
 
 ## Verifica
 
-La pagina del cluster mostra i nuovi valori nei riquadri **MariaDB Version** e **Allocated Size**, e lo stato dell'**External Access** nel riquadro **Connection and network**.
+La pagina del cluster mostra i nuovi valori nei riquadri **MariaDB Version**, **Replicas**, **Allocated Size** e **Preset**, e lo stato dell'**External Access** nel riquadro **Connection and network**.
 
 ## Per approfondire
 

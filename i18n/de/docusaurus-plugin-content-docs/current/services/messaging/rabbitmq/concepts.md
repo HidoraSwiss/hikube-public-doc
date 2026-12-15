@@ -81,7 +81,7 @@ Das Feld **Number of replicas** des Assistenten bietet drei Werte an:
 | 5 | **5 (Ultra High Availability)** | Cluster mit 5 Knoten, toleriert den Verlust von zwei Knoten. |
 
 :::warning Modus bei der Erstellung festgelegt
-Der Modus (Standalone oder Cluster) und die Anzahl der Replicas können nach der Erstellung nicht mehr geändert werden: Die Konsole zeigt „The mode cannot be changed after creation“ an. Um den Modus zu wechseln, erstellen Sie einen neuen Cluster.
+Der Modus (Standalone oder Cluster) kann nach der Erstellung nicht mehr geändert werden: Bei einem Standalone zeigt die Konsole „The mode cannot be changed after creation“ an. Um den Modus zu wechseln, erstellen Sie einen neuen Cluster. Ein Cluster kann nach der Erstellung 2 bis 8 Replicas haben.
 :::
 
 ---
@@ -198,11 +198,11 @@ Das **Preset** legt die CPU- und Arbeitsspeicherressourcen jedes Knotens fest. D
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-Das Preset **kann nach der Erstellung nicht mehr geändert werden**.
+Das Preset kann nach der Erstellung geändert werden; die Instanzen des Clusters starten neu (siehe [Die Konfiguration eines Clusters ändern](./how-to/scale-resources.md)).
 
 Der Assistent wählt kein Preset vor: Wählen Sie eines aus, um fortzufahren. Jede Option zeigt ihre Ressourcen an, zum Beispiel „u1.medium — 1 CPU / 4Gi“. Kann die Liste nicht geladen werden, zeigt der Assistent „The preset list could not be loaded. Try again later or contact support.“ an.
 
-Ein Cluster, der mit einem früheren Preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` oder `2xlarge`) erstellt wurde, behält es und läuft wie bisher: Das Formular **Edit** zeigt es unverändert an und speichert es ohne Änderung. Da das Preset nach der Erstellung nicht geändert werden kann, [wenden Sie sich für diese Änderung an den Support](mailto:support@hidora.io). Wurden die Ressourcen eines Clusters abweichend von seinem Preset festgelegt, weist das Formular mit dem Vermerk „(override)“ darauf hin.
+Ein Cluster, der mit einem früheren Preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` oder `2xlarge`) erstellt wurde, behält es und läuft wie bisher: Das Formular **Edit** zeigt es unverändert an und speichert es ohne Änderung, solange Sie kein anderes wählen. Wurden die Ressourcen eines Clusters abweichend von seinem Preset festgelegt, weist das Formular mit dem Vermerk „(override)“ darauf hin.
 
 ---
 
@@ -212,7 +212,7 @@ Ein Cluster, der mit einem früheren Preset (`nano`, `micro`, `small`, `medium`,
 |-----------|--------|
 | Name des Clusters | 3 bis 16 Zeichen: Kleinbuchstaben, Ziffern und Bindestriche; beginnt mit einem Buchstaben, endet mit einem Buchstaben oder einer Ziffer |
 | Angebotene Versionen | 4.2, 4.1, 4.0, 3.13; nach der Erstellung nur Versions-Upgrade |
-| Replicas | 1, 3 oder 5 (bei der Erstellung festgelegt) |
+| Replicas | 1, 3 oder 5 bei der Erstellung; danach 2 bis 8 bei einem Cluster |
 | Name des VHosts | Kleinbuchstaben, Ziffern und Bindestriche; beginnt mit einem Buchstaben, endet mit einem Buchstaben oder einer Ziffer |
 | Benutzername | 3 bis 16 Zeichen: Kleinbuchstaben, Ziffern und Bindestriche; beginnt mit einem Buchstaben, endet mit einem Buchstaben oder einer Ziffer. Einige Namen, etwa `admin` oder `root`, sind reserviert |
 | Disk-Größe | 1 bis 4096 GB pro Knoten, im Rahmen der Speicher-Quota des Projekts; nur Vergrößerung möglich |

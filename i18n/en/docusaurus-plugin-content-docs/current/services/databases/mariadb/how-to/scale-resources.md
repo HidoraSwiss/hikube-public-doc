@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # How to scale a cluster's resources
 
-This guide explains how to adjust an existing MariaDB cluster from the [Hikube console](https://console.hikube.cloud): disk size, version and external access.
+This guide explains how to adjust an existing MariaDB cluster from the [Hikube console](https://console.hikube.cloud): preset (CPU and memory), disk size, number of replicas, version and external access.
 
 ## Prerequisites
 
@@ -20,10 +20,10 @@ This guide explains how to adjust an existing MariaDB cluster from the [Hikube c
 | **MariaDB Version** | Yes, to a higher version only |
 | **Disk size (GB)** | Yes, upwards only |
 | **External access** | Yes |
-| **Preset** | No, "The resources preset cannot be changed after creation" |
-| **Number of replicas** | No, "The mode cannot be changed after creation" |
+| **Preset** | Yes, the instances restart |
+| **Number of replicas** | From 2 to 8 for a cluster. A standalone (1 replica) stays so: "The mode cannot be changed after creation" |
 
-To change the preset (CPU and memory) or the number of replicas of an existing cluster, [contact support](mailto:support@hidora.io).
+To switch from a standalone to a cluster, or the reverse, create a new cluster or [contact support](mailto:support@hidora.io).
 
 ## Steps
 
@@ -36,11 +36,13 @@ The **Edit MariaDB cluster** page displays the **Cluster settings** card and the
 
 ### 2. Adjust the parameters
 
+- **Preset**: choose the new size (CPU and memory of each node).
 - **Disk size (GB)**: enter the new capacity, at least equal to the current size. A lower value displays "The disk size cannot be reduced: N GB minimum." and is not saved.
 - **MariaDB Version**: select the target version. The form only offers the current version and the higher versions: MariaDB does not support downgrades.
+- **Number of replicas**: on a cluster, choose from 2 to 8 nodes. The field is greyed out on a standalone.
 - **External access**: enable or disable exposure on the public Internet.
 
-When you change the version, the warning "The cluster instances will restart" is displayed: the change restarts the cluster instances as soon as you save, and an upgraded version cannot be downgraded. Plan it outside peak hours.
+When you change the version or the preset, the warning "The cluster instances will restart" is displayed: the change restarts the cluster instances as soon as you save. An upgraded version cannot be downgraded. Plan it outside peak hours.
 
 ### 3. Save
 
@@ -62,7 +64,7 @@ GROUP BY table_schema;
 
 ## Verification
 
-The cluster page shows the new values in the **MariaDB Version** and **Allocated Size** cards, and the **External Access** state in the **Connection and network** card.
+The cluster page shows the new values in the **MariaDB Version**, **Replicas**, **Allocated Size** and **Preset** cards, and the **External Access** state in the **Connection and network** card.
 
 ## Going further
 

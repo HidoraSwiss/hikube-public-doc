@@ -18,6 +18,7 @@ Gestisce i suoi dischi in modalità self-service dalla [console Hikube](https://
 ## Cosa permette di fare la console
 
 - **Creare un disco vuoto** (disco dati) o un **disco di sistema** a partire da un'immagine (immagine cloud del catalogo o immagine personalizzata ISO/QCOW2);
+- **Copiare un disco** del progetto in un nuovo disco (vedere [Copiare un disco](./how-to/copy-disk.md));
 - **Scegliere la replica** (**Asynchronous Replication** o **Synchronous Replication**) e attivare la **cifratura (LUKS)**;
 - **Seguire lo stato** di ogni disco, compreso l'avanzamento del download di un'immagine;
 - **Vedere a quale VM** è collegato un disco;

@@ -17,7 +17,7 @@ La procedura guidata propone **6.0**, **7.0** e **8.0** (predefinita). Per un nu
 - **3 (Max High Availability)**: consigliato in produzione; il cluster resta disponibile se un membro si guasta.
 - **5 (Ultra High Availability)**: tollera la perdita di due membri.
 
-Il numero di repliche non può essere modificato dopo la creazione.
+Uno standalone non può diventare un replica set dopo la creazione; un replica set può contare da 2 a 8 repliche.
 
 ### Quando attivare lo sharding?
 
@@ -47,7 +47,7 @@ Il **Preset** stabilisce la CPU e la memoria di ogni nodo. I preset riprendono l
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-Fa fede l'elenco mostrato dalla procedura guidata. Il preset non può essere modificato dopo la creazione.
+Fa fede l'elenco mostrato dalla procedura guidata. Il preset può essere cambiato dopo la creazione da **Edit**; le istanze del cluster si riavviano (vedere [Modificare le risorse di un cluster](./how-to/scale-resources.md)).
 
 ### Dove si trova l'indirizzo di connessione?
 

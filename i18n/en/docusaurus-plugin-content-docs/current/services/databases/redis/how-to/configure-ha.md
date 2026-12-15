@@ -13,7 +13,7 @@ This guide explains how to create a highly available Redis cluster from the [Hik
 - Knowledge of Redis basics (see the [quick start](../quick-start.md))
 
 :::warning
-High availability is decided **at creation**: the number of replicas cannot be changed afterwards. To convert an existing cluster, [contact support](mailto:support@hidora.io) or create a new cluster.
+High availability is decided **at creation**: a standalone (1 replica) cannot become a cluster afterwards. To convert an existing standalone, [contact support](mailto:support@hidora.io) or create a new cluster.
 :::
 
 ## Steps

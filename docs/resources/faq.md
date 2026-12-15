@@ -100,7 +100,7 @@ Voir : [Concepts clés - Quotas](../getting-started/concepts.md#quotas)
 
 ## 10. Comment fonctionne la haute disponibilité des bases de données ?
 
-Avec plusieurs réplicas, chaque service managé bascule automatiquement sur un réplica sain en cas de panne de l'instance principale. Le nombre de réplicas se choisit à la création.
+Avec plusieurs réplicas, chaque service managé bascule automatiquement sur un réplica sain en cas de panne de l'instance principale. Le mode, standalone ou cluster, se choisit à la création.
 
 Voir : [PostgreSQL - Concepts](../services/databases/postgresql/concepts.md), [Redis - Concepts](../services/databases/redis/concepts.md)
 

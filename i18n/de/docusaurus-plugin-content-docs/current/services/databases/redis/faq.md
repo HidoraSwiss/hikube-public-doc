@@ -17,7 +17,7 @@ Redis auf Hikube wird für die Hochverfügbarkeit in einer **Redis-Sentinel**-Ar
 - Der Host aus dem Bereich **Internal** folgt ebenso wie die Adresse aus dem Bereich **External** dem Master: Nach einem Failover zeigt er automatisch auf den neuen Master, ohne dass sich die Adresse ändert.
 
 :::tip
-Wählen Sie für die Produktion bei der Erstellung mindestens 3 Replicas: Diese Anzahl kann danach nicht mehr geändert werden.
+Wählen Sie für die Produktion bei der Erstellung mindestens 3 Replicas: Ein Standalone kann danach nicht mehr zu einem Cluster werden.
 :::
 
 ### Welche Presets sind verfügbar?
@@ -69,7 +69,7 @@ Das Aktivieren oder Deaktivieren der Authentifizierung auf einem bestehenden Clu
 ### Wie skaliere ich Redis?
 
 - **Vertikal**: Ändern Sie das **Preset** und die **Volume Size (GB)** über **Edit**. Siehe [Ressourcen ändern](./how-to/scale-resources.md).
-- **Horizontal**: Die Anzahl der Replicas wird bei der Erstellung festgelegt. Um sie zu ändern, [wenden Sie sich an den Support](mailto:support@hidora.io).
+- **Horizontal**: Ein Cluster kann 2 bis 8 Replicas haben, einstellbar über **Edit**. Ein Standalone bleibt einer; um den Modus zu ändern, [wenden Sie sich an den Support](mailto:support@hidora.io).
 
 ### Wie verbinde ich mich mit Redis?
 

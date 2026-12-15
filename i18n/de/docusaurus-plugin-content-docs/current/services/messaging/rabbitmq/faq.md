@@ -49,7 +49,7 @@ AMQP-Clients verbinden sich über den Port **5672** mit einer der Adressen aus d
 
 ### Kann ich die Anzahl der Replicas oder das Preset nach der Erstellung ändern?
 
-Nein. Die **Number of replicas** (und damit der Standalone- oder Cluster-Modus) und das **Preset** werden bei der Erstellung festgelegt. Version (auf eine höhere Version), Disk-Größe (nur Vergrößerung) und externer Zugriff bleiben änderbar. Siehe [Die Konfiguration eines Clusters ändern](./how-to/scale-resources.md).
+Ja. Das **Preset** wird über **Edit** geändert und startet die Instanzen neu. Die **Number of replicas** eines Clusters kann zwischen 2 und 8 liegen; nur der Modus (Standalone oder Cluster) wird bei der Erstellung festgelegt. Version (auf eine höhere Version), Disk-Größe (nur Vergrößerung) und externer Zugriff sind ebenfalls änderbar. Siehe [Die Konfiguration eines Clusters ändern](./how-to/scale-resources.md).
 
 ### Ich habe das Passwort eines Benutzers verloren. Wie kann ich es wiederherstellen?
 

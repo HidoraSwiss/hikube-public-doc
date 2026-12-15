@@ -17,7 +17,7 @@ Redis su Hikube è distribuito in architettura **Redis Sentinel** per l'alta dis
 - L'host della zona **Internal**, come l'indirizzo della zona **External**, segue il master: dopo una commutazione, punta automaticamente al nuovo master, senza cambio di indirizzo.
 
 :::tip
-In produzione, scelga almeno 3 repliche alla creazione: questo numero non potrà più essere modificato in seguito.
+In produzione, scelga almeno 3 repliche alla creazione: uno standalone non può poi diventare un cluster.
 :::
 
 ### Quali preset sono disponibili?
@@ -69,7 +69,7 @@ L'attivazione o la disattivazione dell'autenticazione su un cluster esistente, c
 ### Come scalare Redis?
 
 - **Verticalmente**: cambi il **Preset** e la **Volume Size (GB)** tramite **Edit**. Si veda [Modificare le risorse](./how-to/scale-resources.md).
-- **Orizzontalmente**: il numero di repliche è fissato alla creazione. Per modificarlo, [contatti il supporto](mailto:support@hidora.io).
+- **Orizzontalmente**: un cluster può contare da 2 a 8 repliche da **Edit**. Uno standalone lo resta; per cambiare modalità, [contatti il supporto](mailto:support@hidora.io).
 
 ### Come connettersi a Redis?
 

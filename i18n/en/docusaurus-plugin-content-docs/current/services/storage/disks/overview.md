@@ -18,6 +18,7 @@ You manage your disks self-service from the [Hikube console](https://console.hik
 ## What the console lets you do
 
 - **Create an empty disk** (data disk) or a **system disk** from an image (cloud image from the catalog or custom ISO/QCOW2 image);
+- **Copy a disk** of the project into a new disk (see [Copy a disk](./how-to/copy-disk.md));
 - **Choose the replication** (**Asynchronous Replication** or **Synchronous Replication**) and enable **encryption (LUKS)**;
 - **Track the status** of each disk, including the download progress of an image;
 - **See which VM** a disk is attached to;

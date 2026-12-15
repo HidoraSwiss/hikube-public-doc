@@ -89,7 +89,7 @@ Il failover automatico funziona a partire da **2 repliche**: vengono sempre dist
 :::
 
 :::warning
-Il numero di repliche non può essere modificato dopo la creazione («The mode cannot be changed after creation»). Per cambiarlo, [contatti il supporto](mailto:support@hidora.io).
+Uno standalone (1 replica) non può diventare un cluster dopo la creazione, né viceversa («The mode cannot be changed after creation»). Un cluster può contare da 2 a 8 repliche: vedere [Modificare le risorse di un cluster](./how-to/scale-resources.md).
 :::
 
 ---

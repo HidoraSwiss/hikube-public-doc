@@ -99,7 +99,7 @@ curl -sS -X POST "$HIKUBE_API/disk/v1alpha1/projects/$PROJECT_ID/disks" \
 - `asyncReplication` : `true` correspond à **Réplication Asynchrone** ; sans ce champ, la réplication est synchrone ;
 - `encrypted` : chiffrement du disque, non modifiable après la création.
 
-Pour créer le disque à partir d'une image, ajoutez `"data": {"image": {"name": "<image>"}}` ; `GET /instance/v1alpha1/cloud-images` renvoie la liste des images.
+Pour créer le disque à partir d'une image, ajoutez `"data": {"image": {"name": "<image>"}}` ; `GET /instance/v1alpha1/cloud-images` renvoie la liste des images. Pour copier un disque du projet, voir [Copier un disque](./how-to/copy-disk.md).
 
 La réponse décrit le disque créé, avec son `id` et son `status`.
 
@@ -128,7 +128,7 @@ curl -sS "$HIKUBE_API/disk/v1alpha1/projects/$PROJECT_ID/disks/data01" \
   -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{name, size, status, attachedTo}'
 ```
 
-**Résultat attendu :** `status` passe de `provisioning` à `ready`, et `attachedTo` est vide. Les autres valeurs possibles sont `downloading` (image en cours de copie, avec `downloadProgress` de 0 à 100), `in_use` (disque attaché à une VM) et `error`.
+**Résultat attendu :** `status` passe de `provisioning` à `ready`, et `attachedTo` est vide. Les autres valeurs possibles sont `downloading` (image ou disque en cours de copie, avec `downloadProgress` de 0 à 100), `in_use` (disque attaché à une VM) et `error`.
 
 </TabItem>
 </Tabs>

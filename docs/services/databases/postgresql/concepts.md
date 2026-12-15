@@ -84,7 +84,7 @@ Le nombre de réplicas se choisit à la création, dans le champ **Nombre de ré
 | **3 (Haute disponibilité max)** | Production critique |
 
 :::warning
-Le nombre de réplicas ne peut pas être modifié après la création (« Le mode ne peut pas être modifié après création »). Choisissez-le en fonction de votre besoin de disponibilité. Pour le changer, [contactez le support](mailto:support@hidora.io).
+Un standalone (1 réplica) ne peut pas devenir un cluster après la création, ni l'inverse (« Le mode ne peut pas être modifié après création ») : choisissez le mode en fonction de votre besoin de disponibilité. Un cluster peut compter de 2 à 8 réplicas (voir [Modifier les ressources d'un cluster](./how-to/scale-resources.md)).
 :::
 
 La réplication synchrone (quorum) n'est pas proposée dans la console ; contactez le support.

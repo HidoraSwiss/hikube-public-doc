@@ -63,7 +63,7 @@ Geben Sie den **Cluster Name** ein (standardmäßig wird ein zufälliger Name vo
 Das Banner oben im Assistenten zeigt die **Estimated cost** und die Auswirkung auf die Quotas des Projekts an.
 
 :::warning
-Die **Number of replicas** kann nach der Erstellung nicht mehr geändert werden. Wählen Sie für die Produktion direkt **2 (High Availability)** oder **3 (Max High Availability)**.
+Ein Standalone (1 Replica) kann nach der Erstellung nicht mehr zu einem Cluster werden. Wählen Sie für die Produktion direkt **2 (High Availability)** oder **3 (Max High Availability)**.
 :::
 
 :::note

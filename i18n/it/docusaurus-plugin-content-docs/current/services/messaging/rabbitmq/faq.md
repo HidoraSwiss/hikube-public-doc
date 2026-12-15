@@ -49,7 +49,7 @@ I client AMQP si connettono sulla porta **5672**, a uno degli indirizzi della se
 
 ### È possibile cambiare il numero di repliche o il preset dopo la creazione?
 
-No. Il **Number of replicas** (e quindi la modalità standalone o cluster) e il **Preset** sono fissati alla creazione. La versione (verso una versione superiore), la dimensione del disco (in aumento) e l'accesso esterno restano modificabili. Consulti [Modificare la configurazione di un cluster](./how-to/scale-resources.md).
+Sì. Il **Preset** si cambia da **Edit** e riavvia le istanze. Il **Number of replicas** di un cluster può andare da 2 a 8; solo la modalità (standalone o cluster) è fissata alla creazione. Anche la versione (verso una versione superiore), la dimensione del disco (in aumento) e l'accesso esterno sono modificabili. Consulti [Modificare la configurazione di un cluster](./how-to/scale-resources.md).
 
 ### Ho perso la password di un utente. Come posso recuperarla?
 

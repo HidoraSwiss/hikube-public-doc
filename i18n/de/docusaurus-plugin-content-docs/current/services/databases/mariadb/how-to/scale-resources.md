@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Die Ressourcen eines Clusters ändern
 
-Diese Anleitung erklärt, wie Sie einen bestehenden MariaDB-Cluster in der [Hikube-Konsole](https://console.hikube.cloud) anpassen: Disk-Größe, Version und externer Zugriff.
+Diese Anleitung erklärt, wie Sie einen bestehenden MariaDB-Cluster in der [Hikube-Konsole](https://console.hikube.cloud) anpassen: Preset (CPU und Arbeitsspeicher), Disk-Größe, Anzahl der Replicas, Version und externer Zugriff.
 
 ## Voraussetzungen
 
@@ -20,10 +20,10 @@ Diese Anleitung erklärt, wie Sie einen bestehenden MariaDB-Cluster in der [Hiku
 | **MariaDB Version** | Ja, nur auf eine höhere Version |
 | **Disk size (GB)** | Ja, nur Vergrößerung |
 | **External access** | Ja |
-| **Preset** | Nein, „The resources preset cannot be changed after creation“ |
-| **Number of replicas** | Nein, „The mode cannot be changed after creation“ |
+| **Preset** | Ja, die Instanzen starten neu |
+| **Number of replicas** | 2 bis 8 bei einem Cluster. Ein Standalone (1 Replica) bleibt einer: „The mode cannot be changed after creation“ |
 
-Um das Preset (CPU und Arbeitsspeicher) oder die Anzahl der Replicas eines bestehenden Clusters zu ändern, [wenden Sie sich an den Support](mailto:support@hidora.io).
+Um von einem Standalone zu einem Cluster zu wechseln oder umgekehrt, erstellen Sie einen neuen Cluster oder [wenden Sie sich an den Support](mailto:support@hidora.io).
 
 ## Schritte
 
@@ -36,11 +36,13 @@ Die Seite **Edit MariaDB cluster** zeigt die Karte **Cluster settings** und die 
 
 ### 2. Die Parameter anpassen
 
+- **Preset**: Wählen Sie die neue Größe (CPU und Arbeitsspeicher jedes Knotens).
 - **Disk size (GB)**: Geben Sie die neue Kapazität ein, mindestens die aktuelle Größe. Ein kleinerer Wert zeigt „The disk size cannot be reduced: N GB minimum.“ an und wird nicht gespeichert.
 - **MariaDB Version**: Wählen Sie die Zielversion aus. Das Formular bietet nur die aktuelle Version und höhere Versionen an: MariaDB unterstützt kein Downgrade.
+- **Number of replicas**: Wählen Sie bei einem Cluster 2 bis 8 Knoten. Das Feld ist bei einem Standalone ausgegraut.
 - **External access**: Aktivieren oder deaktivieren Sie die Verfügbarkeit im öffentlichen Internet.
 
-Wenn Sie die Version ändern, erscheint die Warnung „The cluster instances will restart“: Die Änderung startet die Instanzen des Clusters beim Speichern neu, und eine aktualisierte Version kann nicht mehr herabgestuft werden. Planen Sie sie außerhalb von Spitzenlastzeiten.
+Wenn Sie die Version oder das Preset ändern, erscheint die Warnung „The cluster instances will restart“: Die Änderung startet die Instanzen des Clusters beim Speichern neu. Eine aktualisierte Version kann nicht mehr herabgestuft werden. Planen Sie sie außerhalb von Spitzenlastzeiten.
 
 ### 3. Speichern
 
@@ -62,7 +64,7 @@ GROUP BY table_schema;
 
 ## Überprüfung
 
-Die Seite des Clusters zeigt die neuen Werte in den Karten **MariaDB Version** und **Allocated Size** an, und den Status des **External Access** in der Karte **Connection and network**.
+Die Seite des Clusters zeigt die neuen Werte in den Karten **MariaDB Version**, **Replicas**, **Allocated Size** und **Preset** an, und den Status des **External Access** in der Karte **Connection and network**.
 
 ## Weiterführende Informationen
 

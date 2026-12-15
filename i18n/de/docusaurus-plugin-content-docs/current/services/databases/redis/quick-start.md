@@ -60,7 +60,7 @@ Geben Sie den **Cluster Name** ein, zum Beispiel `demo-cache` (3 bis 16 Zeichen:
 Das Banner oben im Assistenten zeigt die **Estimated Cost** und die Auswirkung auf die Quotas des Projekts an. Diese Auswirkung zählt auch die drei Sentinels des Clusters in der Größe des Presets. Klicken Sie auf **Next**.
 
 :::warning
-Die **Number of replicas** kann nach der Erstellung nicht mehr geändert werden.
+Ein Standalone (1 Replica) kann nach der Erstellung nicht mehr zu einem Cluster werden.
 :::
 
 ### Summary

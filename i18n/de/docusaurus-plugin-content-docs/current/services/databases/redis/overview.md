@@ -60,7 +60,8 @@ graph TD
 | Passwortrotation | Ja |
 | Versions-Upgrade, Änderung des Presets, Vergrößerung des Volumes, Änderung des externen Zugriffs und der Authentifizierung | Ja |
 | Neustart des Clusters | Ja |
-| Änderung der Anzahl der Replicas nach der Erstellung | Nein, [wenden Sie sich an den Support](mailto:support@hidora.io) |
+| Änderung der Anzahl der Replicas eines Clusters (2 bis 8) | Ja |
+| Wechsel von einem Standalone zu einem Cluster oder umgekehrt nach der Erstellung | Nein, [wenden Sie sich an den Support](mailto:support@hidora.io) |
 
 ---
 

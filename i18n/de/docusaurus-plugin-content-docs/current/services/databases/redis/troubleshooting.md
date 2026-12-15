@@ -91,4 +91,4 @@ Siehe [Einen Cluster neu starten](./how-to/restart-cluster.md).
 
 **Ursache**: Der Cluster hat nur eine Replica; es kann keine Replica zum Master befördert werden.
 
-**Lösung**: Die Anzahl der Replicas kann nach der Erstellung nicht geändert werden. Erstellen Sie einen neuen Cluster mit mindestens 2 Replicas (3 in der Produktion) und migrieren Sie Ihre Daten, oder [wenden Sie sich an den Support](mailto:support@hidora.io). Siehe [Hochverfügbarkeit konfigurieren](./how-to/configure-ha.md).
+**Lösung**: Ein Standalone kann nach der Erstellung nicht mehr zu einem Cluster werden. Erstellen Sie einen neuen Cluster mit mindestens 2 Replicas (3 in der Produktion) und migrieren Sie Ihre Daten, oder [wenden Sie sich an den Support](mailto:support@hidora.io). Siehe [Hochverfügbarkeit konfigurieren](./how-to/configure-ha.md).

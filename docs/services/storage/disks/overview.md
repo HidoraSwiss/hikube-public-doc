@@ -18,6 +18,7 @@ Vous gérez vos disques en libre-service depuis la [console Hikube](https://cons
 ## Ce que la console vous permet de faire
 
 - **Créer un disque vide** (disque de données) ou un **disque système** à partir d'une image (image cloud du catalogue ou image personnalisée ISO/QCOW2) ;
+- **Copier un disque** du projet dans un nouveau disque (voir [Copier un disque](./how-to/copy-disk.md)) ;
 - **Choisir la réplication** (**Réplication Asynchrone** ou **Réplication Synchrone**) et activer le **chiffrement (LUKS)** ;
 - **Suivre l'état** de chaque disque, y compris la progression du téléchargement d'une image ;
 - **Voir à quelle VM** un disque est attaché ;

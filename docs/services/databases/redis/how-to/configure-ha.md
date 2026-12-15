@@ -13,7 +13,7 @@ Ce guide explique comment créer un cluster Redis hautement disponible depuis la
 - Connaissance des bases de Redis (voir le [démarrage rapide](../quick-start.md))
 
 :::warning
-La haute disponibilité se décide **à la création** : le nombre de réplicas ne peut plus être modifié ensuite. Pour transformer un cluster existant, [contactez le support](mailto:support@hidora.io) ou créez un nouveau cluster.
+La haute disponibilité se décide **à la création** : un standalone (1 réplica) ne peut pas devenir un cluster ensuite. Pour transformer un standalone existant, [contactez le support](mailto:support@hidora.io) ou créez un nouveau cluster.
 :::
 
 ## Étapes

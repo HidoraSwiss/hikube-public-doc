@@ -75,6 +75,14 @@ description: "Risolvere i problemi comuni dei dischi Hikube: quota superata, dim
 
 ---
 
+### La VM non si avvia: «Disk copy in progress»
+
+**Causa**: un disco della VM è in fase di copia. La VM non può avviarsi durante la copia (codice `20211` con l'API).
+
+**Soluzione**: segua l'avanzamento nella pagina della copia, poi avvii la VM una volta che la copia è nello stato **Ready**. Vedere [Copiare un disco](./how-to/copy-disk.md).
+
+---
+
 ### L'eliminazione del disco non riesce
 
 **Causa**: una VM usa ancora il disco, oppure il servizio è momentaneamente non disponibile. La console mostra uno di questi messaggi:

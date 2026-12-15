@@ -39,13 +39,11 @@ La **Préconfiguration (Preset)** fixe le CPU et la mémoire de chaque nœud. Le
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-:::warning
-La préconfiguration ne peut pas être modifiée après la création. Dimensionnez-la en conséquence, ou contactez le support pour la changer.
-:::
+La préconfiguration peut être changée après la création depuis **Modifier** ; les instances du cluster redémarrent (voir [Modifier les ressources d'un cluster](./how-to/scale-resources.md)).
 
 ### Comment fonctionne la réplication ?
 
-Le primary écrit ses modifications dans le binary log, que les réplicas rejouent. En cas de panne du primary, la plateforme promeut automatiquement un réplica. Choisissez **3 (Haute disponibilité max)** ou **5 (Très haute disponibilité)** réplicas à la création pour en bénéficier : ce nombre n'est plus modifiable ensuite.
+Le primary écrit ses modifications dans le binary log, que les réplicas rejouent. En cas de panne du primary, la plateforme promeut automatiquement un réplica. Choisissez **3 (Haute disponibilité max)** ou **5 (Très haute disponibilité)** réplicas à la création pour en bénéficier : un standalone ne peut pas devenir un cluster ensuite.
 
 ### Où trouver l'adresse de connexion ?
 

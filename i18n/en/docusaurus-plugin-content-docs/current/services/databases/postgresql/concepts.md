@@ -84,7 +84,7 @@ The number of replicas is chosen at creation, in the **Number of replicas** fiel
 | **3 (Max High Availability)** | Critical production |
 
 :::warning
-The number of replicas cannot be changed after creation ("The mode cannot be changed after creation"). Choose it according to your availability needs. To change it, [contact support](mailto:support@hidora.io).
+A standalone (1 replica) cannot become a cluster after creation, nor the reverse ("The mode cannot be changed after creation"): choose the mode according to your availability needs. A cluster can have between 2 and 8 replicas (see [Scale a cluster's resources](./how-to/scale-resources.md)).
 :::
 
 Synchronous replication (quorum) is not offered in the console; contact support.

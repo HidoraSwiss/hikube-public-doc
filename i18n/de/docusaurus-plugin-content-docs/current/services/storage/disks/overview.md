@@ -18,6 +18,7 @@ Sie verwalten Ihre Disks im Self-Service in der [Hikube-Konsole](https://console
 ## Was Sie in der Konsole tun können
 
 - **Eine leere Disk erstellen** (Daten-Disk) oder eine **System-Disk** aus einem Image (Cloud-Image aus dem Katalog oder eigenes ISO/QCOW2-Image);
+- **Eine Disk des Projekts** in eine neue Disk **kopieren** (siehe [Eine Disk kopieren](./how-to/copy-disk.md));
 - **Die Replikation wählen** (**Asynchronous Replication** oder **Synchronous Replication**) und die **Verschlüsselung (LUKS)** aktivieren;
 - **Den Zustand** jeder Disk **verfolgen**, einschließlich des Fortschritts beim Herunterladen eines Images;
 - **Sehen, an welche VM** eine Disk angebunden ist;

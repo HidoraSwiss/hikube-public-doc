@@ -91,4 +91,4 @@ Si veda [Riavviare un cluster](./how-to/restart-cluster.md).
 
 **Causa**: il cluster conta una sola replica; nessuna replica può essere promossa a master.
 
-**Soluzione**: il numero di repliche non può essere modificato dopo la creazione. Crei un nuovo cluster con almeno 2 repliche (3 in produzione) e migri i dati, oppure [contatti il supporto](mailto:support@hidora.io). Si veda [Configurare l'alta disponibilità](./how-to/configure-ha.md).
+**Soluzione**: uno standalone non può diventare un cluster dopo la creazione. Crei un nuovo cluster con almeno 2 repliche (3 in produzione) e migri i dati, oppure [contatti il supporto](mailto:support@hidora.io). Si veda [Configurare l'alta disponibilità](./how-to/configure-ha.md).

@@ -78,9 +78,9 @@ Saisissez le **Nom du cluster**, par exemple `demo-mariadb` (3 à 16 caractères
 | Champ | Valeur conseillée pour ce guide | Remarque |
 |-------|----------------------------------|----------|
 | **Version MariaDB** | `11.8` | Versions proposées : 10.6, 10.11, 11.4, 11.8 |
-| **Préconfiguration (Preset)** | `s1.small — 1 CPU / 2Gi` | Aucun preset n'est présélectionné ; non modifiable après création |
+| **Préconfiguration (Preset)** | `s1.small — 1 CPU / 2Gi` | Aucun preset n'est présélectionné ; modifiable ensuite, avec un redémarrage |
 | **Taille du disque (Go)** | `10` | Capacité de stockage par nœud |
-| **Nombre de réplicas** | `1 (Standalone)` | `3` ou `5` pour la haute disponibilité ; non modifiable après création |
+| **Nombre de réplicas** | `1 (Standalone)` | `3` ou `5` pour la haute disponibilité ; un standalone ne peut pas devenir un cluster ensuite |
 | **Accès externe** | Activé | Nécessaire pour vous connecter depuis votre poste |
 
 Le bandeau en haut de l'assistant affiche le **Coût estimé** et l'impact sur les quotas du projet.
@@ -127,7 +127,7 @@ curl -sS -X POST "$HIKUBE_API/mariadb/v1alpha1/projects/$PROJECT_ID/clusters" \
 | `version` | **Version MariaDB** | `v10.6`, `v10.11`, `v11.4` ou `v11.8` (préfixe `v`) |
 | `replicas` | **Nombre de réplicas** | `1` (standalone) ou `2` à `8` (cluster) ; le mode ne change plus après la création |
 | `size` | **Taille du disque (Go)** | 1 à 4096 |
-| `preset` | **Préconfiguration (Preset)** | Une préconfiguration de `GET /mariadb/v1alpha1/presets` (séries `u1`, `s1` et `m1`) ; non modifiable après la création |
+| `preset` | **Préconfiguration (Preset)** | Une préconfiguration de `GET /mariadb/v1alpha1/presets` (séries `u1`, `s1` et `m1`) ; modifiable ensuite, avec un redémarrage |
 | `external` | **Accès externe** | `true` pour exposer le cluster sur Internet |
 
 L'utilisateur est créé à l'étape 4, car son mot de passe n'est renvoyé que dans la réponse de création.

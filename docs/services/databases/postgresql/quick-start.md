@@ -90,7 +90,7 @@ Saisissez le **Nom du cluster** (un nom aléatoire est proposé par défaut), pa
 Le bandeau en haut de l'assistant affiche le **Coût estimé** et l'impact sur les quotas du projet.
 
 :::warning
-Le **Nombre de réplicas** ne peut plus être modifié après la création. Pour la production, choisissez directement **2 (Haute disponibilité)** ou **3 (Haute disponibilité max)**.
+Un standalone (1 réplica) ne peut pas devenir un cluster après la création. Pour la production, choisissez directement **2 (Haute disponibilité)** ou **3 (Haute disponibilité max)**.
 :::
 
 :::note

@@ -63,7 +63,7 @@ Inserisca il **Cluster Name** (per impostazione predefinita viene proposto un no
 Il banner nella parte superiore della procedura guidata mostra l'**Estimated cost** e l'impatto sulla quota del progetto.
 
 :::warning
-Il **Number of replicas** non può più essere modificato dopo la creazione. Per la produzione, scelga direttamente **2 (High Availability)** o **3 (Max High Availability)**.
+Uno standalone (1 replica) non può diventare un cluster dopo la creazione. Per la produzione, scelga direttamente **2 (High Availability)** o **3 (Max High Availability)**.
 :::
 
 :::note

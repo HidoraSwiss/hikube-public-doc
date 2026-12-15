@@ -25,9 +25,9 @@ Ce guide explique comment ajuster un cluster PostgreSQL existant depuis la [cons
 | **Préconfiguration (Preset)** | Oui |
 | **Taille du disque (Go)** | Oui, à la hausse uniquement |
 | **Accès externe** | Oui |
-| **Nombre de réplicas** | Non, « Le mode ne peut pas être modifié après création ». Le formulaire affiche la valeur actuelle (1, 2 ou 3) |
+| **Nombre de réplicas** | De 2 à 8 pour un cluster. Un standalone (1 réplica) le reste : « Le mode ne peut pas être modifié après création » |
 
-Pour changer le nombre de réplicas d'un cluster existant, [contactez le support](mailto:support@hidora.io).
+Pour passer d'un standalone à un cluster, ou l'inverse, créez un nouveau cluster ou [contactez le support](mailto:support@hidora.io).
 
 ## Presets disponibles
 
@@ -88,6 +88,7 @@ curl -sS "$HIKUBE_API/postgres/v1alpha1/projects/$PROJECT_ID/clusters/demopg" \
 - **Préconfiguration (Preset)** : sélectionnez un preset supérieur pour augmenter le CPU et la mémoire de chaque nœud.
 - **Taille du disque (Go)** : saisissez la nouvelle capacité, au moins égale à la taille actuelle. Une valeur inférieure affiche « La taille du disque ne peut pas être réduite : N Go minimum. » et n'est pas enregistrée.
 - **Version PostgreSQL** : sélectionnez la version cible. Le formulaire ne propose que la version actuelle et les versions supérieures. Une montée de version majeure (par exemple 17 → 18) se fait en place : l'instance est arrêtée pendant la migration des données.
+- **Nombre de réplicas** : sur un cluster, choisissez de 2 à 8 nœuds. Le champ est grisé sur un standalone.
 - **Accès externe** : activez ou désactivez l'exposition sur l'Internet public.
 
 Quand vous changez le preset ou la version, l'avertissement « Les instances du cluster vont redémarrer » s'affiche ; pour un changement de version, il rappelle qu'une version mise à niveau ne peut plus être abaissée.
@@ -102,7 +103,7 @@ La modification passe par `PATCH /postgres/v1alpha1/projects/{projectId}/cluster
 | `version` | `v15` à `v18` ; seule une montée de version est possible, comme dans la console : une version inférieure à la version actuelle est refusée (code `80203`) |
 | `size` | 1 à 4096 Go, au moins la taille actuelle : une taille inférieure est refusée (code `80204`) |
 | `preset` | Un preset de la liste ci-dessus |
-| `replicas` | Un passage entre standalone (`1`) et cluster (`2` à `8`) est refusé (`400`, code `80201`) |
+| `replicas` | `2` à `8` pour un cluster. Un passage entre standalone (`1`) et cluster est refusé (`400`, code `80201`) |
 | `external` | `true` ou `false` |
 | `quorum.minSyncReplicas`, `quorum.maxSyncReplicas` | Une borne peut être envoyée seule ; une fois appliquées, la borne basse ne doit pas dépasser la haute |
 | `config.maxConnections` | `0` revient à la valeur par défaut de PostgreSQL |

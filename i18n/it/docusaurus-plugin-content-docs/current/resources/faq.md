@@ -100,7 +100,7 @@ Vedere: [Concetti chiave - Quota](../getting-started/concepts.md#quota)
 
 ## 10. Come funziona l'alta disponibilità dei database?
 
-Con più repliche, ogni servizio gestito passa automaticamente a una replica integra in caso di guasto dell'istanza primaria. Il numero di repliche si sceglie alla creazione.
+Con più repliche, ogni servizio gestito passa automaticamente a una replica integra in caso di guasto dell'istanza primaria. La modalità, standalone o cluster, si sceglie alla creazione.
 
 Vedere: [PostgreSQL - Concetti](../services/databases/postgresql/concepts.md), [Redis - Concetti](../services/databases/redis/concepts.md)
 

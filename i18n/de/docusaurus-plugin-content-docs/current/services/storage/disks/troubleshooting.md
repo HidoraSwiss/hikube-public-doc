@@ -75,6 +75,14 @@ description: "Beheben Sie häufige Probleme mit Hikube-Disks: Quota überschritt
 
 ---
 
+### Die VM startet nicht: „Disk copy in progress“
+
+**Ursache**: Eine Disk der VM wird gerade kopiert. Die VM kann während der Kopie nicht starten (Code `20211` bei der API).
+
+**Lösung**: Verfolgen Sie den Fortschritt auf der Seite der Kopie und starten Sie die VM, sobald die Kopie den Status **Ready** hat. Siehe [Eine Disk kopieren](./how-to/copy-disk.md).
+
+---
+
 ### Das Löschen der Disk schlägt fehl
 
 **Ursache**: Eine VM verwendet die Disk noch, oder der Dienst ist vorübergehend nicht verfügbar. Die Konsole zeigt eine dieser Meldungen an:

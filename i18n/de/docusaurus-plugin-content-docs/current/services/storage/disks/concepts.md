@@ -14,9 +14,9 @@ Eine Hikube-Disk ist ein **persistentes Block-Volume**, das zu einem **Projekt**
 ```mermaid
 stateDiagram-v2
     [*] --> EnCreation: Create disk
-    EnCreation --> Telechargement: System-Disk (Image)
+    EnCreation --> Telechargement: System-Disk (Image) oder Kopie
     EnCreation --> Pret: leere Disk
-    Telechargement --> Pret: Image importiert
+    Telechargement --> Pret: Image importiert oder Kopie abgeschlossen
     Pret --> EnCoursUtilisation: an eine VM angebunden
     EnCoursUtilisation --> Pret: getrennt (oder VM gelöscht)
     Pret --> [*]: Delete
@@ -39,6 +39,7 @@ stateDiagram-v2
 | **Disk** | Persistentes Blockspeicher-Volume, verwaltet über das Menü **Infrastructure** → **Disks**. |
 | **Empty Disk** | Rohe Daten-Disk, die in der VM formatiert und eingehängt wird (in der Liste als **Data Disk** angezeigt). |
 | **System Disk** | Aus einem System-Image erstellte Disk, als Boot-Disk einer VM verwendbar. |
+| **Copy of a disk** | Neue Disk mit dem Inhalt einer Disk des Projekts, die unverändert bleibt. |
 | **Cloud-Image** | Betriebssystem-Image aus dem Hikube-Katalog, nach Betriebssystem und Version gewählt. |
 | **Custom image** | ISO- oder QCOW2-Image, importiert von einer HTTPS-URL, die Sie angeben. |
 | **Replikation** | Kopie der Daten der Disk auf mehrere Knoten, im synchronen oder asynchronen Modus. |
@@ -52,7 +53,7 @@ stateDiagram-v2
 | Status | Bedeutung |
 |--------|---------------|
 | **Creating** | Die Disk wird bereitgestellt |
-| **Downloading** | Das Image einer System-Disk wird importiert; der Fortschritt wird in Prozent angezeigt |
+| **Downloading** | Das Image einer System-Disk wird importiert, oder der Inhalt einer anderen Disk wird kopiert; der Fortschritt wird in Prozent angezeigt |
 | **Ready** | Die Disk ist bereitgestellt und an keine VM angebunden |
 | **In Use** | Die Disk ist an eine VM angebunden |
 | **Error** | Das Herunterladen des Images oder die Bereitstellung ist fehlgeschlagen |
@@ -62,12 +63,13 @@ stateDiagram-v2
 
 ## Quelle der Disk
 
-Der Schritt **Source** des Assistenten bietet zwei Möglichkeiten:
+Der Schritt **Source** des Assistenten bietet drei Möglichkeiten:
 
 - **Empty Disk**: „Raw storage space that can be formatted and mounted on a virtual machine.“
 - **System Disk**: „A disk containing a pre-installed operating system.“ Sie wählen dann ein Image unter **OS Image / Source**:
   - ein **Cloud-Image** aus dem Katalog (Betriebssystem, dann **Version**);
   - oder **Custom Image**: eine **Image URL (ISO/QCOW2)**. Die URL muss HTTPS verwenden; private oder lokale IP-Adressen werden abgelehnt.
+- **Copy of a disk**: „A new disk with the content of a disk of the project, which stays untouched.“ Siehe [Eine Disk kopieren](./how-to/copy-disk.md).
 
 :::note Mindestgröße je nach Image
 Eine System-Disk muss für Oracle Linux mindestens **40 GB** und für Windows Server mindestens **28 GB** groß sein; für die übrigen Images genügen 20 GB. Die Konsole hebt die Größe bei der Wahl des Images auf dieses Minimum an. Die geschätzten Kosten einer Windows-Disk enthalten die Windows-Lizenz.
@@ -91,7 +93,7 @@ Die **Asynchronous Replication** ist standardmäßig ausgewählt.
 Der Schalter **Disk Encryption** aktiviert die **LUKS**-Verschlüsselung der Daten im Ruhezustand. Eine verschlüsselte Disk ist in der Liste mit dem Badge **Encrypted** gekennzeichnet und verwendet einen eigenen Tarif.
 
 :::warning Bei der Erstellung festgelegte Optionen
-Quelle, Replikation und Verschlüsselung werden bei der Erstellung gewählt. Danach kann nur noch die **Größe** einer Disk geändert werden, und zwar nur nach oben.
+Quelle, Replikation und Verschlüsselung werden bei der Erstellung gewählt. Danach kann nur noch die **Größe** einer Disk geändert werden, und zwar nur nach oben. Um die Replikation zu ändern oder vorhandene Daten zu verschlüsseln, [kopieren Sie die Disk](./how-to/copy-disk.md) mit den gewünschten Optionen.
 :::
 
 ---
@@ -126,3 +128,4 @@ Der Assistent zeigt **Estimated Cost** an: den Tarif pro GB und Monat und die mo
 - [Schnellstart](./quick-start.md): eine Disk erstellen und in einer VM verwenden
 - [Eine Disk an eine VM anbinden](./how-to/attach-to-vm.md)
 - [System-Disk aus einem Image erstellen](./how-to/create-from-image.md)
+- [Eine Disk kopieren](./how-to/copy-disk.md)

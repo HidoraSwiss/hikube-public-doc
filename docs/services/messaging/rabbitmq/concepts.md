@@ -81,7 +81,7 @@ Le champ **Nombre de réplicas** de l'assistant propose trois valeurs :
 | 5 | **5 (Très haute disponibilité)** | Cluster de 5 nœuds, tolérant la perte de deux nœuds. |
 
 :::warning Mode fixé à la création
-Le mode (standalone ou cluster) et le nombre de réplicas ne peuvent pas être modifiés après la création : la console affiche « Le mode ne peut pas être modifié après création ». Pour changer de mode, créez un nouveau cluster.
+Le mode (standalone ou cluster) ne peut pas être modifié après la création : pour un standalone, la console affiche « Le mode ne peut pas être modifié après création ». Pour changer de mode, créez un nouveau cluster. Un cluster peut compter de 2 à 8 réplicas après sa création.
 :::
 
 ---
@@ -198,11 +198,11 @@ La **Préconfiguration (Preset)** fixe les ressources CPU et mémoire de chaque 
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-La préconfiguration **ne peut pas être modifiée après création**.
+La préconfiguration peut être changée après la création ; les instances du cluster redémarrent (voir [Modifier la configuration d'un cluster](./how-to/scale-resources.md)).
 
 L'assistant ne présélectionne aucun preset : choisissez-en un pour continuer. Chaque option indique ses ressources, par exemple « u1.medium — 1 CPU / 4Gi ». Si la liste ne peut pas être chargée, l'assistant affiche « La liste des presets n'a pas pu être chargée. Réessayez plus tard ou contactez le support. »
 
-Un cluster créé avec un ancien preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` ou `2xlarge`) le conserve et fonctionne comme avant : le formulaire **Modifier** l'affiche tel quel et l'enregistre sans changement. Le preset ne pouvant pas être modifié après la création, [contactez le support](mailto:support@hidora.io) pour ce changement. Si les ressources d'un cluster ont été fixées hors de son preset, le formulaire l'indique par la mention « (forcé) ».
+Un cluster créé avec un ancien preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` ou `2xlarge`) le conserve et fonctionne comme avant : le formulaire **Modifier** l'affiche tel quel et l'enregistre sans changement tant que vous n'en choisissez pas un autre. Si les ressources d'un cluster ont été fixées hors de son preset, le formulaire l'indique par la mention « (forcé) ».
 
 ---
 
@@ -212,7 +212,7 @@ Un cluster créé avec un ancien preset (`nano`, `micro`, `small`, `medium`, `la
 |-----------|--------|
 | Nom du cluster | 3 à 16 caractères : minuscules, chiffres et tirets ; commence par une lettre, se termine par une lettre ou un chiffre |
 | Versions proposées | 4.2, 4.1, 4.0, 3.13 ; montée de version uniquement après création |
-| Réplicas | 1, 3 ou 5 (fixé à la création) |
+| Réplicas | 1, 3 ou 5 à la création ; de 2 à 8 ensuite pour un cluster |
 | Nom du vhost | Minuscules, chiffres et tirets ; commence par une lettre, se termine par une lettre ou un chiffre |
 | Nom d'utilisateur | 3 à 16 caractères : minuscules, chiffres et tirets ; commence par une lettre, se termine par une lettre ou un chiffre. Certains noms, comme `admin` ou `root`, sont réservés |
 | Taille du disque | 1 à 4096 Go par nœud, dans la limite du quota de stockage du projet ; augmentation seulement |

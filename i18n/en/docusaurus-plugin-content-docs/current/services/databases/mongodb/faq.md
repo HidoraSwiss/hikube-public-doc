@@ -17,7 +17,7 @@ The wizard offers **6.0**, **7.0** and **8.0** (default). Choose the most recent
 - **3 (Max High Availability)**: recommended in production; the cluster stays available if one member goes down.
 - **5 (Ultra High Availability)**: tolerates the loss of two members.
 
-The number of replicas cannot be changed after creation.
+A standalone cannot become a replica set after creation; a replica set can have between 2 and 8 replicas.
 
 ### When should I enable sharding?
 
@@ -47,7 +47,7 @@ The **Preset** sets the CPU and memory of each node. Presets are the [virtual ma
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-The list displayed by the wizard is authoritative. The preset cannot be changed after creation.
+The list displayed by the wizard is authoritative. The preset can be changed after creation from **Edit**; the cluster instances restart (see [Change a cluster's resources](./how-to/scale-resources.md)).
 
 ### Where can I find the connection address?
 

@@ -79,7 +79,7 @@ description: "RabbitMQ-Probleme auf Hikube beheben: Cluster hängt bei Erstellun
 
 1. Prüfen Sie auf Anwendungsseite, ob die Consumer mit den Producern Schritt halten, und leeren Sie Queues, in denen sich nicht konsumierte Nachrichten ansammeln.
 2. Erhöhen Sie **Disk size (GB)** über **Edit**, wenn der Alarm die Disk betrifft (siehe [Die Konfiguration eines Clusters ändern](./how-to/scale-resources.md)).
-3. Das Preset (Arbeitsspeicher) ist nach der Erstellung nicht änderbar: Erstellen Sie einen Cluster mit einem größeren Preset oder [wenden Sie sich an den Support](mailto:support@hidora.io).
+3. Betrifft der Alarm den Arbeitsspeicher, wählen Sie über **Edit** ein größeres **Preset**; die Instanzen starten neu.
 
 ### Nicht geroutete Nachrichten
 

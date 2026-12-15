@@ -14,9 +14,9 @@ Un disco Hikube è un **volume a blocchi persistente** che appartiene a un **pro
 ```mermaid
 stateDiagram-v2
     [*] --> EnCreation: Creare il disco
-    EnCreation --> Telechargement: disco di sistema (immagine)
+    EnCreation --> Telechargement: disco di sistema (immagine) o copia
     EnCreation --> Pret: disco vuoto
-    Telechargement --> Pret: immagine importata
+    Telechargement --> Pret: immagine importata o copia terminata
     Pret --> EnCoursUtilisation: collegato a una VM
     EnCoursUtilisation --> Pret: scollegato (o VM eliminata)
     Pret --> [*]: Eliminare
@@ -39,6 +39,7 @@ stateDiagram-v2
 | **Disco** | Volume di storage a blocchi persistente, gestito dal menu **Infrastructure** → **Disks**. |
 | **Empty Disk** | Disco dati grezzo, da formattare e montare nella VM (visualizzato come **Data Disk** nell'elenco). |
 | **System Disk** | Disco creato a partire da un'immagine di sistema, utilizzabile come disco di avvio di una VM. |
+| **Copia di un disco** | Nuovo disco con il contenuto di un disco del progetto, che resta intatto. |
 | **Immagine cloud** | Immagine di sistema operativo del catalogo Hikube, scelta per OS e per versione. |
 | **Immagine personalizzata** | Immagine ISO o QCOW2 importata da un URL HTTPS fornito da lei. |
 | **Replica** | Copia dei dati del disco su più nodi, in modalità sincrona o asincrona. |
@@ -52,7 +53,7 @@ stateDiagram-v2
 | Stato | Significato |
 |--------|---------------|
 | **Creating** | Il disco è in fase di provisioning |
-| **Downloading** | L'immagine di un disco di sistema è in fase di importazione; l'avanzamento è mostrato in percentuale |
+| **Downloading** | L'immagine di un disco di sistema è in fase di importazione, oppure il contenuto di un altro disco è in fase di copia; l'avanzamento è mostrato in percentuale |
 | **Ready** | Il disco è stato fornito e non è collegato ad alcuna VM |
 | **In Use** | Il disco è collegato a una VM |
 | **Error** | Il download dell'immagine o il provisioning non è riuscito |
@@ -62,12 +63,13 @@ stateDiagram-v2
 
 ## Origine del disco
 
-Il passaggio **Source** della procedura guidata propone due scelte:
+Il passaggio **Source** della procedura guidata propone tre scelte:
 
 - **Empty Disk**: «Raw storage space that can be formatted and mounted on a virtual machine.»
 - **System Disk**: «A disk containing a pre-installed operating system.» Sceglie quindi un'immagine in **OS Image / Source**:
   - un'**immagine cloud** del catalogo (OS e poi **Version**);
   - oppure **Custom Image**: un **Image URL (ISO/QCOW2)**. L'URL deve utilizzare HTTPS; gli indirizzi IP privati o locali vengono rifiutati.
+- **Copy of a disk**: «A new disk with the content of a disk of the project, which stays untouched.» Vedere [Copiare un disco](./how-to/copy-disk.md).
 
 :::note Dimensione minima secondo l'immagine
 Un disco di sistema deve avere almeno **40 GB** per Oracle Linux e **28 GB** per Windows Server; per le altre immagini bastano 20 GB. La console porta la dimensione a questo minimo quando sceglie l'immagine. Il costo stimato di un disco Windows include la licenza Windows.
@@ -91,7 +93,7 @@ La **Asynchronous Replication** è selezionata per impostazione predefinita.
 L'interruttore **Disk Encryption** attiva la cifratura **LUKS** dei dati a riposo. Un disco cifrato è contrassegnato dal badge **Encrypted** nell'elenco e ha una tariffa distinta.
 
 :::warning Opzioni fissate alla creazione
-L'origine, la replica e la cifratura si scelgono alla creazione. In seguito è possibile modificare solo la **dimensione** di un disco, e unicamente aumentandola.
+L'origine, la replica e la cifratura si scelgono alla creazione. In seguito è possibile modificare solo la **dimensione** di un disco, e unicamente aumentandola. Per cambiare la replica o cifrare dati esistenti, [copi il disco](./how-to/copy-disk.md) con le opzioni desiderate.
 :::
 
 ---
@@ -126,3 +128,4 @@ La procedura guidata mostra un **Estimated Cost**: la tariffa per GB al mese e i
 - [Avvio rapido](./quick-start.md): creare un disco e utilizzarlo in una VM
 - [Collegare un disco a una VM](./how-to/attach-to-vm.md)
 - [Creare un disco di sistema a partire da un'immagine](./how-to/create-from-image.md)
+- [Copiare un disco](./how-to/copy-disk.md)

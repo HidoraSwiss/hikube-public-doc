@@ -39,7 +39,13 @@ No. "Size reduction is not supported": a disk can only be expanded. To reduce th
 
 ### Can encryption be enabled or replication changed after creation?
 
-No. Encryption and the replication type are chosen at creation; only the size can be changed afterwards. To change these options, create a new disk and copy the data to it.
+No. Encryption and the replication type are chosen at creation; only the size can be changed afterwards. To change the replication or encrypt a plain disk, create a copy of the disk with the options you want (see [Copy a disk](./how-to/copy-disk.md)). The copy of an encrypted disk stays encrypted.
+
+---
+
+### Can a disk be copied?
+
+Yes. The **Copy of a disk** source creates a new disk with the content of a disk of the same project. The disk to copy must be **Ready** or attached to a stopped VM, and the copy takes twice its size of the storage quota until it is finished. See [Copy a disk](./how-to/copy-disk.md).
 
 ---
 

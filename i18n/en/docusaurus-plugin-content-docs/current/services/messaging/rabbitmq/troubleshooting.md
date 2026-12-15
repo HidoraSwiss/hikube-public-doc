@@ -79,7 +79,7 @@ description: "Fix common RabbitMQ issues on Hikube: cluster stuck in creation, s
 
 1. On the application side, check that consumers keep up with producers and purge the queues that accumulate unconsumed messages.
 2. Increase the **Disk size (GB)** from **Edit** if the alarm concerns the disk (see [Change a cluster's configuration](./how-to/scale-resources.md)).
-3. The preset (memory) cannot be changed after creation: create a cluster with a larger preset, or [contact support](mailto:support@hidora.io).
+3. If the alarm concerns memory, choose a larger **Preset** from **Edit**; the instances restart.
 
 ### Unrouted messages
 

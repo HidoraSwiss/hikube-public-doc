@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Die Ressourcen eines Clusters ändern
 
-Diese Anleitung erklärt, wie Sie einen bestehenden MongoDB-Cluster über die [Hikube-Konsole](https://console.hikube.cloud) anpassen: Disk-Größe, Version und externer Zugriff.
+Diese Anleitung erklärt, wie Sie einen bestehenden MongoDB-Cluster über die [Hikube-Konsole](https://console.hikube.cloud) anpassen: Preset (CPU und Arbeitsspeicher), Disk-Größe, Anzahl der Replicas, Version und externer Zugriff.
 
 ## Voraussetzungen
 
@@ -20,11 +20,11 @@ Diese Anleitung erklärt, wie Sie einen bestehenden MongoDB-Cluster über die [H
 | **MongoDB Version** | Ja, nur auf eine höhere Version |
 | **Disk size (GB)** | Ja, nur Vergrößerung |
 | **External access** | Ja |
-| **Preset** | Nein, „The resources preset cannot be changed after creation“ |
-| **Number of replicas** | Nein, „The mode cannot be changed after creation“ |
+| **Preset** | Ja, die Instanzen starten neu |
+| **Number of replicas** | 2 bis 8 bei einem Cluster. Ein Standalone (1 Replica) bleibt einer: „The mode cannot be changed after creation“ |
 | **Sharding** | Nein, die Option ist im Änderungsformular nicht enthalten |
 
-Um das Preset, die Anzahl der Replicas oder die Topologie eines bestehenden Clusters zu ändern, [wenden Sie sich an den Support](mailto:support@hidora.io).
+Um von einem Standalone zu einem Cluster zu wechseln oder umgekehrt, erstellen Sie einen neuen Cluster oder [wenden Sie sich an den Support](mailto:support@hidora.io). Um die Topologie (Sharding) zu ändern, [wenden Sie sich an den Support](mailto:support@hidora.io).
 
 ## Schritte
 
@@ -37,15 +37,17 @@ Die Seite **Edit MongoDB cluster** zeigt die Karte **Cluster settings** und die 
 
 ### 2. Die Parameter anpassen
 
+- **Preset**: Wählen Sie die neue Größe (CPU und Arbeitsspeicher jedes Knotens).
 - **Disk size (GB)**: Geben Sie die neue Kapazität ein, mindestens die aktuelle Größe. Ein kleinerer Wert zeigt „The disk size cannot be reduced: N GB minimum.“ an und wird nicht gespeichert.
 - **MongoDB Version**: Wählen Sie die Zielversion. Das Formular bietet nur die aktuelle Version und höhere Versionen an.
+- **Number of replicas**: Wählen Sie bei einem Cluster 2 bis 8 Knoten. Das Feld ist bei einem Standalone ausgegraut.
 - **External access**: Aktivieren oder deaktivieren Sie die Erreichbarkeit im öffentlichen Internet.
 
 :::tip
 MongoDB unterstützt Major-Upgrades nur von einer Version zur nächsten (6.0 → 7.0 → 8.0). Das Formular bietet alle höheren Versionen an, auch einen Versionssprung: Überspringen Sie keine Version.
 :::
 
-Wenn Sie die Version ändern, erscheint die Warnung „The cluster instances will restart“: Die Änderung startet die Instanzen des Clusters beim Speichern neu, und eine aktualisierte Version kann nicht mehr herabgestuft werden. Planen Sie sie außerhalb von Spitzenlastzeiten.
+Wenn Sie die Version oder das Preset ändern, erscheint die Warnung „The cluster instances will restart“: Die Änderung startet die Instanzen des Clusters beim Speichern neu. Eine aktualisierte Version kann nicht mehr herabgestuft werden. Planen Sie sie außerhalb von Spitzenlastzeiten.
 
 ### 3. Speichern
 
@@ -57,7 +59,7 @@ Die API wendet dieselben Regeln an: Eine niedrigere Version als die aktuelle wir
 
 ## Überprüfung
 
-Die Seite des Clusters zeigt die neuen Werte in den Karten **MongoDB Version** und **Allocated Size** an. Prüfen Sie in `mongosh` den belegten Speicherplatz:
+Die Seite des Clusters zeigt die neuen Werte in den Karten **MongoDB Version**, **Replicas**, **Allocated Size** und **Preset** an. Prüfen Sie in `mongosh` den belegten Speicherplatz:
 
 ```javascript
 db.stats({ scale: 1024 * 1024 })

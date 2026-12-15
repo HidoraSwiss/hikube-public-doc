@@ -39,7 +39,13 @@ No. «Size reduction is not supported»: un disco può soltanto essere ingrandit
 
 ### È possibile attivare la cifratura o cambiare la replica dopo la creazione?
 
-No. La cifratura e il tipo di replica si scelgono alla creazione; in seguito è modificabile solo la dimensione. Per cambiare queste opzioni, crei un nuovo disco e vi copi i dati.
+No. La cifratura e il tipo di replica si scelgono alla creazione; in seguito è modificabile solo la dimensione. Per cambiare la replica o cifrare un disco in chiaro, crei una copia del disco con le opzioni desiderate (vedere [Copiare un disco](./how-to/copy-disk.md)). La copia di un disco cifrato resta cifrata.
+
+---
+
+### È possibile copiare un disco?
+
+Sì. L'origine **Copy of a disk** crea un nuovo disco con il contenuto di un disco dello stesso progetto. Il disco copiato deve essere **Ready** oppure collegato a una VM arrestata, e la copia occupa il doppio della sua dimensione della quota di storage finché non è terminata. Vedere [Copiare un disco](./how-to/copy-disk.md).
 
 ---
 

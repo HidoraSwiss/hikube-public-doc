@@ -55,7 +55,8 @@ When the **Sharding (Distributed Topology)** option is enabled at creation, the 
 | Users and per-database access (admin / read-only), password rotation | Yes |
 | Version upgrade, disk size increase, change of external access | Yes |
 | Cluster restart | Yes |
-| Changing the preset, number of replicas or sharding after creation | No, [contact support](mailto:support@hidora.io) |
+| Changing the preset, and the number of replicas of a replica set (2 to 8) | Yes |
+| Switching from standalone to replica set (or the reverse), or changing sharding, after creation | No, [contact support](mailto:support@hidora.io) |
 | Backups and restore | No, [contact support](mailto:support@hidora.io) |
 
 ---

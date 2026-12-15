@@ -83,7 +83,7 @@ Le **Nombre de réplicas** se choisit à la création :
 | **5 (Très haute disponibilité)** | Production critique |
 
 :::warning
-Le nombre de réplicas et la préconfiguration ne peuvent pas être modifiés après la création. Pour les changer, [contactez le support](mailto:support@hidora.io).
+Le mode (standalone ou cluster) se choisit à la création et ne change plus ensuite. Un cluster peut compter de 2 à 8 réplicas, et la préconfiguration reste modifiable : voir [Modifier les ressources d'un cluster](./how-to/scale-resources.md).
 :::
 
 La bascule manuelle du primary (switchover) n'est pas proposée dans la console ; contactez le support.
@@ -146,7 +146,7 @@ La **Préconfiguration (Preset)** définit la capacité allouée à **chaque nœ
 
 L'assistant ne présélectionne aucun preset : choisissez-en un pour continuer. Chaque option indique ses ressources, par exemple « u1.medium — 1 CPU / 4Gi ». Si la liste ne peut pas être chargée, l'assistant affiche « La liste des presets n'a pas pu être chargée. Réessayez plus tard ou contactez le support. »
 
-Un cluster créé avec un ancien preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` ou `2xlarge`) le conserve et fonctionne comme avant : le formulaire **Modifier** l'affiche tel quel et l'enregistre sans changement. Le preset ne pouvant pas être modifié après la création, [contactez le support](mailto:support@hidora.io) pour ce changement. Si les ressources d'un cluster ont été fixées hors de son preset, le formulaire l'indique par la mention « (forcé) ».
+Un cluster créé avec un ancien preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` ou `2xlarge`) le conserve et fonctionne comme avant : le formulaire **Modifier** l'affiche tel quel et l'enregistre sans changement tant que vous n'en choisissez pas un autre. Si les ressources d'un cluster ont été fixées hors de son preset, le formulaire l'indique par la mention « (forcé) ».
 
 La définition de ressources CPU/mémoire libres n'est pas proposée dans la console ; contactez le support.
 
