@@ -39,7 +39,7 @@ Le preset peut être changé après la création depuis **Modifier**. La défini
 - **2 (Haute disponibilité)** : un standby prêt à prendre le relais en cas de panne du primary.
 - **3 (Haute disponibilité max)** : recommandé pour la production critique.
 
-Le nombre de réplicas ne peut pas être modifié après la création ; contactez le support si vous devez le changer.
+Un standalone ne peut pas devenir un cluster après la création ; contactez le support si vous en avez besoin. Un cluster peut compter de 2 à 8 réplicas depuis **Modifier**.
 
 ### Où trouver l'adresse de connexion ?
 

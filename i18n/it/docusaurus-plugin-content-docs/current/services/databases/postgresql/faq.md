@@ -39,7 +39,7 @@ Il preset può essere cambiato dopo la creazione tramite **Edit**. La definizion
 - **2 (High Availability)**: uno standby pronto a subentrare in caso di guasto del primary.
 - **3 (Max High Availability)**: consigliato per la produzione critica.
 
-Il numero di repliche non può essere modificato dopo la creazione; contatti il supporto se deve cambiarlo.
+Uno standalone non può diventare un cluster dopo la creazione; contatti il supporto se ne ha bisogno. Un cluster può contare da 2 a 8 repliche da **Edit**.
 
 ### Dove si trova l'indirizzo di connessione?
 

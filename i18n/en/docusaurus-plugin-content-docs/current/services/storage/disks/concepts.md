@@ -14,9 +14,9 @@ A Hikube disk is a **persistent block volume** belonging to a **project**. It co
 ```mermaid
 stateDiagram-v2
     [*] --> EnCreation: Create the disk
-    EnCreation --> Telechargement: system disk (image)
+    EnCreation --> Telechargement: system disk (image) or copy
     EnCreation --> Pret: empty disk
-    Telechargement --> Pret: image imported
+    Telechargement --> Pret: image imported or copy finished
     Pret --> EnCoursUtilisation: attached to a VM
     EnCoursUtilisation --> Pret: detached (or VM deleted)
     Pret --> [*]: Delete
@@ -39,6 +39,7 @@ stateDiagram-v2
 | **Disk** | Persistent block storage volume, managed from the **Infrastructure** → **Disks** menu. |
 | **Empty Disk** | Raw data disk, to format and mount in the VM (shown as **Data Disk** in the list). |
 | **System Disk** | Disk created from a system image, usable as the boot disk of a VM. |
+| **Copy of a disk** | New disk with the content of a disk of the project, which stays untouched. |
 | **Cloud image** | Operating system image from the Hikube catalog, chosen by OS and version. |
 | **Custom image** | ISO or QCOW2 image imported from an HTTPS URL that you provide. |
 | **Replication** | Copy of the disk data across several nodes, in synchronous or asynchronous mode. |
@@ -52,7 +53,7 @@ stateDiagram-v2
 | Status | Meaning |
 |--------|---------|
 | **Creating** | The disk is being provisioned |
-| **Downloading** | The image of a system disk is being imported; progress is shown as a percentage |
+| **Downloading** | The image of a system disk is being imported, or the content of another disk is being copied; progress is shown as a percentage |
 | **Ready** | The disk is provisioned and not attached to any VM |
 | **In Use** | The disk is attached to a VM |
 | **Error** | The image download or the provisioning failed |
@@ -62,12 +63,13 @@ stateDiagram-v2
 
 ## Disk source
 
-The **Source** step of the wizard offers two choices:
+The **Source** step of the wizard offers three choices:
 
 - **Empty Disk**: "Raw storage space that can be formatted and mounted on a virtual machine."
 - **System Disk**: "A disk containing a pre-installed operating system." You then choose an image in **OS Image / Source**:
   - a **cloud image** from the catalog (OS, then **Version**);
   - or **Custom Image**: an **Image URL (ISO/QCOW2)**. The URL must use HTTPS; private or local IP addresses are rejected.
+- **Copy of a disk**: "A new disk with the content of a disk of the project, which stays untouched." See [Copy a disk](./how-to/copy-disk.md).
 
 :::note Minimum size by image
 A system disk must be at least **40 GB** for Oracle Linux and **28 GB** for Windows Server; 20 GB is enough for the other images. The console raises the size to that minimum when you pick the image. The estimated cost of a Windows disk includes the Windows license.
@@ -91,7 +93,7 @@ A system disk must be at least **40 GB** for Oracle Linux and **28 GB** for Wind
 The **Disk Encryption** toggle enables **LUKS** encryption of data at rest. An encrypted disk is flagged with the **Encrypted** badge in the list and uses a different rate.
 
 :::warning Options set at creation
-The source, replication and encryption are chosen at creation. Only the **size** of a disk can be changed afterwards, and only upwards.
+The source, replication and encryption are chosen at creation. Only the **size** of a disk can be changed afterwards, and only upwards. To change the replication or encrypt existing data, [copy the disk](./how-to/copy-disk.md) with the options you want.
 :::
 
 ---
@@ -126,3 +128,4 @@ The wizard displays an **Estimated Cost**: the rate per GB per month, and the mo
 - [Quick start](./quick-start.md): create a disk and use it in a VM
 - [Attach a disk to a VM](./how-to/attach-to-vm.md)
 - [Create a system disk from an image](./how-to/create-from-image.md)
+- [Copy a disk](./how-to/copy-disk.md)

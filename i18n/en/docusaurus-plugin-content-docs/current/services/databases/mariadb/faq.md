@@ -39,13 +39,11 @@ The **Preset** sets the CPU and memory of each node. Presets are the [virtual ma
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-:::warning
-The preset cannot be changed after creation. Size it accordingly, or contact support to change it.
-:::
+The preset can be changed after creation from **Edit**; the cluster instances restart (see [Scale a cluster's resources](./how-to/scale-resources.md)).
 
 ### How does replication work?
 
-The primary writes its changes to the binary log, which the replicas replay. If the primary fails, the platform automatically promotes a replica. Choose **3 (Max High Availability)** or **5 (Ultra High Availability)** replicas at creation to benefit from this: this number cannot be changed afterwards.
+The primary writes its changes to the binary log, which the replicas replay. If the primary fails, the platform automatically promotes a replica. Choose **3 (Max High Availability)** or **5 (Ultra High Availability)** replicas at creation to benefit from this: a standalone cannot become a cluster afterwards.
 
 ### Where can I find the connection address?
 

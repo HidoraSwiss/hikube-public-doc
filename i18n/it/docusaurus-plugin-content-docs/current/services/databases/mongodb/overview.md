@@ -55,7 +55,8 @@ Quando l'opzione **Sharding (Distributed Topology)** è attivata alla creazione,
 | Utenti e accesso per database (admin / sola lettura), rotazione della password | Sì |
 | Aggiornamento di versione, aumento della dimensione del disco, modifica dell'accesso esterno | Sì |
 | Riavvio del cluster | Sì |
-| Modifica del preset, del numero di repliche o dello sharding dopo la creazione | No, [contatti il supporto](mailto:support@hidora.io) |
+| Modifica del preset e del numero di repliche di un replica set (da 2 a 8) | Sì |
+| Passaggio da uno standalone a un replica set (o viceversa), o modifica dello sharding, dopo la creazione | No, [contatti il supporto](mailto:support@hidora.io) |
 | Backup e ripristino | No, [contatti il supporto](mailto:support@hidora.io) |
 
 ---

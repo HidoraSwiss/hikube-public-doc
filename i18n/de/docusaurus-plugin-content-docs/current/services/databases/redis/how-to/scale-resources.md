@@ -5,7 +5,7 @@ sidebar_position: 2
 
 # Die Ressourcen eines Redis-Clusters ändern
 
-Diese Anleitung erklärt, wie Sie einen bestehenden Redis-Cluster über die [Hikube-Konsole](https://console.hikube.cloud) anpassen: Preset (CPU und Arbeitsspeicher), Volume-Größe, Version, externer Zugriff und Authentifizierung.
+Diese Anleitung erklärt, wie Sie einen bestehenden Redis-Cluster über die [Hikube-Konsole](https://console.hikube.cloud) anpassen: Preset (CPU und Arbeitsspeicher), Volume-Größe, Anzahl der Replicas, Version, externer Zugriff und Authentifizierung.
 
 ## Voraussetzungen
 
@@ -21,9 +21,9 @@ Diese Anleitung erklärt, wie Sie einen bestehenden Redis-Cluster über die [Hik
 | **Volume Size (GB)** | Ja, nur Vergrößerung |
 | **External access** | Ja |
 | **Authentication required** | Ja |
-| **Number of replicas** | Nein, „The mode cannot be changed after creation“ |
+| **Number of replicas** | 2 bis 8 bei einem Cluster. Ein Standalone (1 Replica) bleibt einer: „The mode cannot be changed after creation“ |
 
-Um die Anzahl der Replicas zu ändern, [wenden Sie sich an den Support](mailto:support@hidora.io).
+Um von einem Standalone zu einem Cluster zu wechseln oder umgekehrt, erstellen Sie einen neuen Cluster oder [wenden Sie sich an den Support](mailto:support@hidora.io).
 
 ## Schritte
 
@@ -39,6 +39,7 @@ Die Seite **Edit cluster** zeigt die Karte **Cluster settings** und die Auswirku
 - **Preset**: Wählen Sie ein größeres Preset, wenn der Arbeitsspeicher erschöpft ist. Der Arbeitsspeicher des Presets begrenzt das Datenvolumen, das Redis im Arbeitsspeicher halten kann. Ein Cluster, der mit einem früheren Preset (`small`, `medium`…) erstellt wurde, behält es, solange Sie kein anderes wählen.
 - **Volume Size (GB)**: „Storage capacity allocated to each node in the cluster.“ Geben Sie mindestens die aktuelle Größe ein.
 - **Redis Version**: `8 (Latest)` oder `7`. Das Formular bietet beide Versionen an, akzeptiert wird jedoch nur die aktuelle oder eine höhere Version: Wählen Sie auf einem Cluster mit `8` nicht `7`.
+- **Number of replicas**: Wählen Sie bei einem Cluster 2 bis 8 Knoten. Das Feld ist bei einem Standalone ausgegraut.
 - **External access**: „Allow access to the cluster from outside the private network.“
 - **Authentication required**: „Enable password protection.“
 

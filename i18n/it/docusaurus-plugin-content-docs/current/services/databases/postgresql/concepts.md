@@ -84,7 +84,7 @@ Il numero di repliche si sceglie al momento della creazione, nel campo **Number 
 | **3 (Max High Availability)** | Produzione critica |
 
 :::warning
-Il numero di repliche non può essere modificato dopo la creazione (« The mode cannot be changed after creation »). Lo scelga in base alle sue esigenze di disponibilità. Per modificarlo, [contatti il supporto](mailto:support@hidora.io).
+Uno standalone (1 replica) non può diventare un cluster dopo la creazione, né viceversa (« The mode cannot be changed after creation »): scelga la modalità in base alle sue esigenze di disponibilità. Un cluster può contare da 2 a 8 repliche (vedere [Modificare le risorse di un cluster](./how-to/scale-resources.md)).
 :::
 
 La replica sincrona (quorum) non è proposta nella console; contatti il supporto.

@@ -79,7 +79,7 @@ description: "Problèmes courants de RabbitMQ sur Hikube : cluster bloqué en cr
 
 1. Côté applications, vérifiez que les consumers suivent le rythme des producers et purgez les queues qui accumulent des messages non consommés.
 2. Augmentez la **Taille du disque (Go)** depuis **Modifier** si l'alarme concerne le disque (voir [Modifier la configuration d'un cluster](./how-to/scale-resources.md)).
-3. La préconfiguration (mémoire) n'est pas modifiable après création : créez un cluster avec une préconfiguration supérieure, ou [contactez le support](mailto:support@hidora.io).
+3. Si l'alarme concerne la mémoire, choisissez une **Préconfiguration (Preset)** supérieure depuis **Modifier** ; les instances redémarrent.
 
 ### Messages non routés
 

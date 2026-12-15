@@ -59,7 +59,8 @@ graph TD
 | Users, per-database rights (admin / read-only), password rotation | Yes |
 | Version upgrade, preset change, disk size increase, change of external access | Yes |
 | Cluster restart | Yes |
-| Changing the number of replicas after creation | No, [contact support](mailto:support@hidora.io) |
+| Changing the number of replicas of a cluster (2 to 8) | Yes |
+| Switching from standalone to cluster, or the reverse, after creation | No, [contact support](mailto:support@hidora.io) |
 | Scheduled or on-demand backups, restore (including to a point in time) | Yes, **Backups** tab (see [Backups](../../backups/overview.md)) |
 
 ---

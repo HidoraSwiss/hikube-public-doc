@@ -5,7 +5,7 @@ sidebar_position: 2
 
 # Come modificare le risorse di un cluster Redis
 
-Questa guida spiega come regolare un cluster Redis esistente dalla [console Hikube](https://console.hikube.cloud): preset (CPU e memoria), dimensione del volume, versione, accesso esterno e autenticazione.
+Questa guida spiega come regolare un cluster Redis esistente dalla [console Hikube](https://console.hikube.cloud): preset (CPU e memoria), dimensione del volume, numero di repliche, versione, accesso esterno e autenticazione.
 
 ## Prerequisiti
 
@@ -21,9 +21,9 @@ Questa guida spiega come regolare un cluster Redis esistente dalla [console Hiku
 | **Volume Size (GB)** | Sì, solo in aumento |
 | **External access** | Sì |
 | **Authentication required** | Sì |
-| **Number of replicas** | No, «The mode cannot be changed after creation» |
+| **Number of replicas** | Da 2 a 8 per un cluster. Uno standalone (1 replica) lo resta: «The mode cannot be changed after creation» |
 
-Per cambiare il numero di repliche, [contatti il supporto](mailto:support@hidora.io).
+Per passare da uno standalone a un cluster, o viceversa, crei un nuovo cluster oppure [contatti il supporto](mailto:support@hidora.io).
 
 ## Passaggi
 
@@ -39,6 +39,7 @@ La pagina **Edit cluster** mostra il riquadro **Cluster settings** e l'impatto s
 - **Preset**: scelga un preset superiore se la memoria è satura. La memoria del preset limita il volume di dati che Redis può mantenere in memoria. Un cluster creato con un vecchio preset (`small`, `medium`…) lo conserva finché non ne sceglie un altro.
 - **Volume Size (GB)**: «Storage capacity allocated to each node in the cluster.» Inserisca una dimensione almeno pari a quella attuale.
 - **Redis Version**: `8 (Latest)` o `7`. Il modulo propone entrambe le versioni, ma è accettata solo la versione attuale o una versione superiore: su un cluster in `8`, non scelga `7`.
+- **Number of replicas**: su un cluster, scelga da 2 a 8 nodi. Il campo è disattivato su uno standalone.
 - **External access**: «Allow access to the cluster from outside the private network.»
 - **Authentication required**: «Enable password protection.»
 

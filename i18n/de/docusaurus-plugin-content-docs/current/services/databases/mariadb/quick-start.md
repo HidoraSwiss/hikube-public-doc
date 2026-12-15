@@ -51,9 +51,9 @@ Geben Sie den **Cluster Name** ein, zum Beispiel `demo-mariadb` (3 bis 16 Zeiche
 | Feld | Empfohlener Wert für diese Anleitung | Hinweis |
 |-------|----------------------------------|----------|
 | **MariaDB Version** | `11.8` | Angebotene Versionen: 10.6, 10.11, 11.4, 11.8 |
-| **Preset** | `s1.small — 1 CPU / 2Gi` | Kein Preset ist vorausgewählt; nach der Erstellung nicht änderbar |
+| **Preset** | `s1.small — 1 CPU / 2Gi` | Kein Preset ist vorausgewählt; danach änderbar, mit einem Neustart |
 | **Disk size (GB)** | `10` | Speicherkapazität pro Knoten |
-| **Number of replicas** | `1 (Standalone)` | `3` oder `5` für Hochverfügbarkeit; nach der Erstellung nicht änderbar |
+| **Number of replicas** | `1 (Standalone)` | `3` oder `5` für Hochverfügbarkeit; ein Standalone kann danach nicht mehr zu einem Cluster werden |
 | **External access** | Aktiviert | Erforderlich, um sich von Ihrem Rechner aus zu verbinden |
 
 Das Banner oben im Assistenten zeigt die **Estimated cost** und die Auswirkung auf die Quotas des Projekts an.

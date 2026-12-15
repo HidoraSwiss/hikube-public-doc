@@ -91,4 +91,4 @@ Voir [Redémarrer un cluster](./how-to/restart-cluster.md).
 
 **Cause** : le cluster ne compte qu'un réplica ; aucun réplica ne peut être promu master.
 
-**Solution** : le nombre de réplicas ne peut pas être modifié après la création. Créez un nouveau cluster avec au moins 2 réplicas (3 en production) et migrez vos données, ou [contactez le support](mailto:support@hidora.io). Voir [Configurer la haute disponibilité](./how-to/configure-ha.md).
+**Solution** : un standalone ne peut pas devenir un cluster après la création. Créez un nouveau cluster avec au moins 2 réplicas (3 en production) et migrez vos données, ou [contactez le support](mailto:support@hidora.io). Voir [Configurer la haute disponibilité](./how-to/configure-ha.md).

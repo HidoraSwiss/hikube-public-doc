@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 # Comment modifier les ressources d'un cluster
 
-Ce guide explique comment ajuster un cluster MongoDB existant depuis la [console Hikube](https://console.hikube.cloud) : taille du disque, version et accès externe.
+Ce guide explique comment ajuster un cluster MongoDB existant depuis la [console Hikube](https://console.hikube.cloud) : préconfiguration (CPU et mémoire), taille du disque, nombre de réplicas, version et accès externe.
 
 ## Prérequis
 
@@ -24,11 +24,11 @@ Ce guide explique comment ajuster un cluster MongoDB existant depuis la [console
 | **Version MongoDB** | Oui, vers une version supérieure uniquement |
 | **Taille du disque (Go)** | Oui, à la hausse uniquement |
 | **Accès externe** | Oui |
-| **Préconfiguration (Preset)** | Non, « La préconfiguration ne peut pas être modifiée après création » |
-| **Nombre de réplicas** | Non, « Le mode ne peut pas être modifié après création » |
+| **Préconfiguration (Preset)** | Oui, les instances redémarrent |
+| **Nombre de réplicas** | De 2 à 8 pour un cluster. Un standalone (1 réplica) le reste : « Le mode ne peut pas être modifié après création » |
 | **Sharding** | Non, l'option ne figure pas dans le formulaire de modification |
 
-Pour changer la préconfiguration, le nombre de réplicas ou la topologie d'un cluster existant, [contactez le support](mailto:support@hidora.io).
+Pour passer d'un standalone à un cluster, ou l'inverse, créez un nouveau cluster ou [contactez le support](mailto:support@hidora.io). Pour changer la topologie (sharding), [contactez le support](mailto:support@hidora.io).
 
 ## Étapes
 
@@ -60,36 +60,39 @@ curl -sS "$HIKUBE_API/mongodb/v1alpha1/projects/$PROJECT_ID/clusters/demomongo" 
 <Tabs groupId="interface">
 <TabItem value="console" label="Console" default>
 
+- **Préconfiguration (Preset)** : choisissez la nouvelle taille (CPU et mémoire de chaque nœud).
 - **Taille du disque (Go)** : saisissez la nouvelle capacité, au moins égale à la taille actuelle. Une valeur inférieure affiche « La taille du disque ne peut pas être réduite : N Go minimum. » et n'est pas enregistrée.
 - **Version MongoDB** : sélectionnez la version cible. Le formulaire ne propose que la version actuelle et les versions supérieures.
+- **Nombre de réplicas** : sur un cluster, choisissez de 2 à 8 nœuds. Le champ est grisé sur un standalone.
 - **Accès externe** : activez ou désactivez l'exposition sur l'Internet public.
 
 :::tip
 MongoDB ne prend en charge les montées de version majeure que d'une version à la suivante (6.0 → 7.0 → 8.0). Le formulaire propose toutes les versions supérieures, y compris un saut de version : ne sautez pas de version.
 :::
 
-Quand vous changez la version, l'avertissement « Les instances du cluster vont redémarrer » s'affiche : le changement redémarre les instances du cluster dès l'enregistrement, et une version mise à niveau ne peut plus être abaissée. Planifiez-le en dehors des périodes de forte activité.
+Quand vous changez la version ou la préconfiguration, l'avertissement « Les instances du cluster vont redémarrer » s'affiche : le changement redémarre les instances du cluster dès l'enregistrement. Une version mise à niveau ne peut plus être abaissée. Planifiez-le en dehors des périodes de forte activité.
 
 </TabItem>
 <TabItem value="api" label="API">
 
-La modification passe par `PATCH /mongodb/v1alpha1/projects/{projectId}/clusters/{name}`, une [mise à jour partielle](../../../../api/overview.md#mises-a-jour-partielles) : seuls les champs envoyés changent. Le corps accepte cinq champs :
+La modification passe par `PATCH /mongodb/v1alpha1/projects/{projectId}/clusters/{name}`, une [mise à jour partielle](../../../../api/overview.md#mises-a-jour-partielles) : seuls les champs envoyés changent. Le corps accepte six champs :
 
 | Champ | Règle |
 |-------|-------|
 | `version` | `v6`, `v7` ou `v8` ; montez d'une version majeure à la fois. Une version inférieure à la version actuelle est refusée (code `150203`) |
+| `preset` | Une préconfiguration de `GET /mongodb/v1alpha1/presets` (code `150107` sinon) ; les instances redémarrent |
 | `size` | 1 à 4096 Go, au moins la taille actuelle : une taille inférieure est refusée (code `150204`) |
-| `replicas` | Un passage entre standalone (`1`) et replica set (`2` à `8`) est refusé (`400`, code `150201`) |
+| `replicas` | `2` à `8` pour un replica set. Un passage entre standalone (`1`) et replica set est refusé (`400`, code `150201`) |
 | `external` | `true` ou `false` |
 | `sharding` | Laissez-le de côté (voir l'avertissement ci-dessous) |
 
-La préconfiguration (`preset`) n'est pas modifiable par l'API. Par exemple, pour passer le disque à 20 Go :
+Par exemple, pour passer en `s1.medium` avec un disque de 20 Go :
 
 ```bash
 curl -sS -X PATCH "$HIKUBE_API/mongodb/v1alpha1/projects/$PROJECT_ID/clusters/demomongo" \
   -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"size": 20}'
+  -d '{"preset": "s1.medium", "size": 20}'
 ```
 
 :::warning
@@ -119,7 +122,7 @@ La réponse `200` décrit le cluster avec ses nouvelles valeurs. Si `external` p
 <Tabs groupId="interface">
 <TabItem value="console" label="Console" default>
 
-La page du cluster affiche les nouvelles valeurs dans les cartes **Version MongoDB** et **Taille allouée**. Depuis `mongosh`, contrôlez l'espace utilisé :
+La page du cluster affiche les nouvelles valeurs dans les cartes **Version MongoDB**, **Réplicas**, **Taille allouée** et **Préconfiguration**. Depuis `mongosh`, contrôlez l'espace utilisé :
 
 ```javascript
 db.stats({ scale: 1024 * 1024 })
@@ -130,7 +133,7 @@ db.stats({ scale: 1024 * 1024 })
 
 ```bash
 curl -sS "$HIKUBE_API/mongodb/v1alpha1/projects/$PROJECT_ID/clusters/demomongo" \
-  -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{status, version, size, external, sharding: .sharding.enabled}'
+  -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{status, version, preset, replicas, size, external, sharding: .sharding.enabled}'
 ```
 
 Les valeurs reflètent la nouvelle configuration, et `status` revient à `ready` une fois la mise à jour appliquée. Contrôlez l'espace utilisé depuis `mongosh`, comme dans l'onglet **Console**.

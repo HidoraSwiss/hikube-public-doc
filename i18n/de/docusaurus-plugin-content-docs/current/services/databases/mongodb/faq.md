@@ -17,7 +17,7 @@ Der Assistent bietet **6.0**, **7.0** und **8.0** (Standard) an. Wählen Sie fü
 - **3 (Max High Availability)**: empfohlen für die Produktion; der Cluster bleibt verfügbar, wenn ein Mitglied ausfällt.
 - **5 (Ultra High Availability)**: toleriert den Verlust von zwei Mitgliedern.
 
-Die Anzahl der Replicas kann nach der Erstellung nicht geändert werden.
+Ein Standalone kann danach nicht mehr zu einem Replica Set werden; ein Replica Set kann 2 bis 8 Replicas haben.
 
 ### Wann sollte ich Sharding aktivieren?
 
@@ -47,7 +47,7 @@ Das **Preset** legt CPU und Arbeitsspeicher jedes Knotens fest. Die Presets ents
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-Maßgeblich ist die im Assistenten angezeigte Liste. Das Preset kann nach der Erstellung nicht geändert werden.
+Maßgeblich ist die im Assistenten angezeigte Liste. Das Preset kann nach der Erstellung über **Edit** geändert werden; die Instanzen des Clusters starten neu (siehe [Die Ressourcen eines Clusters ändern](./how-to/scale-resources.md)).
 
 ### Wo finde ich die Verbindungsadresse?
 

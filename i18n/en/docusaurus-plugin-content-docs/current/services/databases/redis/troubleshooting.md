@@ -91,4 +91,4 @@ See [Restart a cluster](./how-to/restart-cluster.md).
 
 **Cause**: the cluster has only one replica; no replica can be promoted to master.
 
-**Solution**: the number of replicas cannot be changed after creation. Create a new cluster with at least 2 replicas (3 in production) and migrate your data, or [contact support](mailto:support@hidora.io). See [Configure high availability](./how-to/configure-ha.md).
+**Solution**: a standalone cannot become a cluster after creation. Create a new cluster with at least 2 replicas (3 in production) and migrate your data, or [contact support](mailto:support@hidora.io). See [Configure high availability](./how-to/configure-ha.md).

@@ -63,7 +63,8 @@ graph TD
 | Utilisateurs et accès par base (admin / lecture seule), rotation du mot de passe | Oui |
 | Montée de version, augmentation de la taille du disque, modification de l'accès externe | Oui |
 | Redémarrage du cluster | Oui |
-| Modification de la préconfiguration ou du nombre de réplicas après création | Non, [contactez le support](mailto:support@hidora.io) |
+| Modification de la préconfiguration, et du nombre de réplicas d'un cluster (2 à 8) | Oui |
+| Passage d'un standalone à un cluster, ou l'inverse, après création | Non, [contactez le support](mailto:support@hidora.io) |
 | Sauvegardes programmées ou à la demande, restauration | Oui, onglet **Sauvegardes** (voir [Sauvegardes](../../backups/overview.md)) |
 
 ---

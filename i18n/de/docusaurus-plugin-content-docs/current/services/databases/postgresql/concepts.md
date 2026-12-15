@@ -84,7 +84,7 @@ Die Anzahl der Replicas wird bei der Erstellung im Feld **Number of replicas** f
 | **3 (Max High Availability)** | Kritische Produktion |
 
 :::warning
-Die Anzahl der Replicas kann nach der Erstellung nicht mehr geändert werden („The mode cannot be changed after creation“). Wählen Sie sie entsprechend Ihrem Verfügbarkeitsbedarf. Um sie zu ändern, [wenden Sie sich an den Support](mailto:support@hidora.io).
+Ein Standalone (1 Replica) kann nach der Erstellung nicht mehr zu einem Cluster werden, ein Cluster nicht zu einem Standalone („The mode cannot be changed after creation“): Wählen Sie den Modus entsprechend Ihrem Verfügbarkeitsbedarf. Ein Cluster kann 2 bis 8 Replicas haben (siehe [Die Ressourcen eines Clusters ändern](./how-to/scale-resources.md)).
 :::
 
 Synchrone Replikation (Quorum) wird in der Konsole nicht angeboten; wenden Sie sich an den Support.

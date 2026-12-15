@@ -63,7 +63,7 @@ Enter the **Cluster Name** (a random name is suggested by default), for example 
 The banner at the top of the wizard shows the **Estimated Cost** and the impact on the project quotas.
 
 :::warning
-The **Number of replicas** cannot be changed after creation. For production, choose **2 (High Availability)** or **3 (Max High Availability)** from the start.
+A standalone (1 replica) cannot become a cluster after creation. For production, choose **2 (High Availability)** or **3 (Max High Availability)** from the start.
 :::
 
 :::note

@@ -83,7 +83,7 @@ Il **Number of replicas** si sceglie al momento della creazione:
 | **5 (Ultra High Availability)** | Produzione critica |
 
 :::warning
-Il numero di repliche e il preset non possono essere modificati dopo la creazione. Per cambiarli, [contatti il supporto](mailto:support@hidora.io).
+La modalità (standalone o cluster) si sceglie alla creazione e non cambia più in seguito. Un cluster può contare da 2 a 8 repliche e il preset resta modificabile: vedere [Modificare le risorse di un cluster](./how-to/scale-resources.md).
 :::
 
 Il passaggio manuale del primary (switchover) non è proposto nella console; contatti il supporto.
@@ -146,7 +146,7 @@ Il **Preset** definisce la capacità assegnata a **ogni nodo** del cluster. I pr
 
 La procedura guidata non preseleziona alcun preset: ne scelga uno per proseguire. Ogni opzione indica le sue risorse, ad esempio « u1.medium — 1 CPU / 4Gi ». Se l'elenco non può essere caricato, la procedura guidata mostra « The preset list could not be loaded. Try again later or contact support. »
 
-Un cluster creato con un vecchio preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` o `2xlarge`) lo conserva e funziona come prima: il modulo **Edit** lo mostra così com'è e lo salva senza modifiche. Poiché il preset non può essere modificato dopo la creazione, [contatti il supporto](mailto:support@hidora.io) per questa modifica. Se le risorse di un cluster sono state fissate al di fuori del suo preset, il modulo lo indica con la menzione « (override) ».
+Un cluster creato con un vecchio preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` o `2xlarge`) lo conserva e funziona come prima: il modulo **Edit** lo mostra così com'è e lo salva senza modifiche finché non ne sceglie un altro. Se le risorse di un cluster sono state fissate al di fuori del suo preset, il modulo lo indica con la menzione « (override) ».
 
 La definizione di risorse CPU/memoria libere non è proposta nella console; contatti il supporto.
 

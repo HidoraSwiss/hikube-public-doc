@@ -51,9 +51,9 @@ Inserisca il **Cluster Name**, ad esempio `demo-mongo` (da 3 a 16 caratteri: min
 | Campo | Valore consigliato per questa guida | Nota |
 |-------|----------------------------------|----------|
 | **MongoDB Version** | `8.0` | Versioni proposte: 6.0, 7.0, 8.0 |
-| **Preset** | `s1.small — 1 CPU / 2Gi` | Nessun preset è preselezionato; non modificabile dopo la creazione |
+| **Preset** | `s1.small — 1 CPU / 2Gi` | Nessun preset è preselezionato; modificabile in seguito, con un riavvio |
 | **Disk size (GB)** | `10` | Capacità di storage per nodo |
-| **Number of replicas** | `3 (Max High Availability)` | `1` per un semplice test; non modificabile dopo la creazione |
+| **Number of replicas** | `3 (Max High Availability)` | `1` per un semplice test; uno standalone non può poi diventare un replica set |
 | **External access** | Attivato | Necessario per connettersi dal suo computer |
 | **Sharding (Distributed Topology)** | Disattivato | Si veda [Configurare lo sharding](./how-to/configure-sharding.md) |
 

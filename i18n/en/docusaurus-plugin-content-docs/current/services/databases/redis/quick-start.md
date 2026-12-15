@@ -60,7 +60,7 @@ Enter the **Cluster Name**, for example `demo-cache` (3 to 16 characters: lowerc
 The banner at the top of the wizard shows the **Estimated cost** and the impact on the project quotas. This impact also counts the cluster's three sentinels, at the size of the preset. Click **Next**.
 
 :::warning
-The **Number of replicas** cannot be changed after creation.
+A standalone (1 replica) cannot become a cluster after creation.
 :::
 
 ### Summary

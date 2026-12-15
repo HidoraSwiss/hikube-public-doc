@@ -100,7 +100,7 @@ Siehe: [Schlüsselkonzepte - Quotas](../getting-started/concepts.md#quotas)
 
 ## 10. Wie funktioniert die Hochverfügbarkeit der Datenbanken?
 
-Mit mehreren Replicas wechselt jeder verwaltete Service bei einem Ausfall der primären Instanz automatisch auf ein gesundes Replica. Die Anzahl der Replicas wird bei der Erstellung gewählt.
+Mit mehreren Replicas wechselt jeder verwaltete Service bei einem Ausfall der primären Instanz automatisch auf ein gesundes Replica. Der Modus, Standalone oder Cluster, wird bei der Erstellung gewählt.
 
 Siehe: [PostgreSQL - Konzepte](../services/databases/postgresql/concepts.md), [Redis - Konzepte](../services/databases/redis/concepts.md)
 

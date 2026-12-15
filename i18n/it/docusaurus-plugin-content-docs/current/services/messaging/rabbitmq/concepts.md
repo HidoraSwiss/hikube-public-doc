@@ -81,7 +81,7 @@ Il campo **Number of replicas** della procedura guidata propone tre valori:
 | 5 | **5 (Ultra High Availability)** | Cluster di 5 nodi, tollerante alla perdita di due nodi. |
 
 :::warning Modalità fissata alla creazione
-La modalità (standalone o cluster) e il numero di repliche non possono essere modificati dopo la creazione: la console mostra « The mode cannot be changed after creation ». Per cambiare modalità, crei un nuovo cluster.
+La modalità (standalone o cluster) non può essere modificata dopo la creazione: per uno standalone, la console mostra « The mode cannot be changed after creation ». Per cambiare modalità, crei un nuovo cluster. Un cluster può contare da 2 a 8 repliche dopo la creazione.
 :::
 
 ---
@@ -198,11 +198,11 @@ Il **Preset** fissa le risorse CPU e memoria di ciascun nodo. I preset riprendon
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-Il preset **non può essere modificato dopo la creazione**.
+Il preset può essere cambiato dopo la creazione; le istanze del cluster si riavviano (vedere [Modificare la configurazione di un cluster](./how-to/scale-resources.md)).
 
 La procedura guidata non preseleziona alcun preset: ne scelga uno per proseguire. Ogni opzione indica le sue risorse, ad esempio « u1.medium — 1 CPU / 4Gi ». Se l'elenco non può essere caricato, la procedura guidata mostra « The preset list could not be loaded. Try again later or contact support. »
 
-Un cluster creato con un vecchio preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` o `2xlarge`) lo conserva e funziona come prima: il modulo **Edit** lo mostra così com'è e lo salva senza modifiche. Poiché il preset non può essere modificato dopo la creazione, [contatti il supporto](mailto:support@hidora.io) per questa modifica. Se le risorse di un cluster sono state fissate al di fuori del suo preset, il modulo lo indica con la menzione « (override) ».
+Un cluster creato con un vecchio preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` o `2xlarge`) lo conserva e funziona come prima: il modulo **Edit** lo mostra così com'è e lo salva senza modifiche finché non ne sceglie un altro. Se le risorse di un cluster sono state fissate al di fuori del suo preset, il modulo lo indica con la menzione « (override) ».
 
 ---
 
@@ -212,7 +212,7 @@ Un cluster creato con un vecchio preset (`nano`, `micro`, `small`, `medium`, `la
 |-----------|--------|
 | Nome del cluster | Da 3 a 16 caratteri: lettere minuscole, cifre e trattini; inizia con una lettera e termina con una lettera o una cifra |
 | Versioni disponibili | 4.2, 4.1, 4.0, 3.13; dopo la creazione, solo aggiornamento di versione |
-| Repliche | 1, 3 o 5 (fissate alla creazione) |
+| Repliche | 1, 3 o 5 alla creazione; poi da 2 a 8 per un cluster |
 | Nome del vhost | Lettere minuscole, cifre e trattini; inizia con una lettera, termina con una lettera o una cifra |
 | Nome utente | Da 3 a 16 caratteri: lettere minuscole, cifre e trattini; inizia con una lettera, termina con una lettera o una cifra. Alcuni nomi, come `admin` o `root`, sono riservati |
 | Dimensione del disco | Da 1 a 4096 GB per nodo, entro il limite della quota di storage del progetto; solo aumento |

@@ -79,7 +79,7 @@ description: "Problemi di RabbitMQ su Hikube: cluster bloccato in creazione, quo
 
 1. Lato applicazioni, verifichi che i consumer tengano il ritmo dei producer ed elimini i messaggi dalle queue che accumulano messaggi non consumati.
 2. Aumenti il **Disk size (GB)** da **Edit** se l'allarme riguarda il disco (vedere [Modificare la configurazione di un cluster](./how-to/scale-resources.md)).
-3. Il preset (memoria) non è modificabile dopo la creazione: crei un cluster con un preset superiore oppure [contatti il supporto](mailto:support@hidora.io).
+3. Se l'allarme riguarda la memoria, scelga un **Preset** superiore da **Edit**; le istanze si riavviano.
 
 ### Messaggi non instradati
 

@@ -39,7 +39,13 @@ Nein. „Size reduction is not supported“: Eine Disk kann nur vergrößert wer
 
 ### Kann man die Verschlüsselung aktivieren oder die Replikation nach der Erstellung ändern?
 
-Nein. Verschlüsselung und Replikationstyp werden bei der Erstellung gewählt; danach ist nur die Größe änderbar. Um diese Optionen zu ändern, erstellen Sie eine neue Disk und kopieren Sie die Daten darauf.
+Nein. Verschlüsselung und Replikationstyp werden bei der Erstellung gewählt; danach ist nur die Größe änderbar. Um die Replikation zu ändern oder eine unverschlüsselte Disk zu verschlüsseln, erstellen Sie eine Kopie der Disk mit den gewünschten Optionen (siehe [Eine Disk kopieren](./how-to/copy-disk.md)). Die Kopie einer verschlüsselten Disk bleibt verschlüsselt.
+
+---
+
+### Kann man eine Disk kopieren?
+
+Ja. Die Quelle **Copy of a disk** erstellt eine neue Disk mit dem Inhalt einer Disk desselben Projekts. Die kopierte Disk muss **Ready** oder an eine gestoppte VM angebunden sein, und die Kopie belegt das Doppelte ihrer Größe des Speicher-Quotas, bis sie abgeschlossen ist. Siehe [Eine Disk kopieren](./how-to/copy-disk.md).
 
 ---
 

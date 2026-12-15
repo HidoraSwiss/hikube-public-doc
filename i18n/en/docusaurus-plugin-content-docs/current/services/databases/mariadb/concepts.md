@@ -83,7 +83,7 @@ The **Number of replicas** is chosen at creation:
 | **5 (Ultra High Availability)** | Critical production |
 
 :::warning
-The number of replicas and the preset cannot be changed after creation. To change them, [contact support](mailto:support@hidora.io).
+The mode (standalone or cluster) is chosen at creation and cannot be changed afterwards. A cluster can have between 2 and 8 replicas, and the preset can still be changed: see [Scale a cluster's resources](./how-to/scale-resources.md).
 :::
 
 Manual primary switchover is not offered in the console; contact support.
@@ -146,7 +146,7 @@ The **Preset** defines the capacity allocated to **each node** of the cluster. P
 
 The wizard does not preselect any preset: choose one to continue. Each option shows its resources, for example “u1.medium — 1 CPU / 4Gi”. If the list cannot be loaded, the wizard displays “The preset list could not be loaded. Try again later or contact support.”
 
-A cluster created with a former preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` or `2xlarge`) keeps it and runs as before: the **Edit** form shows it as is and saves it unchanged. Since the preset cannot be changed after creation, [contact support](mailto:support@hidora.io) for this change. If a cluster's resources were set outside its preset, the form says so with the mention “(override)”.
+A cluster created with a former preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` or `2xlarge`) keeps it and runs as before: the **Edit** form shows it as is and saves it unchanged as long as you do not choose another one. If a cluster's resources were set outside its preset, the form says so with the mention “(override)”.
 
 Defining custom CPU/memory resources is not offered in the console; contact support.
 

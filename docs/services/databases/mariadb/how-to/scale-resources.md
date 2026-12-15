@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 # Comment modifier les ressources d'un cluster
 
-Ce guide explique comment ajuster un cluster MariaDB existant depuis la [console Hikube](https://console.hikube.cloud) : taille du disque, version et accès externe.
+Ce guide explique comment ajuster un cluster MariaDB existant depuis la [console Hikube](https://console.hikube.cloud) : préconfiguration (CPU et mémoire), taille du disque, nombre de réplicas, version et accès externe.
 
 ## Prérequis
 
@@ -24,10 +24,10 @@ Ce guide explique comment ajuster un cluster MariaDB existant depuis la [console
 | **Version MariaDB** | Oui, vers une version supérieure uniquement |
 | **Taille du disque (Go)** | Oui, à la hausse uniquement |
 | **Accès externe** | Oui |
-| **Préconfiguration (Preset)** | Non, « La préconfiguration ne peut pas être modifiée après création » |
-| **Nombre de réplicas** | Non, « Le mode ne peut pas être modifié après création » |
+| **Préconfiguration (Preset)** | Oui, les instances redémarrent |
+| **Nombre de réplicas** | De 2 à 8 pour un cluster. Un standalone (1 réplica) le reste : « Le mode ne peut pas être modifié après création » |
 
-Pour changer la préconfiguration (CPU et mémoire) ou le nombre de réplicas d'un cluster existant, [contactez le support](mailto:support@hidora.io).
+Pour passer d'un standalone à un cluster, ou l'inverse, créez un nouveau cluster ou [contactez le support](mailto:support@hidora.io).
 
 ## Étapes
 
@@ -59,31 +59,34 @@ curl -sS "$HIKUBE_API/mariadb/v1alpha1/projects/$PROJECT_ID/clusters/demomariadb
 <Tabs groupId="interface">
 <TabItem value="console" label="Console" default>
 
+- **Préconfiguration (Preset)** : choisissez la nouvelle taille (CPU et mémoire de chaque nœud).
 - **Taille du disque (Go)** : saisissez la nouvelle capacité, au moins égale à la taille actuelle. Une valeur inférieure affiche « La taille du disque ne peut pas être réduite : N Go minimum. » et n'est pas enregistrée.
 - **Version MariaDB** : sélectionnez la version cible. Le formulaire ne propose que la version actuelle et les versions supérieures : MariaDB ne prend pas en charge la rétrogradation.
+- **Nombre de réplicas** : sur un cluster, choisissez de 2 à 8 nœuds. Le champ est grisé sur un standalone.
 - **Accès externe** : activez ou désactivez l'exposition sur l'Internet public.
 
-Quand vous changez la version, l'avertissement « Les instances du cluster vont redémarrer » s'affiche : le changement redémarre les instances du cluster dès l'enregistrement, et une version mise à niveau ne peut plus être abaissée. Planifiez-le en dehors des périodes de forte activité.
+Quand vous changez la version ou la préconfiguration, l'avertissement « Les instances du cluster vont redémarrer » s'affiche : le changement redémarre les instances du cluster dès l'enregistrement. Une version mise à niveau ne peut plus être abaissée. Planifiez-le en dehors des périodes de forte activité.
 
 </TabItem>
 <TabItem value="api" label="API">
 
-La modification passe par `PATCH /mariadb/v1alpha1/projects/{projectId}/clusters/{name}`, une [mise à jour partielle](../../../../api/overview.md#mises-a-jour-partielles) : seuls les champs envoyés changent. Le corps accepte quatre champs :
+La modification passe par `PATCH /mariadb/v1alpha1/projects/{projectId}/clusters/{name}`, une [mise à jour partielle](../../../../api/overview.md#mises-a-jour-partielles) : seuls les champs envoyés changent. Le corps accepte cinq champs :
 
 | Champ | Règle |
 |-------|-------|
 | `version` | `v10.6`, `v10.11`, `v11.4` ou `v11.8` ; une version inférieure à la version actuelle est refusée (code `110203`) |
+| `preset` | Une préconfiguration de `GET /mariadb/v1alpha1/presets` (code `110107` sinon) ; les instances redémarrent |
 | `size` | 1 à 4096 Go, au moins la taille actuelle : une taille inférieure est refusée (code `110204`) |
-| `replicas` | Un passage entre standalone (`1`) et cluster (`2` à `8`) est refusé (`400`, code `110201`) |
+| `replicas` | `2` à `8` pour un cluster. Un passage entre standalone (`1`) et cluster est refusé (`400`, code `110201`) |
 | `external` | `true` ou `false` |
 
-La préconfiguration (`preset`) n'est pas modifiable par l'API. Par exemple, pour passer le disque à 20 Go :
+Par exemple, pour passer en `s1.medium` avec un disque de 20 Go :
 
 ```bash
 curl -sS -X PATCH "$HIKUBE_API/mariadb/v1alpha1/projects/$PROJECT_ID/clusters/demomariadb" \
   -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"size": 20}'
+  -d '{"preset": "s1.medium", "size": 20}'
 ```
 
 </TabItem>
@@ -119,14 +122,14 @@ GROUP BY table_schema;
 <Tabs groupId="interface">
 <TabItem value="console" label="Console" default>
 
-La page du cluster affiche les nouvelles valeurs dans les cartes **Version MariaDB** et **Taille allouée**, et l'état de l'**Accès externe** dans la carte **Connexion et réseau**.
+La page du cluster affiche les nouvelles valeurs dans les cartes **Version MariaDB**, **Réplicas**, **Taille allouée** et **Préconfiguration**, et l'état de l'**Accès externe** dans la carte **Connexion et réseau**.
 
 </TabItem>
 <TabItem value="api" label="API">
 
 ```bash
 curl -sS "$HIKUBE_API/mariadb/v1alpha1/projects/$PROJECT_ID/clusters/demomariadb" \
-  -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{status, version, size, external, host}'
+  -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{status, version, preset, replicas, size, external, host}'
 ```
 
 Les valeurs reflètent la nouvelle configuration, et `status` revient à `ready` une fois la mise à jour appliquée.

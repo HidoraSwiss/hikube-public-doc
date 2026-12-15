@@ -17,7 +17,7 @@ Redis on Hikube is deployed with a **Redis Sentinel** architecture for high avai
 - The host in the **Internal** zone, like the address in the **External** zone, follows the master: after a switchover, it automatically points to the new master, with no change of address.
 
 :::tip
-In production, choose at least 3 replicas at creation: this number cannot be changed afterwards.
+In production, choose at least 3 replicas at creation: a standalone cannot become a cluster afterwards.
 :::
 
 ### Which presets are available?
@@ -69,7 +69,7 @@ Enabling or disabling authentication on an existing cluster, like renewing its p
 ### How do I scale Redis?
 
 - **Vertically**: change the **Preset** and the **Volume size (GB)** via **Edit**. See [Change resources](./how-to/scale-resources.md).
-- **Horizontally**: the number of replicas is set at creation. To change it, [contact support](mailto:support@hidora.io).
+- **Horizontally**: a cluster can have between 2 and 8 replicas, set from **Edit**. A standalone stays so; to change mode, [contact support](mailto:support@hidora.io).
 
 ### How do I connect to Redis?
 

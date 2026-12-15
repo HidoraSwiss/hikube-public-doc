@@ -75,6 +75,14 @@ description: "Fix common Hikube disk problems: quota exceeded, minimum size, dis
 
 ---
 
+### The VM does not start: "Disk copy in progress"
+
+**Cause**: a disk of the VM is being copied. The VM cannot start during the copy (code `20211` with the API).
+
+**Solution**: follow the progress on the copy's page, then start the VM once the copy is **Ready**. See [Copy a disk](./how-to/copy-disk.md).
+
+---
+
 ### Disk deletion fails
 
 **Cause**: a VM still uses the disk, or the service is temporarily unavailable. The console shows one of these messages:

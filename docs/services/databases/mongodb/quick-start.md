@@ -78,9 +78,9 @@ Saisissez le **Nom du cluster**, par exemple `demo-mongo` (3 à 16 caractères :
 | Champ | Valeur conseillée pour ce guide | Remarque |
 |-------|----------------------------------|----------|
 | **Version MongoDB** | `8.0` | Versions proposées : 6.0, 7.0, 8.0 |
-| **Préconfiguration (Preset)** | `s1.small — 1 CPU / 2Gi` | Aucun preset n'est présélectionné ; non modifiable après création |
+| **Préconfiguration (Preset)** | `s1.small — 1 CPU / 2Gi` | Aucun preset n'est présélectionné ; modifiable ensuite, avec un redémarrage |
 | **Taille du disque (Go)** | `10` | Capacité de stockage par nœud |
-| **Nombre de réplicas** | `3 (Haute disponibilité max)` | `1` pour un simple test ; non modifiable après création |
+| **Nombre de réplicas** | `3 (Haute disponibilité max)` | `1` pour un simple test ; un standalone ne peut pas devenir un replica set ensuite |
 | **Accès externe** | Activé | Nécessaire pour vous connecter depuis votre poste |
 | **Sharding (Topologie distribuée)** | Désactivé | Voir [Configurer le sharding](./how-to/configure-sharding.md) |
 
@@ -128,7 +128,7 @@ curl -sS -X POST "$HIKUBE_API/mongodb/v1alpha1/projects/$PROJECT_ID/clusters" \
 | `version` | **Version MongoDB** | `v6`, `v7` ou `v8` |
 | `replicas` | **Nombre de réplicas** | `1` (standalone) ou `2` à `8` (replica set) ; le mode ne change plus après la création |
 | `size` | **Taille du disque (Go)** | 1 à 4096 |
-| `preset` | **Préconfiguration (Preset)** | Une préconfiguration de `GET /mongodb/v1alpha1/presets` (séries `u1`, `s1` et `m1`) ; non modifiable après la création |
+| `preset` | **Préconfiguration (Preset)** | Une préconfiguration de `GET /mongodb/v1alpha1/presets` (séries `u1`, `s1` et `m1`) ; modifiable ensuite, avec un redémarrage |
 | `external` | **Accès externe** | `true` pour exposer le cluster sur Internet |
 | `sharding` | **Sharding (Topologie distribuée)** | facultatif ; absent, le sharding est désactivé. Voir [Configurer le sharding](./how-to/configure-sharding.md) |
 

@@ -21,9 +21,9 @@ This guide explains how to adjust an existing PostgreSQL cluster from the [Hikub
 | **Preset** | Yes |
 | **Disk size (GB)** | Yes, upwards only |
 | **External access** | Yes |
-| **Number of replicas** | No, "The mode cannot be changed after creation". The form shows the current value (1, 2 or 3) |
+| **Number of replicas** | From 2 to 8 for a cluster. A standalone (1 replica) stays so: "The mode cannot be changed after creation" |
 
-To change the number of replicas of an existing cluster, [contact support](mailto:support@hidora.io).
+To switch from a standalone to a cluster, or the reverse, create a new cluster or [contact support](mailto:support@hidora.io).
 
 ## Available presets
 
@@ -65,6 +65,7 @@ The **Edit PostgreSQL cluster** page displays the **Cluster settings** card and 
 - **Preset**: select a higher preset to increase the CPU and memory of each node.
 - **Disk size (GB)**: enter the new capacity, at least equal to the current size. A lower value displays "The disk size cannot be reduced: N GB minimum." and is not saved.
 - **PostgreSQL Version**: select the target version. The form only offers the current version and the higher versions. A major version upgrade (for example 17 → 18) is done in place: the instance is stopped during the data migration.
+- **Number of replicas**: on a cluster, choose from 2 to 8 nodes. The field is greyed out on a standalone.
 - **External access**: enable or disable exposure on the public Internet.
 
 When you change the preset or the version, the warning "The cluster instances will restart" is displayed; for a version change, it reminds you that an upgraded version cannot be downgraded.

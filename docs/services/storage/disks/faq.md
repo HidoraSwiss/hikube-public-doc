@@ -39,7 +39,13 @@ Non. « La réduction de taille n'est pas supportée » : un disque ne peut qu'�
 
 ### Peut-on activer le chiffrement ou changer la réplication après la création ?
 
-Non. Le chiffrement et le type de réplication se choisissent à la création ; seule la taille est modifiable ensuite. Pour changer ces options, créez un nouveau disque et copiez-y les données.
+Non. Le chiffrement et le type de réplication se choisissent à la création ; seule la taille est modifiable ensuite. Pour changer la réplication ou chiffrer un disque en clair, créez une copie du disque avec les options voulues (voir [Copier un disque](./how-to/copy-disk.md)). La copie d'un disque chiffré reste chiffrée.
+
+---
+
+### Peut-on copier un disque ?
+
+Oui. La source **Copie d'un disque** crée un nouveau disque avec le contenu d'un disque du même projet. Le disque copié doit être **Prêt** ou attaché à une VM arrêtée, et la copie occupe deux fois sa taille du quota de stockage tant qu'elle n'est pas terminée. Voir [Copier un disque](./how-to/copy-disk.md).
 
 ---
 

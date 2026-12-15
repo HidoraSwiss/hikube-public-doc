@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Comment modifier les ressources d'un cluster Redis
 
-Ce guide explique comment ajuster un cluster Redis existant depuis la [console Hikube](https://console.hikube.cloud) : préconfiguration (CPU et mémoire), taille du volume, version, accès externe et authentification.
+Ce guide explique comment ajuster un cluster Redis existant depuis la [console Hikube](https://console.hikube.cloud) : préconfiguration (CPU et mémoire), taille du volume, nombre de réplicas, version, accès externe et authentification.
 
 ## Prérequis
 
@@ -25,9 +25,9 @@ Ce guide explique comment ajuster un cluster Redis existant depuis la [console H
 | **Taille du volume (Go)** | Oui, à la hausse uniquement |
 | **Accès externe** | Oui |
 | **Authentification requise** | Oui |
-| **Nombre de réplicas** | Non, « Le mode ne peut pas être modifié après création » |
+| **Nombre de réplicas** | De 2 à 8 pour un cluster. Un standalone (1 réplica) le reste : « Le mode ne peut pas être modifié après création » |
 
-Pour changer le nombre de réplicas, [contactez le support](mailto:support@hidora.io).
+Pour passer d'un standalone à un cluster, ou l'inverse, créez un nouveau cluster ou [contactez le support](mailto:support@hidora.io).
 
 ## Étapes
 
@@ -46,6 +46,7 @@ La page **Modifier le cluster** affiche la carte **Paramètres du cluster** et l
 - **Préconfiguration** : choisissez un preset supérieur si la mémoire est saturée. La mémoire du preset borne le volume de données que Redis peut garder en mémoire. Un cluster créé avec un ancien preset (`small`, `medium`…) le conserve tant que vous n'en choisissez pas un autre.
 - **Taille du volume (Go)** : « La taille de stockage allouée à chaque nœud du cluster ». Saisissez une taille au moins égale à la taille actuelle.
 - **Version Redis** : `8 (Latest)` ou `7`. Le formulaire propose les deux versions, mais seule la version actuelle ou une version supérieure est acceptée : sur un cluster en `8`, ne choisissez pas `7`.
+- **Nombre de réplicas** : sur un cluster, choisissez de 2 à 8 nœuds. Le champ est grisé sur un standalone.
 - **Accès externe** : « Autoriser l'accès au cluster depuis l'extérieur du réseau privé ».
 - **Authentification requise** : « Activer la protection par mot de passe ».
 
@@ -85,7 +86,7 @@ curl -sS -X PATCH "$HIKUBE_API/redis/v1alpha1/projects/$PROJECT_ID/clusters/demo
 - `version` : `v7` ou `v8` ;
 - `preset` : une préconfiguration proposée par `GET /redis/v1alpha1/presets`, qui donne aussi son CPU et sa mémoire ;
 - `size` : taille du volume de chaque nœud, en Go ;
-- `replicas` : l'API refuse de passer d'un nœud unique au mode cluster, ou l'inverse (code `120201`).
+- `replicas` : de `2` à `8` pour un cluster ; l'API refuse de passer d'un nœud unique au mode cluster, ou l'inverse (code `120201`).
 
 La réponse décrit le cluster mis à jour. Un changement de `authEnabled` ne s'applique aux serveurs qu'après un redémarrage : `restartRequired` vaut `true` jusqu'à l'appel de `POST /redis/v1alpha1/projects/{projectId}/clusters/{name}/restart` (voir [Redémarrer un cluster](./restart-cluster.md)).
 

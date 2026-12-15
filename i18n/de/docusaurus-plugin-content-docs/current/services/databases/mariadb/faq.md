@@ -39,13 +39,11 @@ Das **Preset** legt CPU und Arbeitsspeicher jedes Knotens fest. Die Presets ents
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-:::warning
-Das Preset kann nach der Erstellung nicht geändert werden. Dimensionieren Sie es entsprechend, oder wenden Sie sich an den Support, um es zu ändern.
-:::
+Das Preset kann nach der Erstellung über **Edit** geändert werden; die Instanzen des Clusters starten neu (siehe [Die Ressourcen eines Clusters ändern](./how-to/scale-resources.md)).
 
 ### Wie funktioniert die Replikation?
 
-Der Primary schreibt seine Änderungen in das Binary Log, das die Replicas nachspielen. Bei einem Ausfall des Primary befördert die Plattform automatisch eine Replica. Wählen Sie bei der Erstellung **3 (Max High Availability)** oder **5 (Ultra High Availability)** Replicas, um davon zu profitieren: Diese Anzahl ist danach nicht mehr änderbar.
+Der Primary schreibt seine Änderungen in das Binary Log, das die Replicas nachspielen. Bei einem Ausfall des Primary befördert die Plattform automatisch eine Replica. Wählen Sie bei der Erstellung **3 (Max High Availability)** oder **5 (Ultra High Availability)** Replicas, um davon zu profitieren: Ein Standalone kann danach nicht mehr zu einem Cluster werden.
 
 ### Wo finde ich die Verbindungsadresse?
 

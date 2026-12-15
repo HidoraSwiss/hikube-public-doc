@@ -49,7 +49,7 @@ AMQP clients connect on port **5672**, at one of the addresses in the cluster's 
 
 ### Can the number of replicas or the preset be changed after creation?
 
-No. The **Number of replicas** (and therefore the standalone or cluster mode) and the **Preset** are set at creation. The version (to a higher version), the disk size (upwards) and external access remain editable. See [Change a cluster's configuration](./how-to/scale-resources.md).
+Yes. The **Preset** is changed from **Edit** and restarts the instances. The **Number of replicas** of a cluster can range from 2 to 8; only the mode (standalone or cluster) is set at creation. The version (to a higher version), the disk size (upwards) and external access can also be changed. See [Change a cluster's configuration](./how-to/scale-resources.md).
 
 ### I have lost a user's password. How do I recover it?
 

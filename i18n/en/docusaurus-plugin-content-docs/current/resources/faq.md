@@ -100,7 +100,7 @@ See: [Key concepts - Quotas](../getting-started/concepts.md#quotas)
 
 ## 10. How does database high availability work?
 
-With several replicas, each managed service automatically fails over to a healthy replica if the primary instance fails. The number of replicas is chosen at creation.
+With several replicas, each managed service automatically fails over to a healthy replica if the primary instance fails. The mode, standalone or cluster, is chosen at creation.
 
 See: [PostgreSQL - Concepts](../services/databases/postgresql/concepts.md), [Redis - Concepts](../services/databases/redis/concepts.md)
 

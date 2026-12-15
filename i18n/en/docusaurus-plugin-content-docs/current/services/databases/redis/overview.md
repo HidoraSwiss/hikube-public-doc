@@ -60,7 +60,8 @@ graph TD
 | Password rotation | Yes |
 | Version upgrade, preset change, volume size increase, change of external access and authentication | Yes |
 | Cluster restart | Yes |
-| Changing the number of replicas after creation | No, [contact support](mailto:support@hidora.io) |
+| Changing the number of replicas of a cluster (2 to 8) | Yes |
+| Switching from standalone to cluster, or the reverse, after creation | No, [contact support](mailto:support@hidora.io) |
 
 ---
 

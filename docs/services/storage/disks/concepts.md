@@ -14,9 +14,9 @@ Un disque Hikube est un **volume bloc persistant** appartenant à un **projet**.
 ```mermaid
 stateDiagram-v2
     [*] --> EnCreation: Créer le disque
-    EnCreation --> Telechargement: disque système (image)
+    EnCreation --> Telechargement: disque système (image) ou copie
     EnCreation --> Pret: disque vide
-    Telechargement --> Pret: image importée
+    Telechargement --> Pret: image importée ou copie terminée
     Pret --> EnCoursUtilisation: attaché à une VM
     EnCoursUtilisation --> Pret: détaché (ou VM supprimée)
     Pret --> [*]: Supprimer
@@ -38,6 +38,7 @@ stateDiagram-v2
 | **Disque** | Volume de stockage bloc persistant, géré depuis le menu **Infrastructure** → **Disques**. |
 | **Disque Vide** | Disque de données brut, à formater et monter dans la VM (affiché **Disque donnée** dans la liste). |
 | **Disque Système** | Disque créé à partir d'une image système, utilisable comme disque de démarrage d'une VM. |
+| **Copie d'un disque** | Nouveau disque avec le contenu d'un disque du projet, qui reste intact. |
 | **Image cloud** | Image de système d'exploitation du catalogue Hikube, choisie par OS et par version. |
 | **Image personnalisée** | Image ISO ou QCOW2 importée depuis une URL HTTPS que vous fournissez. |
 | **Réplication** | Copie des données du disque sur plusieurs nœuds, en mode synchrone ou asynchrone. |
@@ -51,7 +52,7 @@ stateDiagram-v2
 | Statut | Signification |
 |--------|---------------|
 | **En création** | Le disque est en cours de provisionnement |
-| **Téléchargement** | L'image d'un disque système est en cours d'import ; la progression est affichée en pourcentage |
+| **Téléchargement** | L'image d'un disque système est en cours d'import, ou le contenu d'un autre disque en cours de copie ; la progression est affichée en pourcentage |
 | **Prêt** | Le disque est provisionné et n'est attaché à aucune VM |
 | **En cours d'utilisation** | Le disque est attaché à une VM |
 | **Erreur** | Le téléchargement de l'image ou le provisionnement a échoué |
@@ -61,12 +62,13 @@ stateDiagram-v2
 
 ## Source du disque
 
-L'étape **Source** de l'assistant propose deux choix :
+L'étape **Source** de l'assistant propose trois choix :
 
 - **Disque Vide** : « Un espace de stockage brut qui pourra être formaté et monté sur une machine virtuelle. »
 - **Disque Système** : « Un disque contenant un système d'exploitation pré-installé. » Vous choisissez alors une image dans **Image Système / Source** :
   - une **image cloud** du catalogue (OS puis **Version**) ;
   - ou **Image perso** : une **URL de l'image (ISO/QCOW2)**. L'URL doit utiliser HTTPS ; les adresses IP privées ou locales sont refusées.
+- **Copie d'un disque** : « Un nouveau disque avec le contenu d'un disque du projet, qui reste intact. » Voir [Copier un disque](./how-to/copy-disk.md).
 
 :::note Taille minimale selon l'image
 Un disque système doit faire au moins **40 Go** pour Oracle Linux et **28 Go** pour Windows Server ; 20 Go suffisent pour les autres images. La console relève la taille à ce minimum quand vous choisissez l'image. Le coût estimé d'un disque Windows inclut la licence Windows.
@@ -90,7 +92,7 @@ La **Réplication Asynchrone** est sélectionnée par défaut.
 L'interrupteur **Chiffrement du disque** active le chiffrement **LUKS** des données au repos. Un disque chiffré est signalé par le badge **Chiffré** dans la liste et utilise un tarif distinct.
 
 :::warning Options fixées à la création
-La source, la réplication et le chiffrement se choisissent à la création. Seule la **taille** d'un disque peut être modifiée ensuite, et uniquement à la hausse.
+La source, la réplication et le chiffrement se choisissent à la création. Seule la **taille** d'un disque peut être modifiée ensuite, et uniquement à la hausse. Pour changer la réplication ou chiffrer des données existantes, [copiez le disque](./how-to/copy-disk.md) avec les options voulues.
 :::
 
 ---
@@ -125,3 +127,4 @@ L'assistant affiche un **Coût estimé** : le tarif par Go et par mois, et le co
 - [Démarrage rapide](./quick-start.md) : créer un disque et l'utiliser dans une VM
 - [Attacher un disque à une VM](./how-to/attach-to-vm.md)
 - [Créer un disque système à partir d'une image](./how-to/create-from-image.md)
+- [Copier un disque](./how-to/copy-disk.md)

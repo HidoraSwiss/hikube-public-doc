@@ -13,7 +13,7 @@ Diese Anleitung erklärt, wie Sie über die [Hikube-Konsole](https://console.hik
 - Grundkenntnisse in Redis (siehe [Schnellstart](../quick-start.md))
 
 :::warning
-Über die Hochverfügbarkeit wird **bei der Erstellung** entschieden: Die Anzahl der Replicas kann danach nicht mehr geändert werden. Um einen bestehenden Cluster umzuwandeln, [wenden Sie sich an den Support](mailto:support@hidora.io) oder erstellen Sie einen neuen Cluster.
+Über die Hochverfügbarkeit wird **bei der Erstellung** entschieden: Ein Standalone (1 Replica) kann danach nicht mehr zu einem Cluster werden. Um einen bestehenden Standalone umzuwandeln, [wenden Sie sich an den Support](mailto:support@hidora.io) oder erstellen Sie einen neuen Cluster.
 :::
 
 ## Schritte

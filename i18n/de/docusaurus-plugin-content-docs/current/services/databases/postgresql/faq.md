@@ -39,7 +39,7 @@ Das Preset kann nach der Erstellung über **Edit** geändert werden. Die Festleg
 - **2 (High Availability)**: Ein Standby ist bereit, bei einem Ausfall des Primary zu übernehmen.
 - **3 (Max High Availability)**: empfohlen für kritische Produktion.
 
-Die Anzahl der Replicas kann nach der Erstellung nicht geändert werden; wenden Sie sich an den Support, wenn Sie sie ändern müssen.
+Ein Standalone kann nach der Erstellung nicht mehr zu einem Cluster werden; wenden Sie sich an den Support, wenn Sie das benötigen. Ein Cluster kann 2 bis 8 Replicas haben, einstellbar über **Edit**.
 
 ### Wo finde ich die Verbindungsadresse?
 

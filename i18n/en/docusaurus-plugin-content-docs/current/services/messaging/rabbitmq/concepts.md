@@ -81,7 +81,7 @@ The **Number of replicas** field of the wizard offers three values:
 | 5 | **5 (Ultra High Availability)** | 5-node cluster, tolerating the loss of two nodes. |
 
 :::warning Mode set at creation
-The mode (standalone or cluster) and the number of replicas cannot be changed after creation: the console displays "The mode cannot be changed after creation". To change mode, create a new cluster.
+The mode (standalone or cluster) cannot be changed after creation: for a standalone, the console displays "The mode cannot be changed after creation". To change mode, create a new cluster. A cluster can have from 2 to 8 replicas after its creation.
 :::
 
 ---
@@ -198,11 +198,11 @@ The **Preset** sets the CPU and memory resources of each node. Presets are the [
 | `m1.4xlarge` | 16 | 128Gi |
 | `m1.8xlarge` | 32 | 256Gi |
 
-The preset **cannot be changed after creation**.
+The preset can be changed after creation; the cluster instances restart (see [Change a cluster's configuration](./how-to/scale-resources.md)).
 
 The wizard does not preselect any preset: choose one to continue. Each option shows its resources, for example “u1.medium — 1 CPU / 4Gi”. If the list cannot be loaded, the wizard displays “The preset list could not be loaded. Try again later or contact support.”
 
-A cluster created with a former preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` or `2xlarge`) keeps it and runs as before: the **Edit** form shows it as is and saves it unchanged. Since the preset cannot be changed after creation, [contact support](mailto:support@hidora.io) for this change. If a cluster's resources were set outside its preset, the form says so with the mention “(override)”.
+A cluster created with a former preset (`nano`, `micro`, `small`, `medium`, `large`, `xlarge` or `2xlarge`) keeps it and runs as before: the **Edit** form shows it as is and saves it unchanged as long as you do not choose another one. If a cluster's resources were set outside its preset, the form says so with the mention “(override)”.
 
 ---
 
@@ -212,7 +212,7 @@ A cluster created with a former preset (`nano`, `micro`, `small`, `medium`, `lar
 |-----------|--------|
 | Cluster name | 3 to 16 characters: lowercase letters, digits and hyphens; starts with a letter, ends with a letter or a digit |
 | Available versions | 4.2, 4.1, 4.0, 3.13; upgrade only after creation |
-| Replicas | 1, 3 or 5 (set at creation) |
+| Replicas | 1, 3 or 5 at creation; then 2 to 8 for a cluster |
 | Vhost name | Lowercase letters, digits and hyphens; starts with a letter, ends with a letter or a digit |
 | Username | 3 to 16 characters: lowercase letters, digits and hyphens; starts with a letter, ends with a letter or a digit. Some names, such as `admin` or `root`, are reserved |
 | Disk size | 1 to 4096 GB per node, within the project's storage quota; increase only |
