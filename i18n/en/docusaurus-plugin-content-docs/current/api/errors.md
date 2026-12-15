@@ -81,6 +81,9 @@ This uniform response is intentional: it reveals nothing about the existence of 
 | `10008` | 429 | Too many requests: wait for the `Retry-After` delay, then retry (see [Rate limits](#limites-de-debit)) |
 | `10005` | 403 or 400 | Denied by a platform rule: the message names the rejected field, `details` the rule and its reason |
 | `10006` | 400 | An `updateMask` path does not designate any updatable field of the `PATCH` request (see [Partial updates](./overview.md#mises-a-jour-partielles)) |
+| `10009` | 400 | Invalid page request: negative `pageSize`, or a `pageToken` that does not come from the same list (see [Pagination](./overview.md#pagination)) |
+| `10010` | 400 | The resource is being deleted: it can be read, not changed, and its name cannot be reused yet. Retry once `GET` answers `404` |
+| `10011` | 400 | The organization of the project is suspended: every request on its projects is denied, reads included. Contact support |
 
 A client that cancels its request or exceeds its own timeout receives `499` or `504`, without a numeric code.
 
@@ -153,17 +156,23 @@ A few useful business codes:
 | `20201` / `20202` | 400 | The VM is already started / already stopped |
 | `20204`, `20205`, `20207` | 400 | Requested GPU unavailable, insufficient quantity, or impossible to gather on a single server |
 | `20206` | 400 | No public IPv4 address left |
+| `20208` | 400 | The system disk can only be replaced, detached or moved while the VM is stopped: stop it first |
 | `20209` | 400 | The VM cannot start yet: its latest update is still being applied. Retry in a few seconds |
+| `20210`, `30202` | 400 | The project's storage quota is not enough for the disks to create or expand; `details` gives the requested and available sizes. Copying a disk needs twice its size during the copy |
 | `20211` | 400 | A disk of the VM is being copied: the VM can start once the copy is ready |
 | `30007` | 400 | The disk is attached to a VM: detach it before deleting it |
 | `30106` | 400 | Invalid disk source: image and disk both sent, or invalid name for the disk to copy |
 | `30107` | 400 | The disk to copy does not exist in the project |
+| `30201` | 400 | The disk is detached, but a running VM still uses it: it can be deleted once the VM has restarted or stopped |
 | `30203` | 400 | The disk to copy is mounted by a running VM: stop it first |
 | `30204` | 400 | The disk to copy is not ready (still being created, or in error). Retry once the disk is ready |
 | `30205` | 400 | The disk to copy is being deleted |
 | `30206` | 400 | The disk to copy is already being copied. Retry once that copy is ready |
+| `70209` | 400 | The project's quota is not enough to change the size or the number of replicas of the control plane: raise the quota |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Switching from a single instance to a replicated cluster (or the reverse) is not possible after creation |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Restart of a database still being created: nothing to restart, retry once the cluster is ready |
+| `110206`, `140206` | 400 | User password rotation not available yet: the current password stays valid |
+| `110207` | 400 | Cluster just created: retry the user creation in a few seconds |
 | `160003` / `160012` | 409 | The VPC / the subnet is still used by VMs, listed in `details` |
 | `160152` | 400 | The address range overlaps an existing subnet |
 | `170101` | 400 | Invalid usage period: format other than `YYYY-MM`, month in the future, before `2026-11` or more than 12 months back |

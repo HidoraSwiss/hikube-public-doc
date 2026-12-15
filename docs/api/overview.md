@@ -23,18 +23,18 @@ L'API publique est en **préversion** (`v1alpha1`). Les chemins, les champs et l
 | Domaine | Préfixe des chemins | Opérations |
 |---------|---------------------|------------|
 | Machines virtuelles | `/instance/v1alpha1` | Créer, lister, consulter, modifier, supprimer ; démarrer, arrêter, redémarrer ; recharger le cloud-init. Catalogues : images (`/cloud-images`) et types d'instance (`/instance-types`) |
-| Disques | `/disk/v1alpha1` | Créer, lister, consulter, agrandir, supprimer |
+| Disques | `/disk/v1alpha1` | Créer (vide, depuis une image ou par copie d'un disque), lister, consulter, agrandir, supprimer |
 | Buckets S3 | `/bucket/v1alpha1` | Créer, lister, consulter, supprimer ; gérer les utilisateurs d'un bucket et faire tourner leurs clés |
-| Kubernetes | `/kubernetes/v1alpha1` | Créer, lister, consulter, modifier, supprimer un cluster ; télécharger son kubeconfig. Catalogues : versions, presets |
-| Réseau | `/network/v1alpha1` | VPC et sous-réseaux : créer, lister, consulter, supprimer |
+| Kubernetes | `/kubernetes/v1alpha1` | Créer, lister, consulter, modifier, supprimer un cluster ; télécharger son kubeconfig ; consulter l'état de son plan de contrôle. Catalogues : versions, presets |
+| Réseau | `/network/v1alpha1` | VPC et sous-réseaux : créer, lister, consulter, supprimer ; lister les ressources rattachées à un sous-réseau |
 | PostgreSQL | `/postgres/v1alpha1` | Clusters (dont le redémarrage), bases, utilisateurs (dont la rotation du mot de passe). Catalogues : presets, extensions |
-| MariaDB | `/mariadb/v1alpha1` | Clusters (dont le redémarrage), bases, utilisateurs (dont la rotation du mot de passe). Catalogue : presets |
+| MariaDB | `/mariadb/v1alpha1` | Clusters (dont le redémarrage), bases, utilisateurs. Catalogue : presets |
 | MongoDB | `/mongodb/v1alpha1` | Clusters (dont le redémarrage), bases, utilisateurs (dont la rotation du mot de passe). Catalogue : presets |
 | Redis | `/redis/v1alpha1` | Clusters (dont le redémarrage), rotation du mot de passe. Catalogue : presets |
 | RabbitMQ | `/rabbitmq/v1alpha1` | Clusters (dont le redémarrage), utilisateurs, vhosts. Catalogue : presets |
 | Sauvegardes | `/backup/v1alpha1` | Destinations, programmations (`plans`), sauvegardes à la demande et leur suivi (`jobs`), archives (`backups`), restaurations (`restores`), dont la restauration PostgreSQL à un instant précis ; annuler une sauvegarde ou une restauration en cours. Pour les VM, les disques et les bases PostgreSQL et MariaDB |
 | GPU | `/gpu/v1alpha1` | Catalogue des GPU disponibles (l'attribution se fait sur la VM ou le groupe de nœuds) |
-| Tarifs | `/billing/v1alpha1` | Grilles tarifaires (VM, bases de données, Kubernetes, licences, GPU, réseau, stockage bloc et objet) |
+| Tarifs et consommation | `/billing/v1alpha1` | Grilles tarifaires (VM, bases de données, Kubernetes, licences, GPU, réseau, stockage bloc et objet) ; consommation d'un projet sur un mois, au prix du catalogue |
 
 La liste exhaustive des opérations, avec leurs paramètres et leurs réponses, est dans la [référence de l'API](./reference/hikube-api.info.mdx).
 
@@ -96,6 +96,26 @@ Les catalogues (images, types d'instance, versions, presets, GPU, tarifs) ne dé
 
 ---
 
+## Pagination {#pagination}
+
+Les listes de ressources d'un projet peuvent être lues page par page, avec deux paramètres de requête :
+
+- `pageSize` : nombre maximal d'éléments par page, 500 au plus (une valeur supérieure est ramenée à 500). Avec `pageToken` seul, une page compte 100 éléments.
+- `pageToken` : valeur de `nextPageToken` dans la réponse précédente. Absent pour la première page.
+
+```bash
+curl -sS "$HIKUBE_API/disk/v1alpha1/projects/$PROJECT_ID/disks?pageSize=50" \
+  -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{totalCount, nextPageToken, names: [.disks[].name]}'
+```
+
+Répétez la requête avec le `nextPageToken` reçu, jusqu'à ce qu'il soit vide : c'est la dernière page. `totalCount` donne le nombre total d'éléments, identique sur chaque page.
+
+Sans aucun de ces paramètres, la liste entière est renvoyée. Seule exception : la liste des ressources rattachées à un sous-réseau (`/members`) renvoie toujours des pages, de 100 éléments par défaut.
+
+Les catalogues et les listes du service de sauvegarde ne sont pas paginés. Un `pageSize` négatif, ou un `pageToken` qui vient d'une autre liste, est refusé avec le code `10009` (voir [Erreurs](./errors.md)).
+
+---
+
 ## Mises à jour partielles {#mises-a-jour-partielles}
 
 Toutes les requêtes `PATCH` suivent la même règle : **seuls les champs envoyés sont modifiés**. Il n'est pas nécessaire de relire la ressource et de la renvoyer en entier.
@@ -106,7 +126,7 @@ Toutes les requêtes `PATCH` suivent la même règle : **seuls les champs envoy�
 - **Liste ou carte** : envoyée, elle remplace celle en place, et `[]` ou `{}` la vide. `{"network": {"vpcs": []}}` détache tous les VPC d'une VM ; `{"config": {"databases": {}}}` retire tous les droits d'un utilisateur de base de données.
 - **Configuration libre** (surcharges Helm d'un cluster Kubernetes : `config.cni`, `config.dns`, `config.verticalPodAutoscaler`, `configOverride` des addons) : un objet envoyé remplace la surcharge en place, `{}` ne change rien, et `null` la retire.
 - **Corps vide** : `{}` ne modifie rien et renvoie la ressource telle qu'elle est enregistrée.
-- **Champs non modifiables** : le nom et les identifiants du chemin sont ignorés s'ils figurent dans le corps. Un champ fixé à la création (par exemple le mode d'un cluster de base de données, standalone ou répliqué) peut être renvoyé avec sa valeur actuelle ; une autre valeur est refusée avec un code propre au service. Un champ absent de la requête de modification (comme `preset` sur MariaDB ou `image` sur une VM) est refusé comme champ inconnu (`400`).
+- **Champs non modifiables** : le nom et les identifiants du chemin sont ignorés s'ils figurent dans le corps. Un champ fixé à la création (par exemple le mode d'un cluster de base de données, standalone ou répliqué) peut être renvoyé avec sa valeur actuelle ; une autre valeur est refusée avec un code propre au service. Un champ absent de la requête de modification (comme `image` sur une VM) est refusé comme champ inconnu (`400`).
 
 Par exemple, pour activer l'accès externe d'un cluster Redis sans rien changer d'autre :
 
