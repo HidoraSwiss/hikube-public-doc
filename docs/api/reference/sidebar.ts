@@ -193,7 +193,13 @@ const sidebar: SidebarsConfig = {
         {
           type: "doc",
           id: "api/reference/billing-service-list-object-storage-prices",
-          label: "List object storage prices (per GiB)",
+          label: "List object storage prices (per GB)",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/reference/billing-service-get-project-usage",
+          label: "Get the priced usage of a project over a calendar month",
           className: "api-method get",
         },
       ],
@@ -422,6 +428,12 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "api/reference/kubernetes-service-get-kubernetes-cluster-kubeconfig",
           label: "Get kubeconfig",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/reference/kubernetes-service-get-kubernetes-cluster-control-plane-status",
+          label: "Get control plane status",
           className: "api-method get",
         },
         {
@@ -705,6 +717,18 @@ const sidebar: SidebarsConfig = {
           id: "api/reference/network-service-delete-subnet",
           label: "Delete Subnet",
           className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "api/reference/network-service-list-project-subnets",
+          label: "List Project Subnets",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/reference/network-service-list-subnet-members",
+          label: "List Subnet Members",
+          className: "api-method get",
         },
       ],
     },

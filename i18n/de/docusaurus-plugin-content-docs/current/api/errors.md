@@ -142,7 +142,7 @@ Jeder Dienst hat seinen eigenen Codebereich. Die letzten Ziffern folgen überall
 | `140xxx` | RabbitMQ |
 | `150xxx` | MongoDB |
 | `160xxx` | Netzwerk |
-| `170xxx` | Preise |
+| `170xxx` | Preise und Verbrauch |
 | `180xxx` | Backups |
 
 Einige nützliche fachliche Codes:
@@ -154,11 +154,20 @@ Einige nützliche fachliche Codes:
 | `20204`, `20205`, `20207` | 400 | Angeforderte GPU nicht verfügbar, in unzureichender Anzahl oder nicht auf demselben Server zusammenführbar |
 | `20206` | 400 | Keine öffentliche IPv4-Adresse mehr verfügbar |
 | `20209` | 400 | Die VM kann noch nicht starten: Ihre letzte Änderung wird noch angewendet. Versuchen Sie es in einigen Sekunden erneut |
+| `20211` | 400 | Eine Disk der VM wird gerade kopiert: Die VM kann starten, sobald die Kopie bereit ist |
 | `30007` | 400 | Die Disk ist an eine VM angehängt: Trennen Sie sie, bevor Sie sie löschen |
+| `30106` | 400 | Ungültige Quelle der Disk: Image und Disk zusammen gesendet, oder ungültiger Name der zu kopierenden Disk |
+| `30107` | 400 | Die zu kopierende Disk existiert nicht im Projekt |
+| `30203` | 400 | Die zu kopierende Disk ist von einer laufenden VM eingebunden: Stoppen Sie diese zuerst |
+| `30204` | 400 | Die zu kopierende Disk ist nicht bereit (wird noch erstellt oder ist fehlerhaft). Versuchen Sie es erneut, sobald die Disk bereit ist |
+| `30205` | 400 | Die zu kopierende Disk wird gerade gelöscht |
+| `30206` | 400 | Die zu kopierende Disk wird bereits kopiert. Versuchen Sie es erneut, sobald diese Kopie bereit ist |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Wechsel von einer einzelnen Instanz zu einem replizierten Cluster (oder umgekehrt) nach der Erstellung nicht möglich |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Neustart einer Datenbank, die noch erstellt wird: Es gibt nichts neu zu starten, versuchen Sie es erneut, sobald der Cluster bereit ist |
 | `160003` / `160012` | 409 | Das VPC / das Subnetz wird noch von VMs verwendet, die in `details` aufgeführt sind |
 | `160152` | 400 | Der Adressbereich überschneidet sich mit einem bestehenden Subnetz |
+| `170101` | 400 | Ungültiger Verbrauchszeitraum: anderes Format als `JJJJ-MM`, Monat in der Zukunft, vor `2026-11` oder mehr als 12 Monate zurück |
+| `170500` | 500 | Verbrauch des Projekts vorübergehend nicht verfügbar: Versuchen Sie es später erneut |
 | `180200` | 400 | Das Backup-Ziel ist noch nicht bereit |
 | `180205` | 400 | Für diese Anwendung läuft bereits eine Wiederherstellung |
 | `180214` | 400 | Der angeforderte Wiederherstellungszeitpunkt liegt außerhalb des Wiederherstellungsfensters |
