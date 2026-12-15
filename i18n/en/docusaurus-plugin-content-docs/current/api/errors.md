@@ -142,7 +142,7 @@ Each service has its own code range. The last digits follow the same logic every
 | `140xxx` | RabbitMQ |
 | `150xxx` | MongoDB |
 | `160xxx` | Networking |
-| `170xxx` | Pricing |
+| `170xxx` | Pricing and usage |
 | `180xxx` | Backups |
 
 A few useful business codes:
@@ -154,11 +154,20 @@ A few useful business codes:
 | `20204`, `20205`, `20207` | 400 | Requested GPU unavailable, insufficient quantity, or impossible to gather on a single server |
 | `20206` | 400 | No public IPv4 address left |
 | `20209` | 400 | The VM cannot start yet: its latest update is still being applied. Retry in a few seconds |
+| `20211` | 400 | A disk of the VM is being copied: the VM can start once the copy is ready |
 | `30007` | 400 | The disk is attached to a VM: detach it before deleting it |
+| `30106` | 400 | Invalid disk source: image and disk both sent, or invalid name for the disk to copy |
+| `30107` | 400 | The disk to copy does not exist in the project |
+| `30203` | 400 | The disk to copy is mounted by a running VM: stop it first |
+| `30204` | 400 | The disk to copy is not ready (still being created, or in error). Retry once the disk is ready |
+| `30205` | 400 | The disk to copy is being deleted |
+| `30206` | 400 | The disk to copy is already being copied. Retry once that copy is ready |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Switching from a single instance to a replicated cluster (or the reverse) is not possible after creation |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Restart of a database still being created: nothing to restart, retry once the cluster is ready |
 | `160003` / `160012` | 409 | The VPC / the subnet is still used by VMs, listed in `details` |
 | `160152` | 400 | The address range overlaps an existing subnet |
+| `170101` | 400 | Invalid usage period: format other than `YYYY-MM`, month in the future, before `2026-11` or more than 12 months back |
+| `170500` | 500 | Project usage temporarily unavailable: retry later |
 | `180200` | 400 | The backup destination is not ready yet |
 | `180205` | 400 | A restore is already in progress for this application |
 | `180214` | 400 | The requested restore point is outside the restore window |

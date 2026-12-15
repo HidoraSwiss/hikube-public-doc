@@ -142,7 +142,7 @@ Chaque service a sa plage de codes. Les derniers chiffres suivent la même logiq
 | `140xxx` | RabbitMQ |
 | `150xxx` | MongoDB |
 | `160xxx` | Réseau |
-| `170xxx` | Tarifs |
+| `170xxx` | Tarifs et consommation |
 | `180xxx` | Sauvegardes |
 
 Quelques codes métier utiles :
@@ -154,11 +154,20 @@ Quelques codes métier utiles :
 | `20204`, `20205`, `20207` | 400 | GPU demandé indisponible, en quantité insuffisante, ou impossible à réunir sur un même serveur |
 | `20206` | 400 | Plus d'adresse IPv4 publique disponible |
 | `20209` | 400 | La VM ne peut pas encore démarrer : sa dernière modification est en cours d'application. Réessayez dans quelques secondes |
+| `20211` | 400 | Un disque de la VM est en cours de copie : la VM peut démarrer une fois la copie prête |
 | `30007` | 400 | Le disque est attaché à une VM : détachez-le avant de le supprimer |
+| `30106` | 400 | Source du disque invalide : image et disque envoyés ensemble, ou nom du disque à copier invalide |
+| `30107` | 400 | Le disque à copier n'existe pas dans le projet |
+| `30203` | 400 | Le disque à copier est monté par une VM démarrée : arrêtez-la d'abord |
+| `30204` | 400 | Le disque à copier n'est pas prêt (en cours de création ou en erreur). Réessayez une fois le disque prêt |
+| `30205` | 400 | Le disque à copier est en cours de suppression |
+| `30206` | 400 | Le disque à copier est déjà en cours de copie. Réessayez une fois cette copie prête |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Passage d'une instance unique à un cluster répliqué (ou l'inverse) impossible après la création |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Redémarrage d'une base encore en cours de création : rien à redémarrer, réessayez une fois le cluster prêt |
 | `160003` / `160012` | 409 | Le VPC / le sous-réseau est encore utilisé par des VM, listées dans `details` |
 | `160152` | 400 | La plage d'adresses chevauche un sous-réseau existant |
+| `170101` | 400 | Période de consommation invalide : format autre que `AAAA-MM`, mois futur, antérieur à `2026-11` ou vieux de plus de 12 mois |
+| `170500` | 500 | Consommation du projet momentanément indisponible : réessayez plus tard |
 | `180200` | 400 | La destination de sauvegarde n'est pas encore prête |
 | `180205` | 400 | Une restauration est déjà en cours pour cette application |
 | `180214` | 400 | L'instant de restauration demandé sort de la fenêtre de restauration |

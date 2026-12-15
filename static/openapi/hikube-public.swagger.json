@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "title": "Hikube API",
-    "description": "Manage the resources of the Hikube platform.\n\n## Errors\n\nAn error response carries an HTTP status for the class of the error and a JSON body (`ErrorResponse`) whose `code` identifies the precise error:\n\n```json\n{\"requestId\": \"4bf92f3577b34da6a3ce929d0e0e4736\", \"code\": 20101, \"message\": \"invalid name: must be at least 3 characters\", \"details\": []}\n```\n\nA code reads as a service prefix followed by three digits: `001`–`099` are platform errors (not found, already exists, unavailable…), `100`–`199` invalid input, `200`–`299` business rules. Handle errors on `code`: the wording of `message` may change.\n\n### Common\n\n| Code | Error |\n|------|-------|\n| 10001 | Authentication failed: invalid bearer token |\n| 10002 | Permission denied: missing or invalid credentials, or credentials that do not allow this operation |\n| 10003 | Event stream ticket expired |\n| 10004 | The api-key could not be checked (temporary); retry, the key is not known to be invalid |\n| 10005 | Refused by a platform admission policy; the message names the field, `details` the policy and its reason |\n| 10006 | Invalid update_mask: a path names no updatable field, or one key of a collection |\n| 10008 | Too many requests (HTTP 429); wait for the `Retry-After` header, then retry |\n\n### Instance\n\n| Code | Error |\n|------|-------|\n| 20001 | Instance not found |\n| 20002 | Instance already exists |\n| 20003 | Permission denied on the instance |\n| 20004 | Instance modified concurrently; retry |\n| 20005 | Instance platform unavailable |\n| 20006 | Instance provisioning failed |\n| 20007 | A dependency of the instance is not ready |\n| 20008 | The disks of the instance could not be read |\n| 20009 | A disk of the instance could not be created or updated |\n| 20100 | Invalid project_id |\n| 20101 | Invalid instance name |\n| 20102 | Invalid instance_type |\n| 20103 | Unknown instance_type |\n| 20104 | Invalid image, or image missing while the first disk has none |\n| 20105 | Unknown cloud image |\n| 20106 | disks is required |\n| 20107 | Invalid disk name |\n| 20108 | Invalid disk size |\n| 20109 | Duplicate disk name |\n| 20110 | Invalid SSH key |\n| 20111 | Invalid port number (above 65535) |\n| 20112 | Unknown GPU type |\n| 20113 | VPC not found in the project |\n| 20114 | The instance type has too little RAM for a GPU (4 GiB minimum) |\n| 20115 | User data cannot be set on a Windows instance: the platform generates it |\n| 20200 | Disk already attached to another instance |\n| 20201 | Instance already running |\n| 20202 | Instance already stopped |\n| 20203 | Instance cannot be restarted in its current state |\n| 20204 | GPU type not available |\n| 20205 | Not enough GPUs available to start the instance |\n| 20206 | No public IPv4 address available |\n| 20207 | No single node can host all the requested GPUs |\n| 20208 | The system disk of an instance cannot be replaced, detached or moved |\n\n### Disk\n\n| Code | Error |\n|------|-------|\n| 30001 | Disk not found |\n| 30002 | Disk already exists |\n| 30003 | Permission denied on the disk |\n| 30005 | Disk platform unavailable |\n| 30006 | Disk provisioning failed |\n| 30007 | Disk attached to an instance |\n| 30100 | Invalid project_id |\n| 30101 | Invalid disk name |\n| 30102 | Invalid disk size |\n| 30103 | Unknown cloud image |\n| 30104 | Invalid custom image URL |\n| 30105 | Invalid custom image OS |\n| 30200 | Disk cannot be shrunk |\n| 30201 | Disk detached but still used by a running instance until it restarts |\n\n### Project\n\n| Code | Error |\n|------|-------|\n| 40001 | Project not found |\n| 40002 | Project already exists |\n| 40003 | Permission denied on the project |\n| 40005 | Project platform unavailable |\n| 40006 | Project provisioning failed |\n| 40100 | Invalid organization_id |\n| 40101 | Invalid project name |\n| 40102 | Invalid hostname |\n| 40103 | Invalid CPU quota |\n| 40104 | Invalid memory quota |\n| 40105 | Invalid storage quota |\n| 40200 | etcd cannot be disabled while Kubernetes clusters exist |\n| 40201 | A quota cannot be lowered below current usage |\n| 40202 | A quota cannot exceed what the organization has left |\n\n### Bucket\n\n| Code | Error |\n|------|-------|\n| 50001 | Bucket not found |\n| 50002 | Bucket already exists |\n| 50003 | Permission denied on the bucket |\n| 50005 | Bucket platform unavailable |\n| 50010 | Bucket user not found |\n| 50011 | Bucket user already exists |\n| 50100 | Invalid project_id |\n| 50101 | Invalid bucket name |\n| 50102 | Invalid bucket username |\n\n### IAM\n\n| Code | Error |\n|------|-------|\n| 60001 | User not found |\n| 60002 | User already exists |\n| 60003 | Permission denied, including an api-key scope above the caller's own |\n| 60005 | IAM platform unavailable |\n| 60006 | Api-key not found |\n| 60007 | Api-key store failure; retrying is safe |\n| 60008 | Api-keys are not enabled |\n| 60009 | Api-key limit of the project reached |\n| 60100 | Invalid organization_id |\n| 60101 | Invalid username |\n| 60102 | Invalid email |\n| 60103 | Invalid first name |\n| 60104 | Invalid last name |\n| 60105 | Invalid project_id |\n| 60106 | Invalid api-key scope |\n| 60107 | Invalid api-key id |\n| 60108 | Invalid api-key name |\n| 60109 | Invalid api-key validity |\n\n### Organization\n\n| Code | Error |\n|------|-------|\n| 60001 | Organization not found |\n| 60100 | Invalid organization_id |\n\n### Kubernetes\n\n| Code | Error |\n|------|-------|\n| 70001 | Cluster not found |\n| 70002 | Cluster already exists |\n| 70003 | Permission denied on the cluster |\n| 70005 | Kubernetes platform unavailable |\n| 70006 | Cluster provisioning failed |\n| 70100 | Invalid project_id |\n| 70101 | Invalid cluster name |\n| 70102 | Invalid version |\n| 70103 | Unsupported Kubernetes version |\n| 70104 | Invalid control plane replicas |\n| 70105 | Node groups are required |\n| 70106 | Invalid node group name |\n| 70107 | Unknown node group instance_type |\n| 70108 | Invalid node group replicas |\n| 70109 | max_replicas lower than min_replicas |\n| 70110 | Unknown GPU type |\n| 70111 | Unknown control plane preset |\n| 70112 | Invalid hostname |\n| 70113 | Invalid node group storage size |\n| 70200 | GPU type not available |\n| 70201 | No public IPv4 address available |\n| 70202 | No single node can host the GPUs of a node group |\n| 70203 | An addon is enabled without the addon it requires |\n| 70204 | GPUs cannot be added to or all removed from an existing node group |\n| 70205 | Project datastore being provisioned: retry later |\n| 70206 | Version downgrade refused |\n| 70207 | Project etcd disabled by GitOps: do not retry |\n| 70208 | Project etcd failed to deploy: do not retry |\n\n### Postgres\n\n| Code | Error |\n|------|-------|\n| 80001 | Cluster not found |\n| 80002 | Cluster already exists |\n| 80003 | Permission denied on the cluster |\n| 80005 | Postgres platform unavailable |\n| 80006 | Cluster provisioning failed |\n| 80100 | Invalid project_id |\n| 80101 | Invalid cluster name |\n| 80102 | Invalid or unsupported version |\n| 80103 | Invalid replicas |\n| 80104 | Invalid storage size |\n| 80105 | Invalid database name |\n| 80106 | Invalid max_connections |\n| 80107 | Invalid quorum configuration |\n| 80108 | Unknown preset |\n| 80109 | Unknown extension |\n| 80150 | Invalid username |\n| 80151 | Unknown user role |\n| 80152 | Unknown database role |\n| 80200 | Password generation failed |\n| 80201 | The cluster mode cannot be changed after creation |\n| 80202 | No public IPv4 address available |\n| 80203 | Version downgrade refused |\n| 80204 | Storage cannot be shrunk |\n| 80205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n\n### Account\n\n| Code | Error |\n|------|-------|\n| 90001 | Account not found |\n| 90005 | Account service unavailable |\n\n### MariaDB\n\n| Code | Error |\n|------|-------|\n| 110001 | Cluster not found |\n| 110002 | Cluster already exists |\n| 110003 | Permission denied on the cluster |\n| 110005 | MariaDB platform unavailable |\n| 110006 | Cluster provisioning failed |\n| 110100 | Invalid project_id |\n| 110101 | Invalid cluster name |\n| 110102 | Invalid or unsupported version |\n| 110103 | Invalid replicas |\n| 110104 | Invalid storage size |\n| 110105 | Invalid database name |\n| 110106 | Invalid max_user_connections |\n| 110107 | Unknown preset |\n| 110150 | Invalid username |\n| 110151 | Unknown database role |\n| 110200 | Password generation failed |\n| 110201 | The cluster mode cannot be changed after creation |\n| 110202 | No public IPv4 address available |\n| 110203 | Version downgrade refused |\n| 110204 | Storage cannot be shrunk |\n| 110205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n\n### Redis\n\n| Code | Error |\n|------|-------|\n| 120001 | Cluster not found |\n| 120002 | Cluster already exists |\n| 120003 | Permission denied on the cluster |\n| 120005 | Redis platform unavailable |\n| 120006 | Cluster provisioning failed |\n| 120100 | Invalid project_id |\n| 120101 | Invalid cluster name |\n| 120102 | Invalid or unsupported version |\n| 120103 | Invalid replicas |\n| 120104 | Invalid storage size |\n| 120105 | Unknown preset |\n| 120200 | Password generation failed |\n| 120201 | The cluster mode cannot be changed after creation |\n| 120202 | No public IPv4 address available |\n| 120203 | Version downgrade refused |\n| 120204 | Storage cannot be shrunk |\n| 120205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 120206 | Password rotation refused: authentication is disabled on the cluster |\n| 120207 | Password rotation refused: authentication was just enabled and is still being set up, retry in a few seconds |\n\n### RabbitMQ\n\n| Code | Error |\n|------|-------|\n| 140001 | Cluster not found |\n| 140002 | Cluster already exists |\n| 140003 | Permission denied on the cluster |\n| 140005 | RabbitMQ platform unavailable |\n| 140006 | Cluster provisioning failed |\n| 140100 | Invalid project_id |\n| 140101 | Invalid cluster name |\n| 140102 | Invalid replicas |\n| 140103 | Invalid storage size |\n| 140104 | Invalid or unsupported version |\n| 140105 | Unknown preset |\n| 140150 | Invalid username |\n| 140160 | Invalid vhost name |\n| 140161 | Unknown vhost role |\n| 140200 | Password generation failed |\n| 140201 | The cluster mode cannot be changed after creation |\n| 140202 | No public IPv4 address available |\n| 140203 | Version downgrade refused |\n| 140204 | Storage cannot be shrunk |\n| 140205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n\n### MongoDB\n\n| Code | Error |\n|------|-------|\n| 150001 | Cluster not found |\n| 150002 | Cluster already exists |\n| 150003 | Permission denied on the cluster |\n| 150005 | MongoDB platform unavailable |\n| 150006 | Cluster provisioning failed |\n| 150100 | Invalid project_id |\n| 150101 | Invalid cluster name |\n| 150102 | Invalid or unsupported version |\n| 150103 | Invalid replicas |\n| 150104 | Invalid storage size |\n| 150105 | Invalid database name |\n| 150106 | Invalid sharding configuration |\n| 150107 | Unknown preset |\n| 150150 | Invalid username |\n| 150151 | Unknown database role |\n| 150200 | Password generation failed |\n| 150201 | The cluster mode cannot be changed after creation |\n| 150202 | No public IPv4 address available |\n| 150203 | Version downgrade refused |\n| 150204 | Storage cannot be shrunk |\n| 150205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n\n### Network\n\n| Code | Error |\n|------|-------|\n| 160001 | VPC not found |\n| 160002 | VPC already exists |\n| 160003 | VPC used by instances; detach them first |\n| 160005 | Network platform unavailable |\n| 160010 | Subnet not found |\n| 160011 | Subnet already exists |\n| 160012 | Subnet used by instances; detach them first |\n| 160100 | Invalid project_id |\n| 160101 | Invalid VPC name |\n| 160150 | Invalid subnet name |\n| 160151 | Invalid CIDR |\n| 160152 | CIDR overlaps another subnet or a reserved range |\n| 160153 | CIDR is not a private range |\n| 160154 | CIDR is not IPv4 |\n\n### Billing\n\n| Code | Error |\n|------|-------|\n| 170100 | Unknown currency |\n\n### Backup\n\n| Code | Error |\n|------|-------|\n| 180001 | Destination not found |\n| 180002 | Plan not found |\n| 180003 | Backup run not found |\n| 180004 | Backup not found |\n| 180005 | Restore not found |\n| 180006 | Destination already exists |\n| 180007 | Plan already exists |\n| 180008 | Conflict: a name taken in the same second, or a concurrent change |\n| 180009 | Platform unavailable |\n| 180010 | Provisioning failed |\n| 180011 | Bucket not found in the project |\n| 180012 | Bucket user not found on the bucket |\n| 180013 | Application not found |\n| 180014 | Teardown incomplete: delete the destination again |\n| 180015 | Cancellation incomplete: cancel again to finish |\n| 180100 | project_id missing |\n| 180101 | Invalid destination name |\n| 180102 | Invalid plan name |\n| 180103 | Retention out of range |\n| 180105 | Schedule cannot be parsed, is an interval, or names a time zone |\n| 180106 | Schedule fires more than once an hour |\n| 180107 | Kind with no backup driver |\n| 180108 | Malformed recovery time, or combined with a restore point |\n| 180109 | Destructive confirmation missing |\n| 180110 | Invalid storage source |\n| 180111 | Application required |\n| 180112 | Value outside the accepted set |\n| 180113 | Name required |\n| 180200 | Destination not ready |\n| 180201 | Destination in use |\n| 180203 | Kind not supported by the destination |\n| 180204 | Backup not restorable, with the reason |\n| 180205 | A restore is already in progress for the application |\n| 180206 | Target kind does not match the backup |\n| 180207 | Point in time, or latest, on a kind other than Postgres |\n| 180208 | Separate target unsupported for the VM kinds |\n| 180209 | Destination being deleted |\n| 180210 | Backup being read by a restore |\n| 180211 | Source application gone: name a target |\n| 180212 | Postgres already written to another destination |\n| 180213 | No original disks to keep |\n| 180214 | Recovery time outside the window |\n| 180215 | Log archiving down |\n| 180216 | Run cannot be cancelled |\n| 180217 | Backup locked by its write-once bucket |\n| 180218 | Retention shorter than the bucket's lock |\n| 180219 | No transaction after the recovery time |\n| 180220 | Backup state cannot be verified now |\n| 180221 | The restore would leave the backup's history |\n| 180222 | The VM, or one of its disks, was created again since the backup |\n| 180223 | Restore cannot be cancelled |\n| 180224 | Postgres backup and target of different major versions |\n| 180225 | A disk cannot be restored over itself |\n| 180226 | Postgres still coming up from its last restore |\n| 180227 | Nothing to cancel yet: cancel again in a few seconds |",
+    "description": "Manage the resources of the Hikube platform.\n\n## Errors\n\nAn error response carries an HTTP status for the class of the error and a JSON body (`ErrorResponse`) whose `code` identifies the precise error:\n\n```json\n{\"requestId\": \"4bf92f3577b34da6a3ce929d0e0e4736\", \"code\": 20101, \"message\": \"invalid name: must be at least 3 characters\", \"details\": []}\n```\n\nA code reads as a service prefix followed by three digits: `001`–`099` are platform errors (not found, already exists, unavailable…), `100`–`199` invalid input, `200`–`299` business rules. Handle errors on `code`: the wording of `message` may change.\n\n### Common\n\n| Code | Error |\n|------|-------|\n| 10001 | Authentication failed: invalid bearer token |\n| 10002 | Permission denied: missing or invalid credentials, or credentials that do not allow this operation |\n| 10003 | Ticket expired (event stream, console); request a new one |\n| 10004 | The api-key could not be checked (temporary); retry, the key is not known to be invalid |\n| 10005 | Refused by a platform admission policy; the message names the field, `details` the policy and its reason |\n| 10006 | Invalid update_mask: a path names no updatable field, or one key of a collection |\n| 10007 | Second factor required (HTTP 401): sign in again with a second factor |\n| 10008 | Too many requests (HTTP 429); wait for the `Retry-After` header, then retry |\n| 10009 | Invalid page request: a negative pageSize, or a pageToken the list operation did not issue |\n| 10010 | The resource is being deleted (HTTP 400): it can be read, not changed, and its name cannot be reused yet; retry once it is gone |\n| 10011 | Organization suspended: the call is scoped to a suspended organization or one of its projects |\n\n### Instance\n\n| Code | Error |\n|------|-------|\n| 20001 | Instance not found |\n| 20002 | Instance already exists |\n| 20003 | Permission denied on the instance |\n| 20004 | Instance modified concurrently; retry |\n| 20005 | Instance platform unavailable |\n| 20006 | Instance provisioning failed |\n| 20007 | A dependency of the instance is not ready |\n| 20008 | The disks of the instance could not be read |\n| 20009 | A disk of the instance could not be created or updated |\n| 20100 | Invalid project_id |\n| 20101 | Invalid instance name |\n| 20102 | Invalid instance_type |\n| 20103 | Unknown instance_type |\n| 20104 | Invalid image, or image missing while the first disk has none |\n| 20105 | Unknown cloud image |\n| 20106 | disks is required |\n| 20107 | Invalid disk name |\n| 20108 | Invalid disk size |\n| 20109 | Duplicate disk name |\n| 20110 | Invalid SSH key |\n| 20111 | Invalid port number (above 65535) |\n| 20112 | Unknown GPU type |\n| 20113 | VPC not found in the project |\n| 20114 | The instance type has too little RAM for a GPU (4 GiB minimum) |\n| 20115 | User data cannot be set on a Windows instance: the platform generates it |\n| 20200 | Disk already attached to another instance |\n| 20201 | Instance already running |\n| 20202 | Instance already stopped |\n| 20203 | Instance cannot be restarted in its current state |\n| 20204 | GPU type not available |\n| 20205 | Not enough GPUs available to start the instance |\n| 20206 | No public IPv4 address available |\n| 20207 | No single node can host all the requested GPUs |\n| 20208 | The system disk of an instance can only be replaced, detached or moved while the instance is stopped: stop it first |\n| 20209 | The instance cannot start yet: its latest update is still being applied, retry in a few seconds |\n| 20210 | The disks to create or grow do not fit in what the project storage quota has left |\n| 20211 | A disk of the instance is being copied: the instance can start once the copy is ready |\n\n### Disk\n\n| Code | Error |\n|------|-------|\n| 30001 | Disk not found |\n| 30002 | Disk already exists |\n| 30003 | Permission denied on the disk |\n| 30005 | Disk platform unavailable |\n| 30006 | Disk provisioning failed |\n| 30007 | Disk attached to an instance |\n| 30100 | Invalid project_id |\n| 30101 | Invalid disk name |\n| 30102 | Invalid disk size |\n| 30103 | Unknown cloud image |\n| 30104 | Invalid custom image URL |\n| 30105 | Invalid custom image OS |\n| 30106 | Invalid disk source: image and disk both sent, or invalid source disk name |\n| 30107 | Source disk not found in the project |\n| 30200 | Disk cannot be shrunk |\n| 30201 | Disk detached but still used by a running instance until it restarts |\n| 30202 | The disk, or the size it grows to, does not fit in what the project storage quota has left |\n| 30203 | The disk to copy is mounted by a running instance: stop it first |\n| 30204 | The disk to copy is not ready: still being created, or in error |\n| 30205 | The disk to copy is being deleted |\n| 30206 | The disk to copy is already being copied: copy it again once that copy is ready |\n\n### Project\n\n| Code | Error |\n|------|-------|\n| 40001 | Project not found |\n| 40002 | Project already exists |\n| 40003 | Permission denied on the project |\n| 40005 | Project platform unavailable |\n| 40006 | Project provisioning failed |\n| 40100 | Invalid organization_id |\n| 40101 | Invalid project name |\n| 40102 | Invalid hostname |\n| 40103 | Invalid CPU quota |\n| 40104 | Invalid memory quota |\n| 40105 | Invalid storage quota |\n| 40200 | etcd cannot be disabled while Kubernetes clusters exist |\n| 40201 | A quota cannot be lowered below current usage, plus what the other projects are allocated for an organization's own project |\n| 40202 | A quota cannot exceed what the organization has left |\n\n### Bucket\n\n| Code | Error |\n|------|-------|\n| 50001 | Bucket not found |\n| 50002 | Bucket already exists |\n| 50003 | Permission denied on the bucket |\n| 50005 | Bucket platform unavailable |\n| 50010 | Bucket user not found |\n| 50011 | Bucket user already exists |\n| 50100 | Invalid project_id |\n| 50101 | Invalid bucket name |\n| 50102 | Invalid bucket username |\n\n### IAM\n\n| Code | Error |\n|------|-------|\n| 60001 | User not found |\n| 60002 | User already exists |\n| 60003 | Permission denied, including an api-key scope above the caller's own |\n| 60005 | IAM platform unavailable |\n| 60006 | Api-key not found |\n| 60007 | Api-key store failure; retrying is safe |\n| 60008 | Api-keys are not enabled |\n| 60009 | Api-key limit of the project reached |\n| 60004 | Invitation not found |\n| 60010 | Domain not found |\n| 60011 | Identity provider not found |\n| 60012 | Role binding not found |\n| 60013 | DNS lookup failed; retrying is safe |\n| 60014 | Identity realm precondition missing |\n| 60015 | Tier group not provisioned yet; retrying is safe |\n| 60100 | Invalid organization_id |\n| 60101 | Invalid user id |\n| 60102 | Invalid email |\n| 60103 | Invalid first name |\n| 60104 | Invalid last name |\n| 60105 | Invalid project_id |\n| 60106 | Invalid api-key scope |\n| 60107 | Invalid api-key id |\n| 60108 | Invalid api-key name |\n| 60109 | Invalid api-key validity |\n| 60110 | Invalid domain |\n| 60111 | Public e-mail domain or public suffix |\n| 60112 | Invalid issuer or failed discovery |\n| 60113 | Invalid claim name or path |\n| 60114 | Invalid scope |\n| 60115 | Unknown tier |\n| 60116 | Reserved group or prefix |\n| 60117 | Invalid role-binding target |\n| 60118 | Value out of bounds |\n| 60119 | SAML not supported |\n| 60120 | Invalid invitation request |\n| 60200 | Domain not verified |\n| 60201 | Domain record missing; publish it again |\n| 60202 | Domain verified by another organization |\n| 60203 | Domain verification expired |\n| 60204 | Restart refused on a verified domain |\n| 60205 | Domain used by an SSO connection |\n| 60206 | Tier managed by the identity provider |\n| 60207 | Last superadmin with a password |\n| 60208 | Target holds a higher tier |\n| 60209 | Self-demotion refused |\n| 60210 | Last direct project admin |\n| 60211 | Superadmin target not eligible |\n| 60212 | Account not owned by the organization |\n| 60213 | Operation not allowed on an SSO account |\n| 60214 | Member limit reached |\n| 60215 | Pending-invitation limit reached |\n| 60216 | Invitation rate exceeded |\n| 60217 | E-mail already used |\n| 60218 | Organization already has an SSO connection |\n| 60219 | Account has access in another organization; transfer refused |\n| 60220 | Address outside the organization's verified domains; transfer refused |\n| 60221 | Invitation no longer pending |\n| 60222 | The owner of the account does not allow external collaboration |\n| 60223 | Role-binding external value already used on the connection |\n\n### Organization\n\n| Code | Error |\n|------|-------|\n| 60001 | Organization not found |\n| 60005 | Organization platform unavailable, including the locking controller not installed |\n| 60100 | Invalid organization_id |\n| 60200 | The organization is being reactivated; retry the suspension in a few seconds |\n\n### Kubernetes\n\n| Code | Error |\n|------|-------|\n| 70001 | Cluster not found |\n| 70002 | Cluster already exists |\n| 70003 | Permission denied on the cluster |\n| 70005 | Kubernetes platform unavailable |\n| 70006 | Cluster provisioning failed |\n| 70100 | Invalid project_id |\n| 70101 | Invalid cluster name |\n| 70102 | Invalid version |\n| 70103 | Unsupported Kubernetes version |\n| 70104 | Invalid control plane replicas |\n| 70105 | Node groups are required |\n| 70106 | Invalid node group name |\n| 70107 | Unknown node group instance_type |\n| 70108 | Invalid node group replicas |\n| 70109 | max_replicas lower than min_replicas |\n| 70110 | Unknown GPU type |\n| 70111 | Unknown control plane preset |\n| 70112 | Invalid hostname |\n| 70113 | Invalid node group storage size |\n| 70200 | GPU type not available |\n| 70201 | No public IPv4 address available |\n| 70202 | No single node can host the GPUs of a node group |\n| 70203 | An addon is enabled without the addon it requires |\n| 70204 | GPUs cannot be added to or all removed from an existing node group |\n| 70205 | Project datastore being provisioned: retry later |\n| 70206 | Version downgrade refused |\n| 70207 | Project etcd disabled by GitOps: do not retry |\n| 70208 | Project etcd failed to deploy: do not retry |\n| 70209 | Control plane size or replicas change does not fit in the project quota during its rollout: raise the quota |\n\n### Postgres\n\n| Code | Error |\n|------|-------|\n| 80001 | Cluster not found |\n| 80002 | Cluster already exists |\n| 80003 | Permission denied on the cluster |\n| 80005 | Postgres platform unavailable |\n| 80006 | Cluster provisioning failed |\n| 80100 | Invalid project_id |\n| 80101 | Invalid cluster name |\n| 80102 | Invalid or unsupported version |\n| 80103 | Invalid replicas |\n| 80104 | Invalid storage size |\n| 80105 | Invalid database name |\n| 80106 | Invalid max_connections |\n| 80107 | Invalid quorum configuration |\n| 80108 | Unknown preset |\n| 80109 | Unknown extension |\n| 80150 | Invalid username |\n| 80151 | Unknown user role |\n| 80152 | Unknown database role |\n| 80200 | Password generation failed |\n| 80201 | The cluster mode cannot be changed after creation |\n| 80202 | No public IPv4 address available |\n| 80203 | Version downgrade refused |\n| 80204 | Storage cannot be shrunk |\n| 80205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n\n### Account\n\n| Code | Error |\n|------|-------|\n| 90001 | Account not found |\n| 90005 | Account service unavailable |\n\n### MariaDB\n\n| Code | Error |\n|------|-------|\n| 110001 | Cluster not found |\n| 110002 | Cluster already exists |\n| 110003 | Permission denied on the cluster |\n| 110005 | MariaDB platform unavailable |\n| 110006 | Cluster provisioning failed |\n| 110100 | Invalid project_id |\n| 110101 | Invalid cluster name |\n| 110102 | Invalid or unsupported version |\n| 110103 | Invalid replicas |\n| 110104 | Invalid storage size |\n| 110105 | Invalid database name |\n| 110106 | Invalid max_user_connections |\n| 110107 | Unknown preset |\n| 110150 | Invalid username |\n| 110151 | Unknown database role |\n| 110200 | Password generation failed |\n| 110201 | The cluster mode cannot be changed after creation |\n| 110202 | No public IPv4 address available |\n| 110203 | Version downgrade refused |\n| 110204 | Storage cannot be shrunk |\n| 110205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 110206 | User password rotation not available yet: the new password would not be applied |\n| 110207 | Cluster credentials not written yet (cluster just created): retry the user creation in a few seconds |\n\n### Redis\n\n| Code | Error |\n|------|-------|\n| 120001 | Cluster not found |\n| 120002 | Cluster already exists |\n| 120003 | Permission denied on the cluster |\n| 120005 | Redis platform unavailable |\n| 120006 | Cluster provisioning failed |\n| 120100 | Invalid project_id |\n| 120101 | Invalid cluster name |\n| 120102 | Invalid or unsupported version |\n| 120103 | Invalid replicas |\n| 120104 | Invalid storage size |\n| 120105 | Unknown preset |\n| 120200 | Password generation failed |\n| 120201 | The cluster mode cannot be changed after creation |\n| 120202 | No public IPv4 address available |\n| 120203 | Version downgrade refused |\n| 120204 | Storage cannot be shrunk |\n| 120205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 120206 | Password rotation refused: authentication is disabled on the cluster |\n| 120207 | Password rotation refused: authentication was just enabled and is still being set up, retry in a few seconds |\n\n### RabbitMQ\n\n| Code | Error |\n|------|-------|\n| 140001 | Cluster not found |\n| 140002 | Cluster already exists |\n| 140003 | Permission denied on the cluster |\n| 140005 | RabbitMQ platform unavailable |\n| 140006 | Cluster provisioning failed |\n| 140100 | Invalid project_id |\n| 140101 | Invalid cluster name |\n| 140102 | Invalid replicas |\n| 140103 | Invalid storage size |\n| 140104 | Invalid or unsupported version |\n| 140105 | Unknown preset |\n| 140150 | Invalid username |\n| 140160 | Invalid vhost name |\n| 140161 | Unknown vhost role |\n| 140200 | Password generation failed |\n| 140201 | The cluster mode cannot be changed after creation |\n| 140202 | No public IPv4 address available |\n| 140203 | Version downgrade refused |\n| 140204 | Storage cannot be shrunk |\n| 140205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 140206 | User password rotation not available yet: the new password would not be applied |\n\n### MongoDB\n\n| Code | Error |\n|------|-------|\n| 150001 | Cluster not found |\n| 150002 | Cluster already exists |\n| 150003 | Permission denied on the cluster |\n| 150005 | MongoDB platform unavailable |\n| 150006 | Cluster provisioning failed |\n| 150100 | Invalid project_id |\n| 150101 | Invalid cluster name |\n| 150102 | Invalid or unsupported version |\n| 150103 | Invalid replicas |\n| 150104 | Invalid storage size |\n| 150105 | Invalid database name |\n| 150106 | Invalid sharding configuration |\n| 150107 | Unknown preset |\n| 150150 | Invalid username |\n| 150151 | Unknown database role |\n| 150200 | Password generation failed |\n| 150201 | The cluster mode cannot be changed after creation |\n| 150202 | No public IPv4 address available |\n| 150203 | Version downgrade refused |\n| 150204 | Storage cannot be shrunk |\n| 150205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n\n### Network\n\n| Code | Error |\n|------|-------|\n| 160001 | VPC not found |\n| 160002 | VPC already exists |\n| 160003 | VPC used by instances; detach them first |\n| 160005 | Network platform unavailable |\n| 160010 | Subnet not found |\n| 160011 | Subnet already exists |\n| 160012 | Subnet used by instances; detach them first |\n| 160100 | Invalid project_id |\n| 160101 | Invalid VPC name |\n| 160150 | Invalid subnet name |\n| 160151 | Invalid CIDR |\n| 160152 | CIDR overlaps another subnet or a reserved range |\n| 160153 | CIDR is not a private range |\n| 160154 | CIDR is not IPv4 |\n\n### Billing\n\n| Code | Error |\n|------|-------|\n| 170100 | Unknown currency |\n| 170101 | Invalid usage period (format, future, before 2026-11 or more than 12 months back) |\n| 170500 | Usage report unavailable |\n\n### Backup\n\n| Code | Error |\n|------|-------|\n| 180001 | Destination not found |\n| 180002 | Plan not found |\n| 180003 | Backup run not found |\n| 180004 | Backup not found |\n| 180005 | Restore not found |\n| 180006 | Destination already exists |\n| 180007 | Plan already exists |\n| 180008 | Conflict: a name taken in the same second, or a concurrent change |\n| 180009 | Platform unavailable |\n| 180010 | Provisioning failed |\n| 180011 | Bucket not found in the project |\n| 180012 | Bucket user not found on the bucket |\n| 180013 | Application not found |\n| 180014 | Teardown incomplete: delete the destination again |\n| 180015 | Cancellation incomplete: cancel again to finish |\n| 180100 | project_id missing |\n| 180101 | Invalid destination name |\n| 180102 | Invalid plan name |\n| 180103 | Retention out of range |\n| 180105 | Schedule cannot be parsed, is an interval, or names a time zone |\n| 180106 | Schedule fires more than once an hour |\n| 180107 | Kind with no backup driver |\n| 180108 | Malformed recovery time, or combined with a restore point |\n| 180109 | Destructive confirmation missing |\n| 180110 | Invalid storage source |\n| 180111 | Application required |\n| 180112 | Value outside the accepted set |\n| 180113 | Name required |\n| 180200 | Destination not ready |\n| 180201 | Destination in use |\n| 180203 | Kind not supported by the destination |\n| 180204 | Backup not restorable, with the reason |\n| 180205 | A restore is already in progress for the application |\n| 180206 | Target kind does not match the backup |\n| 180207 | Point in time, or latest, on a kind other than Postgres |\n| 180208 | Separate target unsupported for the VM kinds |\n| 180209 | Destination being deleted |\n| 180210 | Backup being read by a restore |\n| 180211 | Source application gone: name a target |\n| 180212 | Postgres already written to another destination |\n| 180213 | No original disks to keep |\n| 180214 | Recovery time outside the window |\n| 180215 | Log archiving down |\n| 180216 | Run cannot be cancelled |\n| 180217 | Backup locked by its write-once bucket |\n| 180218 | Retention shorter than the bucket's lock |\n| 180219 | No transaction after the recovery time |\n| 180220 | Backup state cannot be verified now |\n| 180221 | The restore would leave the backup's history |\n| 180222 | The VM, or one of its disks, was created again since the backup |\n| 180223 | Restore cannot be cancelled |\n| 180224 | Postgres backup and target of different major versions |\n| 180225 | A disk cannot be restored over itself |\n| 180226 | Postgres still coming up from its last restore |\n| 180227 | Nothing to cancel yet: cancel again in a few seconds |\n\n### Gate\n\n| Code | Error |\n|------|-------|\n| 210001 | Instance not found |\n| 210005 | Console unavailable: the service cannot issue nor accept console tickets |\n| 210006 | Console capacity reached; retry |\n| 210100 | Invalid project_id |\n| 210101 | Invalid instance name |\n| 210102 | Invalid console type (vnc or serial) |\n| 210200 | Instance not running: it has no console to open |",
     "version": "v0.1.0",
     "contact": {
       "name": "Hikube - HIDORA",
@@ -3388,6 +3388,7 @@
     "/billing/v1alpha1/prices/licenses": {
       "get": {
         "summary": "List OS licence prices",
+        "description": "Licence prices apply per vCPU of the instance (HK-LIC-WIN: per vCPU per month).",
         "operationId": "BillingService_ListLicensesPrices",
         "responses": {
           "200": {
@@ -3903,7 +3904,8 @@
     },
     "/billing/v1alpha1/prices/object-storage": {
       "get": {
-        "summary": "List object storage prices (per GiB)",
+        "summary": "List object storage prices (per GB)",
+        "description": "Object storage prices apply per decimal gigabyte (10^9 bytes) stored.",
         "operationId": "BillingService_ListObjectStoragePrices",
         "responses": {
           "200": {
@@ -4020,6 +4022,149 @@
           {
             "name": "currency",
             "description": "ISO 4217 currency code, required: CHF or EUR",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Billing"
+        ]
+      }
+    },
+    "/billing/v1alpha1/projects/{projectId}/usage": {
+      "get": {
+        "summary": "Get the priced usage of a project over a calendar month",
+        "description": "Consumption at catalogue price over one calendar month (UTC), with a projection to the end of the current month. Not an invoice: no plan, discount or fee is applied.",
+        "operationId": "BillingService_GetProjectUsage",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetProjectUsageResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input, or the operation is not possible in the current state",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20101,
+                "message": "invalid name: must be at least 3 characters",
+                "details": []
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or expired credentials (code 10001).",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Forbidden - Missing or invalid credentials, or insufficient permissions",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 10002,
+                "message": "permission denied to access on resource",
+                "details": []
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20001,
+                "message": "instance 'myvm' not found",
+                "details": []
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - Resource already exists, or was modified concurrently",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20002,
+                "message": "instance 'myvm' already exists",
+                "details": []
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - The caller exceeded a rate limit, per api-key or per client address (code 10008). Wait for the number of seconds in Retry-After, then retry. Every response carries the X-RateLimit-* headers of the caller's most restrictive limit.",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "c48c5ffd-2e5f-4139-a24e-366aec00dac3",
+                "code": 10008,
+                "message": "Too many requests. Please slow down.",
+                "details": []
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "message": "internal server error",
+                "details": []
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - Platform is temporarily unavailable",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20005,
+                "message": "instance service unavailable",
+                "details": []
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "currency",
+            "description": "ISO 4217 currency code, required: CHF or EUR",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "period",
+            "description": "Calendar month in UTC, YYYY-MM. Empty means the current month. Not in the future, not more than 12 months back, not before 2026-11.",
             "in": "query",
             "required": false,
             "type": "string"
@@ -4150,6 +4295,21 @@
             "name": "projectId",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of buckets to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every bucket of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -4684,6 +4844,21 @@
             "name": "bucketName",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of users to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every user of the bucket is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -5517,6 +5692,21 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of disks to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every disk of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -6304,6 +6494,21 @@
             "name": "projectId",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of instances to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every instance of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -7257,6 +7462,7 @@
     "/instance/v1alpha1/projects/{projectId}/instances/{name}/reload-userdata": {
       "put": {
         "summary": "Reload UserData script",
+        "description": "Runs the whole initialization again at the next start of the VM. On a Windows instance (windows-server-2022, windows-server-2025), the password of the Hikube account is reset to the one returned at creation; to change SSH keys, update ssh_keys instead.",
         "operationId": "InstanceService_ReloadInstanceUserData",
         "responses": {
           "200": {
@@ -7748,6 +7954,21 @@
             "name": "projectId",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of clusters to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every cluster of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -8430,6 +8651,141 @@
         ]
       }
     },
+    "/kubernetes/v1alpha1/projects/{projectId}/clusters/{name}/control-plane/status": {
+      "get": {
+        "summary": "Get control plane status",
+        "description": "State of the cluster's control plane: its replicas, their restarts and the cause of the last one, memory and CPU used against each component's limit, and its etcd members. Read on demand: it is not part of the cluster resource nor of the event stream.",
+        "operationId": "KubernetesService_GetKubernetesClusterControlPlaneStatus",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetKubernetesClusterControlPlaneStatusResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input, or the operation is not possible in the current state",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20101,
+                "message": "invalid name: must be at least 3 characters",
+                "details": []
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or expired credentials (code 10001).",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Forbidden - Missing or invalid credentials, or insufficient permissions",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 10002,
+                "message": "permission denied to access on resource",
+                "details": []
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20001,
+                "message": "instance 'myvm' not found",
+                "details": []
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - Resource already exists, or was modified concurrently",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20002,
+                "message": "instance 'myvm' already exists",
+                "details": []
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - The caller exceeded a rate limit, per api-key or per client address (code 10008). Wait for the number of seconds in Retry-After, then retry. Every response carries the X-RateLimit-* headers of the caller's most restrictive limit.",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "c48c5ffd-2e5f-4139-a24e-366aec00dac3",
+                "code": 10008,
+                "message": "Too many requests. Please slow down.",
+                "details": []
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "message": "internal server error",
+                "details": []
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - Platform is temporarily unavailable",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20005,
+                "message": "instance service unavailable",
+                "details": []
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Kubernetes"
+        ]
+      }
+    },
     "/kubernetes/v1alpha1/versions": {
       "get": {
         "summary": "List available Kubernetes versions",
@@ -8790,6 +9146,21 @@
             "name": "projectId",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of clusters to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every cluster of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -9600,6 +9971,21 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of databases to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every database of the cluster is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -10151,6 +10537,21 @@
             "name": "clusterName",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of users to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every user of the cluster is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -10726,6 +11127,7 @@
     "/mariadb/v1alpha1/projects/{projectId}/clusters/{clusterName}/users/{username}/rotate-password": {
       "post": {
         "summary": "Rotate user password",
+        "description": "Not available yet: always refused with error 110206, without changing the password. The platform would not apply a new MariaDB user password, and the current one would stay valid.",
         "operationId": "MariaDBService_RotateUserPassword",
         "responses": {
           "200": {
@@ -11103,6 +11505,21 @@
             "name": "projectId",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of clusters to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every cluster of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -11913,6 +12330,21 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of databases to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every database of the cluster is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -12464,6 +12896,21 @@
             "name": "clusterName",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of users to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every user of the cluster is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -13417,6 +13864,21 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of VPCs to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every VPC of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -13951,6 +14413,21 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of subnets to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every subnet of the VPC is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -14376,6 +14853,306 @@
         ]
       }
     },
+    "/network/v1alpha1/projects/{projectId}/subnets": {
+      "get": {
+        "summary": "List Project Subnets",
+        "description": "Lists the subnets of every VPC of the project in one call, each carrying its vpcName.",
+        "operationId": "NetworkService_ListProjectSubnets",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListProjectSubnetsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input, or the operation is not possible in the current state",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20101,
+                "message": "invalid name: must be at least 3 characters",
+                "details": []
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or expired credentials (code 10001).",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Forbidden - Missing or invalid credentials, or insufficient permissions",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 10002,
+                "message": "permission denied to access on resource",
+                "details": []
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20001,
+                "message": "instance 'myvm' not found",
+                "details": []
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - Resource already exists, or was modified concurrently",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20002,
+                "message": "instance 'myvm' already exists",
+                "details": []
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - The caller exceeded a rate limit, per api-key or per client address (code 10008). Wait for the number of seconds in Retry-After, then retry. Every response carries the X-RateLimit-* headers of the caller's most restrictive limit.",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "c48c5ffd-2e5f-4139-a24e-366aec00dac3",
+                "code": 10008,
+                "message": "Too many requests. Please slow down.",
+                "details": []
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "message": "internal server error",
+                "details": []
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - Platform is temporarily unavailable",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20005,
+                "message": "instance service unavailable",
+                "details": []
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of subnets to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every subnet of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Network"
+        ]
+      }
+    },
+    "/network/v1alpha1/projects/{projectId}/vpcs/{vpcName}/subnets/{subnetName}/members": {
+      "get": {
+        "summary": "List Subnet Members",
+        "description": "Lists the resources attached to a subnet, with the address each one holds on it. Only instances can be attached to a subnet today, through network.vpcs of the instance API. An instance connected to the subnet outside the API is not listed. Requires read access to the project's VPCs and instances.",
+        "operationId": "NetworkService_ListSubnetMembers",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListSubnetMembersResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input, or the operation is not possible in the current state",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20101,
+                "message": "invalid name: must be at least 3 characters",
+                "details": []
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or expired credentials (code 10001).",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Forbidden - Missing or invalid credentials, or insufficient permissions",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 10002,
+                "message": "permission denied to access on resource",
+                "details": []
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Resource does not exist",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20001,
+                "message": "instance 'myvm' not found",
+                "details": []
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - Resource already exists, or was modified concurrently",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20002,
+                "message": "instance 'myvm' already exists",
+                "details": []
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - The caller exceeded a rate limit, per api-key or per client address (code 10008). Wait for the number of seconds in Retry-After, then retry. Every response carries the X-RateLimit-* headers of the caller's most restrictive limit.",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "c48c5ffd-2e5f-4139-a24e-366aec00dac3",
+                "code": 10008,
+                "message": "Too many requests. Please slow down.",
+                "details": []
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "message": "internal server error",
+                "details": []
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable - Platform is temporarily unavailable",
+            "schema": {
+              "$ref": "#/definitions/v1ErrorResponse"
+            },
+            "examples": {
+              "application/json": {
+                "requestId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "code": 20005,
+                "message": "instance service unavailable",
+                "details": []
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "vpcName",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "subnetName",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of members to return: 100 when absent or 0, at most 500 (a larger value is served as 500). Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Network"
+        ]
+      }
+    },
     "/postgres/v1alpha1/projects/{projectId}/clusters": {
       "get": {
         "summary": "List clusters",
@@ -14496,6 +15273,21 @@
             "name": "projectId",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of clusters to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every cluster of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -15305,6 +16097,21 @@
             "name": "clusterName",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of databases to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every database of the cluster is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -16244,6 +17051,21 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of users to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every user of the cluster is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -17076,6 +17898,21 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of clusters to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every cluster of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -17885,6 +18722,21 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of users to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every user of the cluster is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -18459,6 +19311,7 @@
     "/rabbitmq/v1alpha1/projects/{projectId}/clusters/{clusterName}/users/{username}/rotate-password": {
       "post": {
         "summary": "Rotate user password",
+        "description": "Not available yet: always refused with error 140206, without changing the password. The platform would not apply a new RabbitMQ user password, and the current one would stay valid.",
         "operationId": "RabbitMQService_RotateUserPassword",
         "responses": {
           "200": {
@@ -18722,6 +19575,21 @@
             "name": "clusterName",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of vhosts to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every vhost of the cluster is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -19388,6 +20256,21 @@
             "name": "projectId",
             "in": "path",
             "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Maximum number of clusters to return, at most 500 (a larger value is served as 500). When neither pageSize nor pageToken is sent, every cluster of the project is returned; when pageToken is sent without pageSize, 100. Negative: rejected (10009).",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "nextPageToken of the previous response, to read the following page. Empty for the first page. A token issued by another list operation is rejected (10009).",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -20487,17 +21370,17 @@
         "size": {
           "type": "integer",
           "format": "int64",
-          "description": "Define storage capacity in GiB",
+          "description": "Define storage capacity in GiB. Required, except for a copy of a disk (data.disk), where an absent size takes the smallest the copy can have: the size of the source, plus 1 GiB for an encrypted copy of a disk that is not encrypted. A size sent for a copy is at least that (30102).",
           "maximum": 4096,
           "minimum": 20
         },
         "encrypted": {
           "type": "boolean",
-          "description": "Enable disk encryption"
+          "description": "Enable disk encryption. A copy of an encrypted disk (data.disk) is encrypted whatever this field; a copy of a disk that is not can be, with 1 GiB more than its source."
         },
         "asyncReplication": {
           "type": "boolean",
-          "description": "Use async replication (sync replication is the default)"
+          "description": "Use async replication (sync replication is the default), for a copy of a disk (data.disk) too, whatever the replication mode of its source."
         },
         "data": {
           "$ref": "#/definitions/v1Data"
@@ -20596,7 +21479,7 @@
             "type": "object",
             "$ref": "#/definitions/v1Disk"
           },
-          "description": "When sent, the complete list of disks of the instance after the update, system disk first.\n- A disk already in the project is attached; a non-zero size resizes it, 0 keeps its size.\n- A disk that does not exist yet is created (size required).\n- A disk attached now but missing from the list is detached, not deleted."
+          "description": "When sent, the complete list of disks of the instance after the update, system disk first.\n- A disk already in the project is attached; a non-zero size resizes it, 0 keeps its size.\n- A disk that does not exist yet is created (size required).\n- A disk attached now but missing from the list is detached, not deleted.\n- The system disk can be replaced, removed or moved only while the instance is stopped (error 20208 otherwise). A new system disk is created empty; the former one is detached and kept."
         },
         "network": {
           "$ref": "#/definitions/v1Network"
@@ -20613,7 +21496,7 @@
           "items": {
             "type": "string"
           },
-          "description": "SSH public keys to add to the instance, each as \"\u003calgorithm\u003e \u003cbase64 key\u003e [comment]\".\nThe following public key algorithms are available :\nssh-ed25519\nsk-ssh-ed25519@openssh.com\necdsa-sha2-nistp256\necdsa-sha2-nistp384\necdsa-sha2-nistp521\nsk-ecdsa-sha2-nistp256@openssh.com\nssh-rsa"
+          "description": "SSH public keys to add to the instance, each as \"\u003calgorithm\u003e \u003cbase64 key\u003e [comment]\".\nThe following public key algorithms are available :\nssh-ed25519\nsk-ssh-ed25519@openssh.com\necdsa-sha2-nistp256\necdsa-sha2-nistp384\necdsa-sha2-nistp521\nsk-ecdsa-sha2-nistp256@openssh.com\nssh-rsa\nOn a Windows instance (windows-server-2022, windows-server-2025), the keys apply at the next start of the VM (Restart, or Stop then Start; a reboot from inside Windows does not apply them), without changing the password. Keys added from inside Windows are kept. An instance created before this behaviour needs one ReloadUserData first."
         },
         "userData": {
           "type": "string",
@@ -20775,9 +21658,14 @@
           "maximum": 4096,
           "minimum": 1
         },
+        "preset": {
+          "type": "string",
+          "example": "s1.small",
+          "description": "Size of the cluster. The sizes available for MariaDB, with their CPU and memory limits, are given by \"List resource presets allowed for mariadb\". A read may return a size that is no longer offered: it is kept as long as it is not changed. Changing it restarts the cluster."
+        },
         "updateMask": {
           "type": "string",
-          "description": "Optional. Comma-separated field paths to update, in lowerCamelCase (`external,size`). When omitted, the fields present in the body are updated and every other field is left unchanged. Updatable paths: `version`, `replicas`, `external`, `size`."
+          "description": "Optional. Comma-separated field paths to update, in lowerCamelCase (`external,size`). When omitted, the fields present in the body are updated and every other field is left unchanged. Updatable paths: `version`, `replicas`, `external`, `size`, `preset`."
         }
       }
     },
@@ -20855,9 +21743,14 @@
           "$ref": "#/definitions/v1Sharding",
           "description": "Sharding configuration. When enabled, deploys config servers, mongos routers, and shards."
         },
+        "preset": {
+          "type": "string",
+          "example": "s1.small",
+          "description": "Size of the cluster. The sizes available for MongoDB, with their CPU and memory limits, are given by \"List resource presets allowed for mongodb\". A read may return a size that is no longer offered: it is kept as long as it is not changed. Changing it restarts the cluster."
+        },
         "updateMask": {
           "type": "string",
-          "description": "Optional. Comma-separated field paths to update, in lowerCamelCase (`external,sharding.config.mongos.replicas`). When omitted, the fields present in the body are updated and every other field is left unchanged. Updatable paths: `version`, `replicas`, `size`, `external`, `sharding.enabled`, `sharding.config.configServers.replicas`, `sharding.config.configServers.size`, `sharding.config.mongos.replicas`, `sharding.config.shards`."
+          "description": "Optional. Comma-separated field paths to update, in lowerCamelCase (`external,sharding.config.mongos.replicas`). When omitted, the fields present in the body are updated and every other field is left unchanged. Updatable paths: `version`, `replicas`, `size`, `external`, `sharding.enabled`, `sharding.config.configServers.replicas`, `sharding.config.configServers.size`, `sharding.config.mongos.replicas`, `sharding.config.shards`, `preset`."
         }
       }
     },
@@ -21073,9 +21966,14 @@
           "maximum": 4096,
           "minimum": 1
         },
+        "preset": {
+          "type": "string",
+          "example": "s1.small",
+          "description": "Size of the cluster. The sizes available for RabbitMQ, with their CPU and memory limits, are given by \"List resource presets allowed for rabbitmq\". A read may return a size that is no longer offered: it is kept as long as it is not changed. Changing it restarts the cluster."
+        },
         "updateMask": {
           "type": "string",
-          "description": "Optional. Comma-separated field paths to update, in lowerCamelCase (`external,size`). When omitted, the fields present in the body are updated and every other field is left unchanged. Updatable paths: `version`, `replicas`, `external`, `size`."
+          "description": "Optional. Comma-separated field paths to update, in lowerCamelCase (`external,size`). When omitted, the fields present in the body are updated and every other field is left unchanged. Updatable paths: `version`, `replicas`, `external`, `size`, `preset`."
         }
       }
     },
@@ -21191,7 +22089,19 @@
           "type": "boolean"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the bucket. Always set.\n\n- provisioning: the bucket is being created, or a change is being applied\n- ready: the bucket is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the bucket only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -21257,11 +22167,23 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the bucket. Always set.\n\n- provisioning: the bucket is being created, or a change is being applied\n- ready: the bucket is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the bucket only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "retention": {
           "$ref": "#/definitions/v1BucketRetention",
           "description": "Object Lock (WORM) retention the bucket was provisioned with, fixed by the platform. Absent when locking is false, and also when locking is true but the retention cannot be read: absence never means \"no retention\" for a locked bucket."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -21281,14 +22203,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of buckets of the project, the same on every page."
         },
         "buckets": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubebucketv1GetResponse"
-          }
+          },
+          "description": "Buckets of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -21297,14 +22225,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of users of the bucket, the same on every page."
         },
         "users": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubebucketv1GetUserResponse"
-          }
+          },
+          "description": "Users of the page, sorted by username."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -21366,7 +22300,17 @@
           "$ref": "#/definitions/v1Data"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "unknown",
+            "provisioning",
+            "downloading",
+            "ready",
+            "in_use",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the disk. Always set.\n\n- unknown: the state of the disk could not be read\n- provisioning: the disk is being created\n- downloading: its image is being downloaded or copied; downloadProgress gives the progress\n- ready: the disk is provisioned and attached to no instance\n- in_use: the disk is attached to the instance named by attachedTo\n- error: the download or the creation failed\n- deleting: the deletion was accepted and is in progress; the disk only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "attachedTo": {
           "type": "string",
@@ -21425,7 +22369,17 @@
           "description": "Download progress 0–100. Non-zero only while status is downloading or on completion (100)."
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "unknown",
+            "provisioning",
+            "downloading",
+            "ready",
+            "in_use",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the disk. Always set.\n\n- unknown: the state of the disk could not be read\n- provisioning: the disk is being created\n- downloading: its image is being downloaded or copied; downloadProgress gives the progress\n- ready: the disk is provisioned and attached to no instance\n- in_use: the disk is attached to the instance named by attachedTo\n- error: the download or the creation failed\n- deleting: the deletion was accepted and is in progress; the disk only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         }
       }
     },
@@ -21434,14 +22388,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of disks of the project, the same on every page."
         },
         "disks": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubediskv1GetResponse"
-          }
+          },
+          "description": "Disks of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -21483,7 +22443,17 @@
           "$ref": "#/definitions/v1Data"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "unknown",
+            "provisioning",
+            "downloading",
+            "ready",
+            "in_use",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the disk. Always set.\n\n- unknown: the state of the disk could not be read\n- provisioning: the disk is being created\n- downloading: its image is being downloaded or copied; downloadProgress gives the progress\n- ready: the disk is provisioned and attached to no instance\n- in_use: the disk is attached to the instance named by attachedTo\n- error: the download or the creation failed\n- deleting: the deletion was accepted and is in progress; the disk only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "attachedTo": {
           "type": "string",
@@ -21558,7 +22528,20 @@
           "description": "Windows credentials. Only present for official Windows images on Create."
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "unknown",
+            "provisioning",
+            "starting",
+            "running",
+            "paused",
+            "stopping",
+            "stopped",
+            "migrating",
+            "error",
+            "deleting"
+          ],
+          "description": "State of the instance. Always set.\n\n- unknown: the state of the virtual machine could not be read, or the virtual machine does not exist yet\n- provisioning: the virtual machine is being created, or waits for its storage\n- starting: the virtual machine is booting\n- running: the virtual machine is running\n- paused: the virtual machine is paused\n- stopping: the virtual machine is shutting down\n- stopped: the virtual machine is stopped\n- migrating: the running virtual machine is being moved to another host\n- error: the virtual machine cannot run; reason says why\n- deleting: the deletion was accepted and is in progress; the instance only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "reason": {
           "type": "string",
@@ -21633,7 +22616,20 @@
           "description": "Default username for the VM. Empty for custom (imported) images."
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "unknown",
+            "provisioning",
+            "starting",
+            "running",
+            "paused",
+            "stopping",
+            "stopped",
+            "migrating",
+            "error",
+            "deleting"
+          ],
+          "description": "State of the instance. Always set.\n\n- unknown: the state of the virtual machine could not be read, or the virtual machine does not exist yet\n- provisioning: the virtual machine is being created, or waits for its storage\n- starting: the virtual machine is booting\n- running: the virtual machine is running\n- paused: the virtual machine is paused\n- stopping: the virtual machine is shutting down\n- stopped: the virtual machine is stopped\n- migrating: the running virtual machine is being moved to another host\n- error: the virtual machine cannot run; reason says why\n- deleting: the deletion was accepted and is in progress; the instance only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "reason": {
           "type": "string",
@@ -21650,21 +22646,27 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of instances of the project, the same on every page."
         },
         "instances": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubeinstancev1GetResponse"
-          }
+          },
+          "description": "Instances of the page, sorted by name."
         },
         "partialErrors": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
           },
-          "title": "partial_errors contains errors for instances where some data couldn't be retrieved\nKey is the instance name, value is the error message"
+          "description": "partial_errors contains errors for instances where some data couldn't be retrieved\nKey is the instance name, value is the error message. Only instances of the page."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -21731,7 +22733,20 @@
           "description": "Default username for the VM. Empty for custom (imported) images."
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "unknown",
+            "provisioning",
+            "starting",
+            "running",
+            "paused",
+            "stopping",
+            "stopped",
+            "migrating",
+            "error",
+            "deleting"
+          ],
+          "description": "State of the instance. Always set.\n\n- unknown: the state of the virtual machine could not be read, or the virtual machine does not exist yet\n- provisioning: the virtual machine is being created, or waits for its storage\n- starting: the virtual machine is booting\n- running: the virtual machine is running\n- paused: the virtual machine is paused\n- stopping: the virtual machine is shutting down\n- stopped: the virtual machine is stopped\n- migrating: the running virtual machine is being moved to another host\n- error: the virtual machine cannot run; reason says why\n- deleting: the deletion was accepted and is in progress; the instance only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "reason": {
           "type": "string",
@@ -21739,7 +22754,7 @@
         },
         "restartRequired": {
           "type": "boolean",
-          "description": "Same meaning as restartRequired on Get, read when this response is built. The platform evaluates the update asynchronously, so a restart this update requires is usually not reflected yet: read the instance again to know whether a restart is pending."
+          "description": "Same meaning as restartRequired on Get, read when this response is built. The platform evaluates the update asynchronously, so a restart this update requires is usually not reflected yet: read the instance again to know whether a restart is pending. Also true when the update changes the SSH keys of a running Windows instance: they apply at its next start, which Get does not report."
         }
       }
     },
@@ -21785,7 +22800,28 @@
           "$ref": "#/definitions/v1Addons"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
+        },
+        "loadBalancers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1LoadBalancer"
+          },
+          "description": "Public addresses of the cluster: one entry per Service of type LoadBalancer created in the cluster, sorted by namespace then service. Empty when the cluster exposes no such Service.\nAn address stays the same as long as its Service exists. Deleting the Service and creating it again may give it another address: loadBalancerIP in the Service is not taken into account.",
+          "readOnly": true
         }
       }
     },
@@ -21834,7 +22870,28 @@
           "$ref": "#/definitions/v1Addons"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
+        },
+        "loadBalancers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1LoadBalancer"
+          },
+          "description": "Public addresses of the cluster: one entry per Service of type LoadBalancer created in the cluster, sorted by namespace then service. Empty when the cluster exposes no such Service.\nAn address stays the same as long as its Service exists. Deleting the Service and creating it again may give it another address: loadBalancerIP in the Service is not taken into account.",
+          "readOnly": true
         }
       }
     },
@@ -21848,6 +22905,10 @@
             "$ref": "#/definitions/v1Preset"
           },
           "description": "Resource presets allowed for the Kubernetes control plane"
+        },
+        "default": {
+          "type": "string",
+          "description": "Name of the preset a new resource starts from when the client has no reason to pick another. Always one of presets."
         }
       }
     },
@@ -21856,14 +22917,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of clusters of the project, the same on every page."
         },
         "clusters": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubekubernetesv1GetResponse"
-          }
+          },
+          "description": "Clusters of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -21909,7 +22976,28 @@
           "$ref": "#/definitions/v1Addons"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
+        },
+        "loadBalancers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1LoadBalancer"
+          },
+          "description": "Public addresses of the cluster: one entry per Service of type LoadBalancer created in the cluster, sorted by namespace then service. Empty when the cluster exposes no such Service.\nAn address stays the same as long as its Service exists. Deleting the Service and creating it again may give it another address: loadBalancerIP in the Service is not taken into account.",
+          "readOnly": true
         }
       }
     },
@@ -21965,7 +23053,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -21974,6 +23069,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -22072,7 +23172,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -22081,6 +23188,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -22100,14 +23212,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of databases of the cluster, the same on every page."
         },
         "databases": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubemariadbv1GetDatabaseResponse"
-          }
+          },
+          "description": "Databases of the page, sorted by databaseName."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22121,6 +23239,10 @@
             "$ref": "#/definitions/v1Preset"
           },
           "description": "Resource presets allowed for mariadb clusters"
+        },
+        "default": {
+          "type": "string",
+          "description": "Name of the preset a new resource starts from when the client has no reason to pick another. Always one of presets."
         }
       }
     },
@@ -22129,14 +23251,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of clusters of the project, the same on every page."
         },
         "clusters": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubemariadbv1GetResponse"
-          }
+          },
+          "description": "Clusters of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22145,14 +23273,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of users of the cluster, the same on every page."
         },
         "users": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubemariadbv1GetUserResponse"
-          }
+          },
+          "description": "Users of the page, sorted by username."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22206,11 +23340,23 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
           "description": "In-cluster DNS name of the primary, port 3306.\nAlways set, whether or not external is enabled. It resolves and is reachable from the workloads of the same project (instances, Kubernetes clusters); unlike host, it cannot be reached from other projects nor from outside the platform."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -22320,7 +23466,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "hosts": {
           "type": "array",
@@ -22344,6 +23497,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -22445,7 +23603,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "hosts": {
           "type": "array",
@@ -22469,6 +23634,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -22488,14 +23658,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of databases of the cluster, the same on every page."
         },
         "databases": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubemongodbv1GetDatabaseResponse"
-          }
+          },
+          "description": "Databases of the page, sorted by databaseName."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22509,6 +23685,10 @@
             "$ref": "#/definitions/v1Preset"
           },
           "description": "Resource presets allowed for mongodb clusters"
+        },
+        "default": {
+          "type": "string",
+          "description": "Name of the preset a new resource starts from when the client has no reason to pick another. Always one of presets."
         }
       }
     },
@@ -22517,14 +23697,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of clusters of the project, the same on every page."
         },
         "clusters": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubemongodbv1GetResponse"
-          }
+          },
+          "description": "Clusters of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22533,14 +23719,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of users of the cluster, the same on every page."
         },
         "users": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubemongodbv1GetUserResponse"
-          }
+          },
+          "description": "Users of the page, sorted by username."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22597,7 +23789,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "hosts": {
           "type": "array",
@@ -22617,6 +23816,11 @@
         "internalHost": {
           "type": "string",
           "description": "In-cluster DNS name, port 27017: the mongos routers of a sharded cluster, or the members of replica set \"rs0\" (connect with replicaSet=rs0).\nAlways set, whether or not external is enabled. It resolves and is reachable from the workloads of the same project (instances, Kubernetes clusters); unlike host, it cannot be reached from other projects nor from outside the platform."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -22728,7 +23932,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -22737,6 +23948,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -22847,7 +24063,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -22856,6 +24079,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -22875,14 +24103,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of databases of the cluster, the same on every page."
         },
         "databases": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubepostgresv1GetDatabaseResponse"
-          }
+          },
+          "description": "Databases of the page, sorted by databaseName."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22896,6 +24130,10 @@
             "$ref": "#/definitions/v1Preset"
           },
           "description": "Resource presets allowed for postgres clusters"
+        },
+        "default": {
+          "type": "string",
+          "description": "Name of the preset a new resource starts from when the client has no reason to pick another. Always one of presets."
         }
       }
     },
@@ -22904,14 +24142,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of clusters of the project, the same on every page."
         },
         "clusters": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubepostgresv1GetResponse"
-          }
+          },
+          "description": "Clusters of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22920,14 +24164,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of users of the cluster, the same on every page."
         },
         "users": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikubepostgresv1GetUserResponse"
-          }
+          },
+          "description": "Users of the page, sorted by username."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -22990,7 +24240,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -22999,6 +24256,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -23092,7 +24354,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -23101,6 +24370,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -23166,7 +24440,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -23175,6 +24456,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -23199,6 +24485,10 @@
             "$ref": "#/definitions/v1Preset"
           },
           "description": "Resource presets allowed for rabbitmq clusters"
+        },
+        "default": {
+          "type": "string",
+          "description": "Name of the preset a new resource starts from when the client has no reason to pick another. Always one of presets."
         }
       }
     },
@@ -23207,14 +24497,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of clusters of the project, the same on every page."
         },
         "clusters": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikuberabbitmqv1GetResponse"
-          }
+          },
+          "description": "Clusters of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -23223,14 +24519,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of users of the cluster, the same on every page."
         },
         "users": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikuberabbitmqv1GetUserResponse"
-          }
+          },
+          "description": "Users of the page, sorted by username."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -23284,11 +24586,23 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
           "description": "In-cluster DNS name of the cluster, port 5672 (AMQP).\nAlways set, whether or not external is enabled. It resolves and is reachable from the workloads of the same project (instances, Kubernetes clusters); unlike host, it cannot be reached from other projects nor from outside the platform."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -23367,7 +24681,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "password": {
           "type": "string",
@@ -23380,6 +24701,11 @@
         "resources": {
           "$ref": "#/definitions/v1Resources",
           "description": "CPU and memory limits the cluster runs with, resolved from its preset and any explicit resources override. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -23430,7 +24756,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -23443,6 +24776,11 @@
         "restartRequired": {
           "type": "boolean",
           "description": "true when a stored change (authentication enabled or disabled, password rotated) has been rendered but the running Redis servers still use their previous configuration: it takes effect after a restart (POST .../restart). false when no restart is pending, including while the cluster is still starting. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -23456,6 +24794,10 @@
             "$ref": "#/definitions/v1Preset"
           },
           "description": "Resource presets allowed for redis clusters"
+        },
+        "default": {
+          "type": "string",
+          "description": "Name of the preset a new resource starts from when the client has no reason to pick another. Always one of presets."
         }
       }
     },
@@ -23464,14 +24806,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of clusters of the project, the same on every page."
         },
         "clusters": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/hikuberedisv1GetResponse"
-          }
+          },
+          "description": "Clusters of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -23519,7 +24867,14 @@
           "type": "string"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the cluster. Always set.\n\n- provisioning: the cluster is being created, or a change is being applied\n- ready: the cluster is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the cluster only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
         },
         "internalHost": {
           "type": "string",
@@ -23532,6 +24887,11 @@
         "restartRequired": {
           "type": "boolean",
           "description": "true when a stored change (authentication enabled or disabled, password rotated) has been rendered but the running Redis servers still use their previous configuration: it takes effect after a restart (POST .../restart). false when no restart is pending, including while the cluster is still starting. Output only"
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -23632,7 +24992,7 @@
         },
         "location": {
           "type": "string",
-          "description": "Archive URI. Never carries credentials. Empty for the VM kinds: their\ndata sits in a repository every VM backup of the destination shares, and\nthe driver's URI names only its own object in the platform's namespace."
+          "description": "Archive URI. Never carries credentials. Empty for the VM kinds: their\ndata sits in a repository every VM backup of the destination shares, and\nhas no URI of its own."
         },
         "sizeBytes": {
           "type": "string",
@@ -23921,7 +25281,7 @@
         },
         "configOverride": {
           "type": "object",
-          "description": "Helm values override (object)\nSee https://artifacthub.io/packages/helm/cert-manager/cert-manager for available options"
+          "description": "Configuration override of the add-on (object).\nSee https://artifacthub.io/packages/helm/cert-manager/cert-manager for available options"
         }
       }
     },
@@ -23998,15 +25358,15 @@
       "properties": {
         "cni": {
           "type": "object",
-          "description": "Cilium CNI configuration override (object)\nSee https://docs.cilium.io/en/stable/helm-reference/ for available options"
+          "description": "Configuration override of the cluster network (Cilium) (object).\nSee https://docs.cilium.io/en/stable/helm-reference/ for available options"
         },
         "dns": {
           "type": "object",
-          "description": "CoreDNS configuration override (object)\nSee https://github.com/coredns/helm/tree/master/charts/coredns for available options"
+          "description": "Configuration override of the cluster DNS (CoreDNS) (object).\nSee https://github.com/coredns/helm/tree/master/charts/coredns for available options"
         },
         "verticalPodAutoscaler": {
           "type": "object",
-          "description": "Vertical Pod Autoscaler configuration override (object)\nSee https://github.com/cowboysysop/charts/tree/master/charts/vertical-pod-autoscaler for available options"
+          "description": "Configuration override of the Vertical Pod Autoscaler (object).\nSee https://github.com/cowboysysop/charts/tree/master/charts/vertical-pod-autoscaler for available options"
         }
       }
     },
@@ -24047,6 +25407,27 @@
       },
       "description": "ControlPlaneComponent is the sizing of one control plane component as the\nplatform resource stores it."
     },
+    "v1ControlPlaneComponentStatus": {
+      "type": "object",
+      "properties": {
+        "ready": {
+          "type": "boolean",
+          "description": "Whether the component is running and ready"
+        },
+        "restartCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Restarts of the component since the replica was created"
+        },
+        "lastRestart": {
+          "$ref": "#/definitions/v1ControlPlaneRestart",
+          "description": "The component's latest restart. Null when it never restarted."
+        },
+        "usage": {
+          "$ref": "#/definitions/v1ControlPlaneUsage"
+        }
+      }
+    },
     "v1ControlPlaneComponents": {
       "type": "object",
       "properties": {
@@ -24063,6 +25444,200 @@
           "$ref": "#/definitions/v1ControlPlaneComponent"
         }
       }
+    },
+    "v1ControlPlaneEtcd": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "example": "healthy",
+          "enum": [
+            "",
+            "healthy",
+            "degraded",
+            "critical"
+          ],
+          "description": "- healthy: every desired member is ready\n- degraded: a majority of the members is ready, not all\n- critical: fewer than a majority are ready: the cluster cannot write\n- empty: etcd could not be read; the counts are then 0\n\nValues may be added: treat an unknown value as degraded."
+        },
+        "membersDesired": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "membersReady": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1ControlPlaneEtcdMember"
+          },
+          "description": "Members running or starting, oldest first, numbered from 1"
+        }
+      }
+    },
+    "v1ControlPlaneEtcdMember": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "state": {
+          "type": "string",
+          "example": "ready",
+          "enum": [
+            "ready",
+            "starting",
+            "failing"
+          ],
+          "description": "Same values as a control plane replica's state"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "restartCount": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "lastRestart": {
+          "$ref": "#/definitions/v1ControlPlaneRestart",
+          "description": "The member's latest restart. Null when it never restarted."
+        },
+        "usage": {
+          "$ref": "#/definitions/v1ControlPlaneUsage"
+        },
+        "usageObservedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When usage was measured. Null when it is not known."
+        }
+      }
+    },
+    "v1ControlPlaneReplica": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Position of the replica, from 1 for the oldest. A replica that is replaced gives its number to the next one."
+        },
+        "state": {
+          "type": "string",
+          "example": "ready",
+          "enum": [
+            "ready",
+            "starting",
+            "failing"
+          ],
+          "description": "- ready: the replica serves\n- starting: the replica is starting\n- failing: a component restarts in a loop, cannot start or has stopped\n\nValues may be added: treat an unknown value as failing."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the replica was created. restartCount counts from there."
+        },
+        "restartCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Restarts of the replica's components since the replica was created"
+        },
+        "lastRestart": {
+          "$ref": "#/definitions/v1ControlPlaneRestart",
+          "description": "The latest restart among the replica's components. Null when none restarted."
+        },
+        "components": {
+          "$ref": "#/definitions/v1ControlPlaneReplicaComponents"
+        },
+        "usageObservedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the usage of the replica's components was measured. Null when it is not known (replica just started, or measures unavailable): the used values are then 0."
+        }
+      }
+    },
+    "v1ControlPlaneReplicaComponents": {
+      "type": "object",
+      "properties": {
+        "apiServer": {
+          "$ref": "#/definitions/v1ControlPlaneComponentStatus"
+        },
+        "controllerManager": {
+          "$ref": "#/definitions/v1ControlPlaneComponentStatus"
+        },
+        "scheduler": {
+          "$ref": "#/definitions/v1ControlPlaneComponentStatus"
+        },
+        "konnectivity": {
+          "$ref": "#/definitions/v1ControlPlaneComponentStatus"
+        }
+      }
+    },
+    "v1ControlPlaneRestart": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the component stopped before restarting"
+        },
+        "component": {
+          "type": "string",
+          "example": "api_server",
+          "enum": [
+            "api_server",
+            "controller_manager",
+            "scheduler",
+            "konnectivity",
+            "etcd"
+          ],
+          "description": "The component that restarted. Values may be added."
+        },
+        "reason": {
+          "type": "string",
+          "example": "out_of_memory",
+          "enum": [
+            "out_of_memory",
+            "error",
+            "stopped",
+            "other"
+          ],
+          "description": "Why it stopped.\n\n- out_of_memory: it exceeded its memory limit\n- error: it exited with an error; for the controller manager and the scheduler, often the consequence of a restart of the API server\n- stopped: it stopped without error\n- other: the cause is not known\n\nValues may be added: treat an unknown value as other."
+        },
+        "message": {
+          "type": "string",
+          "example": "insufficient memory",
+          "description": "reason in a few words of English, for display"
+        }
+      }
+    },
+    "v1ControlPlaneUsage": {
+      "type": "object",
+      "properties": {
+        "memoryUsedMib": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Memory in use, in MiB. 0 when usage is not known."
+        },
+        "memoryLimitMib": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Memory limit, in MiB. 0 when the component runs without limit."
+        },
+        "cpuUsedMillicores": {
+          "type": "integer",
+          "format": "int64",
+          "description": "CPU in use, in millicores (1000 = one CPU). 0 when usage is not known."
+        },
+        "cpuLimitMillicores": {
+          "type": "integer",
+          "format": "int64",
+          "description": "CPU limit, in millicores. 0 when the component runs without limit. A component at its CPU limit is slowed down, not restarted."
+        }
+      },
+      "description": "ControlPlaneUsage gives memory in MiB and CPU in millicores as 32-bit\nintegers: protojson writes 64-bit integers as JSON strings."
     },
     "v1CreateDestinationResponse": {
       "type": "object",
@@ -24128,7 +25703,19 @@
           "format": "date-time"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the VPC. Always set.\n\n- provisioning: the VPC is being created, or a change is being applied\n- ready: the VPC is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the VPC only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -24177,9 +25764,15 @@
       "type": "object",
       "properties": {
         "image": {
-          "$ref": "#/definitions/v1Image"
+          "$ref": "#/definitions/v1Image",
+          "description": "Image the disk is created from. Exclusive with disk (30106)."
+        },
+        "disk": {
+          "$ref": "#/definitions/v1DiskSource",
+          "description": "Existing disk of the project the disk is a copy of. Exclusive with image (30106). The copy keeps the OS of its source, and its encryption; its replication mode is the one asked. It can be larger than the source, never smaller. While its data is copied the disk is \"provisioning\", then \"downloading\" with downloadProgress, and it uses twice its size of the project storage quota. A disk is copied once at a time (30206)."
         }
-      }
+      },
+      "description": "Where the content of a disk comes from. At most one of image or disk;\nneither creates an empty disk. Enforced in validator.go."
     },
     "v1DeleteBackupResponse": {
       "type": "object",
@@ -24273,6 +25866,19 @@
         }
       }
     },
+    "v1DiskSource": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "web-system",
+          "description": "Name of the disk to copy, in the same project. It must be ready or attached to a stopped instance: a disk mounted by a running instance is refused (30203). Disks of another project are not visible (30107).",
+          "maxLength": 32,
+          "minLength": 3,
+          "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$"
+        }
+      }
+    },
     "v1ErrorResponse": {
       "type": "object",
       "properties": {
@@ -24327,7 +25933,7 @@
         },
         "configOverride": {
           "type": "object",
-          "description": "Helm values override (object)\nSee https://raw.githubusercontent.com/cozystack/cozystack/refs/heads/main/packages/system/fluxcd/values.yaml for available options"
+          "description": "Configuration override of the add-on (object)."
         }
       }
     },
@@ -24373,6 +25979,63 @@
         }
       }
     },
+    "v1GetKubernetesClusterControlPlaneStatusResponse": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "example": "degraded",
+          "enum": [
+            "healthy",
+            "degraded",
+            "critical"
+          ],
+          "description": "Overall state of the control plane: the worst of its replicas and etcd.\n\n- healthy: nothing to report\n- degraded: the cluster's API answers, but reason names a risk or a loss of redundancy\n- critical: the cluster's API cannot answer, or cannot write\n\nValues may be added: treat an unknown value as degraded."
+        },
+        "reason": {
+          "type": "string",
+          "example": "memory_near_limit",
+          "enum": [
+            "",
+            "no_replica_ready",
+            "etcd_quorum_lost",
+            "replicas_not_ready",
+            "etcd_members_not_ready",
+            "out_of_memory",
+            "memory_near_limit"
+          ],
+          "description": "Main reason for state, the first that applies in this order. Empty when state is healthy.\n\n- no_replica_ready: no control plane replica is ready (critical)\n- etcd_quorum_lost: fewer than a majority of the etcd members are ready (critical)\n- replicas_not_ready: fewer replicas are ready than desired (degraded)\n- etcd_members_not_ready: some etcd members are not ready, a majority is (degraded)\n- out_of_memory: a component or an etcd member was last restarted for lack of memory, less than 24 hours ago (degraded)\n- memory_near_limit: a component or an etcd member uses 90% or more of its memory limit (degraded)\n\nA restart for another cause does not change state. Values may be added."
+        },
+        "message": {
+          "type": "string",
+          "example": "The API server of replica 1 uses 96% of its memory limit.",
+          "description": "A short sentence in English explaining reason, for display. Its wording may change: rely on reason to decide. Empty when reason is empty."
+        },
+        "replicasDesired": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of control plane replicas the cluster asks for"
+        },
+        "replicasReady": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of replicas that are ready. It may exceed replicasDesired for a few minutes while the control plane is being resized or upgraded."
+        },
+        "replicas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1ControlPlaneReplica"
+          },
+          "description": "Replicas running or starting, oldest first, numbered from 1"
+        },
+        "etcd": {
+          "$ref": "#/definitions/v1ControlPlaneEtcd",
+          "description": "The etcd that stores the cluster's state. Always present."
+        }
+      },
+      "description": "GetKubernetesClusterControlPlaneStatusResponse is the state of a cluster's control plane."
+    },
     "v1GetPlanResponse": {
       "type": "object",
       "properties": {
@@ -24380,6 +26043,62 @@
           "$ref": "#/definitions/v1BackupPlan"
         }
       }
+    },
+    "v1GetProjectUsageResponse": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "example": "CHF",
+          "description": "ISO 4217 currency code of every price and amount, as requested"
+        },
+        "period": {
+          "type": "string",
+          "example": "2026-12",
+          "description": "Calendar month the usage covers, YYYY-MM (UTC)"
+        },
+        "startTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start of the period: the first day of the month, 00:00 UTC"
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of the period: the first day of the next month 00:00 UTC, or the time of the call truncated to the minute for the current month"
+        },
+        "complete": {
+          "type": "boolean",
+          "description": "True when the month is over"
+        },
+        "totalAmount": {
+          "type": "number",
+          "format": "double",
+          "description": "Sum of the categories' amounts, over the period"
+        },
+        "projectedTotalAmount": {
+          "type": "number",
+          "format": "double",
+          "description": "Sum of the categories' projected amounts: for the current month, the amount at the end of the month if consumption continues at the rate of the last hour; for a past month, equal to totalAmount"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1UsageCategory"
+          },
+          "description": "The eight categories, always, in the order instance, database, kubernetes, gpu, licenses, network, block_storage, object_storage"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1UsageLine"
+          },
+          "description": "One line per category, sku, resourceType and resourceName, sorted in that order (categories in the order of `categories`). A resource deleted during the period keeps its lines for the time it existed."
+        }
+      },
+      "description": "Consumption of the project at catalogue price. Not an invoice: no plan, discount or fee is applied."
     },
     "v1GetRestoreResponse": {
       "type": "object",
@@ -24421,7 +26140,19 @@
           "format": "date-time"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "provisioning",
+            "ready",
+            "error",
+            "deleting"
+          ],
+          "description": "Lifecycle state of the VPC. Always set.\n\n- provisioning: the VPC is being created, or a change is being applied\n- ready: the VPC is provisioned and available\n- error: its creation or its latest change failed; it stays error until a change succeeds, and may still serve with its previous configuration (see statusDetail)\n- deleting: the deletion was accepted and is in progress; the VPC only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
+        },
+        "statusDetail": {
+          "$ref": "#/definitions/v1StatusDetail",
+          "description": "Why the resource is not plainly ready: the cause behind status. Always present; its reason is empty when there is nothing to report.",
+          "readOnly": true
         }
       }
     },
@@ -24469,7 +26200,7 @@
         },
         "configOverride": {
           "type": "object",
-          "description": "Helm values override (object)\nSee https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/getting-started.html for available options"
+          "description": "Configuration override of the add-on (object).\nSee https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/getting-started.html for available options"
         }
       }
     },
@@ -24482,7 +26213,7 @@
         },
         "configOverride": {
           "type": "object",
-          "description": "Helm values override (object)\nSee https://project-hami.io/docs for available options"
+          "description": "Configuration override of the add-on (object).\nSee https://project-hami.io/docs for available options"
         }
       }
     },
@@ -24509,7 +26240,7 @@
         },
         "configOverride": {
           "type": "object",
-          "description": "Helm values override (object)\nSee https://github.com/kubernetes/ingress-nginx/tree/main/charts/ingress-nginx for available options"
+          "description": "Configuration override of the add-on (object).\nSee https://github.com/kubernetes/ingress-nginx/tree/main/charts/ingress-nginx for available options"
         }
       }
     },
@@ -24572,6 +26303,19 @@
         }
       }
     },
+    "v1InternalListSubnetInstancesResponse": {
+      "type": "object",
+      "properties": {
+        "instances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1InternalSubnetInstance"
+          },
+          "description": "Instances attached to the subnet, in no particular order. An instance\nbeing deleted is left out."
+        }
+      }
+    },
     "v1InternalListVMsByVPCResponse": {
       "type": "object",
       "properties": {
@@ -24583,6 +26327,22 @@
           "description": "Names of the VMs attached to the requested VPC (and subnet, if specified)."
         }
       }
+    },
+    "v1InternalSubnetInstance": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ip": {
+          "type": "string",
+          "description": "IPv4 address of the instance on the subnet; empty while not known (the\ninstance is stopped or starting)."
+        }
+      },
+      "description": "InternalSubnetInstance is an instance attached to the requested subnet."
     },
     "v1ListBackupsResponse": {
       "type": "object",
@@ -24730,6 +26490,28 @@
         }
       }
     },
+    "v1ListProjectSubnetsResponse": {
+      "type": "object",
+      "properties": {
+        "totalCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of subnets of every VPC of the project, the same on every page."
+        },
+        "subnets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1ProjectSubnet"
+          },
+          "description": "Subnets of the page, taken from every VPC of the project, sorted by vpcName then subnetName. A VPC without subnets contributes no entry; a VPC being deleted is not listed."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
+        }
+      }
+    },
     "v1ListRestoresResponse": {
       "type": "object",
       "properties": {
@@ -24746,19 +26528,47 @@
         }
       }
     },
+    "v1ListSubnetMembersResponse": {
+      "type": "object",
+      "properties": {
+        "totalCount": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of members of the subnet, the same on every page."
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1SubnetMember"
+          },
+          "description": "Members of the page, sorted by name, then kind. An instance being deleted is not listed."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
+        }
+      }
+    },
     "v1ListSubnetsResponse": {
       "type": "object",
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of subnets of the VPC, the same on every page."
         },
         "subnets": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/v1GetSubnetResponse"
-          }
+          },
+          "description": "Subnets of the page, sorted by subnetName."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -24767,14 +26577,20 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of VPCs of the project, the same on every page."
         },
         "vpcs": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/v1GetVPCResponse"
-          }
+          },
+          "description": "VPCs of the page, sorted by name."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
         }
       }
     },
@@ -24795,14 +26611,69 @@
       "properties": {
         "totalCount": {
           "type": "integer",
-          "format": "int64"
+          "format": "int64",
+          "description": "Number of vhosts of the cluster, the same on every page."
         },
         "vhosts": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/v1GetVhostResponse"
-          }
+          },
+          "description": "Vhosts of the page, sorted by vhostName."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token of the next page, to send as pageToken. Empty on the last page."
+        }
+      }
+    },
+    "v1LoadBalancer": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "example": "203.0.113.10",
+          "description": "Public IPv4 address through which the Service is reached from the Internet. Empty until the address is allocated."
+        },
+        "namespace": {
+          "type": "string",
+          "example": "ingress",
+          "description": "Namespace of the Service in the cluster"
+        },
+        "service": {
+          "type": "string",
+          "example": "traefik",
+          "description": "Name of the Service in the cluster"
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1LoadBalancerPort"
+          },
+          "description": "Ports the address accepts, in the order of the Service"
+        }
+      }
+    },
+    "v1LoadBalancerPort": {
+      "type": "object",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "format": "int64",
+          "example": 443,
+          "description": "Port on the public address"
+        },
+        "protocol": {
+          "type": "string",
+          "example": "tcp",
+          "enum": [
+            "tcp",
+            "udp",
+            "sctp"
+          ],
+          "description": "Transport protocol of the port. Always set."
         }
       }
     },
@@ -24908,7 +26779,7 @@
         },
         "configOverride": {
           "type": "object",
-          "description": "Helm values override (object)\nSee https://raw.githubusercontent.com/cozystack/cozystack/refs/heads/main/packages/system/monitoring-agents/values.yaml for available options"
+          "description": "Configuration override of the add-on (object)."
         }
       }
     },
@@ -25017,7 +26888,7 @@
         },
         "configOverride": {
           "type": "object",
-          "description": "Helm values override (object)\nSee https://raw.githubusercontent.com/cozystack/cozystack/refs/heads/main/packages/extra/ouroboros/values.yaml for available options"
+          "description": "Configuration override of the add-on (object)."
         }
       }
     },
@@ -25109,7 +26980,23 @@
           "description": "Hourly price"
         }
       },
-      "description": "Price of a single billable resource. For block and object storage,\nthe price applies per GiB; for all other categories it applies per\nresource."
+      "description": "Price of a single billable resource. Block storage is priced per GiB\nprovisioned, object storage per decimal GB (10^9 bytes) stored, licences\nper vCPU of the instance, every other category per resource."
+    },
+    "v1ProjectSubnet": {
+      "type": "object",
+      "properties": {
+        "vpcName": {
+          "type": "string",
+          "description": "Name of the VPC the subnet belongs to."
+        },
+        "subnetName": {
+          "type": "string",
+          "description": "Subnet name, unique within its VPC."
+        },
+        "cidr": {
+          "type": "string"
+        }
+      }
     },
     "v1QuorumConfig": {
       "type": "object",
@@ -25411,8 +27298,62 @@
     "v1StartResponse": {
       "type": "object"
     },
+    "v1StatusDetail": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "example": "update_failed",
+          "enum": [
+            "",
+            "install_failed",
+            "update_failed",
+            "workloads_not_ready",
+            "quota_exceeded",
+            "node_failed"
+          ],
+          "description": "Why the resource is not plainly ready. Empty when there is nothing to report.\n\n- install_failed: the platform could not create the resource\n- update_failed: the latest change could not be applied, or was rolled back; the resource may still serve with its previous configuration, as its status says\n- workloads_not_ready: the resource is applied, but some of its workloads are not running\n- quota_exceeded: Kubernetes clusters only, worker nodes cannot start because the project quota is exhausted\n- node_failed: Kubernetes clusters only, a worker node is in error\n\nValues may be added: treat an unknown value as a generic failure."
+        },
+        "message": {
+          "type": "string",
+          "example": "Worker nodes of node group \"md0\" cannot start: the project quota is reached.",
+          "description": "A short sentence in English explaining reason, for display. Its wording may change: rely on reason to decide. Empty when reason is empty."
+        },
+        "since": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Since when this cause applies. Null when reason is empty, and for the worker-node reasons of a Kubernetes cluster."
+        }
+      },
+      "description": "StatusDetail says why a resource is not plainly ready. Output only.",
+      "readOnly": true
+    },
     "v1StopResponse": {
       "type": "object"
+    },
+    "v1SubnetMember": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "instance"
+          ],
+          "description": "Type of the member resource. Always set. Only instances can be attached to a subnet today; values will be added as other resources can join a subnet, so clients should accept a value they do not know."
+        },
+        "id": {
+          "type": "string",
+          "description": "Id of the member resource, as returned by its own API (the id of the instance)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the member resource, unique within its kind in the project."
+        },
+        "ip": {
+          "type": "string",
+          "description": "IPv4 address the member holds on this subnet, within its CIDR. Empty while it is not known: the instance is stopped or still starting."
+        }
+      }
     },
     "v1TransferProgress": {
       "type": "object",
@@ -25466,6 +27407,113 @@
         }
       }
     },
+    "v1UsageCategory": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "example": "instance",
+          "enum": [
+            "instance",
+            "database",
+            "kubernetes",
+            "gpu",
+            "licenses",
+            "network",
+            "block_storage",
+            "object_storage"
+          ],
+          "description": "Catalogue category"
+        },
+        "amount": {
+          "type": "number",
+          "format": "double",
+          "description": "Sum of the amounts of the category's lines"
+        },
+        "projectedAmount": {
+          "type": "number",
+          "format": "double",
+          "description": "Amount projected to the end of the month at the rate of the last hour; equal to amount for a past month"
+        }
+      }
+    },
+    "v1UsageLine": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "example": "instance",
+          "enum": [
+            "instance",
+            "database",
+            "kubernetes",
+            "gpu",
+            "licenses",
+            "network",
+            "block_storage",
+            "object_storage"
+          ],
+          "description": "Catalogue category of the SKU"
+        },
+        "sku": {
+          "type": "string",
+          "example": "HK-VM-S1.SMALL",
+          "description": "Catalogue SKU"
+        },
+        "resourceType": {
+          "type": "string",
+          "example": "instance",
+          "enum": [
+            "instance",
+            "disk",
+            "bucket",
+            "kubernetes",
+            "postgres",
+            "mariadb",
+            "mongodb",
+            "redis",
+            "rabbitmq",
+            "project_service"
+          ],
+          "description": "Type of the resource that consumed. project_service is a service the platform runs for the project."
+        },
+        "resourceName": {
+          "type": "string",
+          "example": "web",
+          "description": "Name of the resource: the cluster for every line of a Kubernetes cluster, the instance for every line of a database"
+        },
+        "unit": {
+          "type": "string",
+          "example": "hour",
+          "enum": [
+            "hour",
+            "vcpu_hour",
+            "gib_hour",
+            "gb_hour"
+          ],
+          "description": "Unit of quantity. gb_hour is a decimal gigabyte (10^9 bytes) stored for an hour, gib_hour a GiB provisioned for an hour."
+        },
+        "quantity": {
+          "type": "number",
+          "format": "double",
+          "description": "Quantity consumed over the period, as measured, not rounded"
+        },
+        "unitPrice": {
+          "type": "number",
+          "format": "double",
+          "description": "Hourly catalogue price of the SKU in the requested currency, as the price list returns it; 0 when priced is false"
+        },
+        "amount": {
+          "type": "number",
+          "format": "double",
+          "description": "quantity × unitPrice, rounded to 2 decimals"
+        },
+        "priced": {
+          "type": "boolean",
+          "description": "False when the catalogue has no price for the SKU (unknown instance type, GPU model or storage class): the line is returned at 0"
+        }
+      }
+    },
     "v1UserPrivileges": {
       "type": "object",
       "properties": {
@@ -25513,7 +27561,7 @@
         },
         "configOverride": {
           "type": "object",
-          "description": "Helm values override (object)\nSee https://github.com/vmware-tanzu/helm-charts/tree/main/charts/velero for available options"
+          "description": "Configuration override of the add-on (object).\nSee https://github.com/vmware-tanzu/helm-charts/tree/main/charts/velero for available options"
         }
       }
     },

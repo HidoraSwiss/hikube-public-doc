@@ -142,7 +142,7 @@ Ogni servizio ha il proprio intervallo di codici. Le ultime cifre seguono ovunqu
 | `140xxx` | RabbitMQ |
 | `150xxx` | MongoDB |
 | `160xxx` | Rete |
-| `170xxx` | Tariffe |
+| `170xxx` | Tariffe e consumo |
 | `180xxx` | Backup |
 
 Alcuni codici di business utili:
@@ -154,11 +154,20 @@ Alcuni codici di business utili:
 | `20204`, `20205`, `20207` | 400 | GPU richiesta non disponibile, in quantità insufficiente, o impossibile da riunire su uno stesso server |
 | `20206` | 400 | Nessun indirizzo IPv4 pubblico disponibile |
 | `20209` | 400 | La VM non può ancora avviarsi: la sua ultima modifica è ancora in fase di applicazione. Riprovi tra qualche secondo |
+| `20211` | 400 | Un disco della VM è in fase di copia: la VM può avviarsi quando la copia è pronta |
 | `30007` | 400 | Il disco è collegato a una VM: lo scolleghi prima di eliminarlo |
+| `30106` | 400 | Origine del disco non valida: immagine e disco inviati insieme, o nome del disco da copiare non valido |
+| `30107` | 400 | Il disco da copiare non esiste nel progetto |
+| `30203` | 400 | Il disco da copiare è montato da una VM avviata: la arresti prima |
+| `30204` | 400 | Il disco da copiare non è pronto (in fase di creazione o in errore). Riprovi quando il disco è pronto |
+| `30205` | 400 | Il disco da copiare è in fase di eliminazione |
+| `30206` | 400 | Il disco da copiare è già in fase di copia. Riprovi quando tale copia è pronta |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Passaggio da un'istanza singola a un cluster replicato (o viceversa) impossibile dopo la creazione |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Riavvio di un database ancora in fase di creazione: nulla da riavviare, riprovi quando il cluster è pronto |
 | `160003` / `160012` | 409 | Il VPC / la sottorete è ancora utilizzato da VM, elencate in `details` |
 | `160152` | 400 | L'intervallo di indirizzi si sovrappone a una sottorete esistente |
+| `170101` | 400 | Periodo di consumo non valido: formato diverso da `AAAA-MM`, mese futuro, precedente a `2026-11` o più vecchio di 12 mesi |
+| `170500` | 500 | Consumo del progetto momentaneamente non disponibile: riprovi più tardi |
 | `180200` | 400 | La destinazione di backup non è ancora pronta |
 | `180205` | 400 | Un ripristino è già in corso per questa applicazione |
 | `180214` | 400 | L'istante di ripristino richiesto è al di fuori della finestra di ripristino |

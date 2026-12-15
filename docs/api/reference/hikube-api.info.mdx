@@ -53,11 +53,15 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 |------|-------|
 | 10001 | Authentication failed: invalid bearer token |
 | 10002 | Permission denied: missing or invalid credentials, or credentials that do not allow this operation |
-| 10003 | Event stream ticket expired |
+| 10003 | Ticket expired (event stream, console); request a new one |
 | 10004 | The api-key could not be checked (temporary); retry, the key is not known to be invalid |
 | 10005 | Refused by a platform admission policy; the message names the field, `details` the policy and its reason |
 | 10006 | Invalid update_mask: a path names no updatable field, or one key of a collection |
+| 10007 | Second factor required (HTTP 401): sign in again with a second factor |
 | 10008 | Too many requests (HTTP 429); wait for the `Retry-After` header, then retry |
+| 10009 | Invalid page request: a negative pageSize, or a pageToken the list operation did not issue |
+| 10010 | The resource is being deleted (HTTP 400): it can be read, not changed, and its name cannot be reused yet; retry once it is gone |
+| 10011 | Organization suspended: the call is scoped to a suspended organization or one of its projects |
 
 ### Instance
 
@@ -96,7 +100,10 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 20205 | Not enough GPUs available to start the instance |
 | 20206 | No public IPv4 address available |
 | 20207 | No single node can host all the requested GPUs |
-| 20208 | The system disk of an instance cannot be replaced, detached or moved |
+| 20208 | The system disk of an instance can only be replaced, detached or moved while the instance is stopped: stop it first |
+| 20209 | The instance cannot start yet: its latest update is still being applied, retry in a few seconds |
+| 20210 | The disks to create or grow do not fit in what the project storage quota has left |
+| 20211 | A disk of the instance is being copied: the instance can start once the copy is ready |
 
 ### Disk
 
@@ -114,8 +121,15 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 30103 | Unknown cloud image |
 | 30104 | Invalid custom image URL |
 | 30105 | Invalid custom image OS |
+| 30106 | Invalid disk source: image and disk both sent, or invalid source disk name |
+| 30107 | Source disk not found in the project |
 | 30200 | Disk cannot be shrunk |
 | 30201 | Disk detached but still used by a running instance until it restarts |
+| 30202 | The disk, or the size it grows to, does not fit in what the project storage quota has left |
+| 30203 | The disk to copy is mounted by a running instance: stop it first |
+| 30204 | The disk to copy is not ready: still being created, or in error |
+| 30205 | The disk to copy is being deleted |
+| 30206 | The disk to copy is already being copied: copy it again once that copy is ready |
 
 ### Project
 
@@ -133,7 +147,7 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 40104 | Invalid memory quota |
 | 40105 | Invalid storage quota |
 | 40200 | etcd cannot be disabled while Kubernetes clusters exist |
-| 40201 | A quota cannot be lowered below current usage |
+| 40201 | A quota cannot be lowered below current usage, plus what the other projects are allocated for an organization's own project |
 | 40202 | A quota cannot exceed what the organization has left |
 
 ### Bucket
@@ -162,8 +176,15 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 60007 | Api-key store failure; retrying is safe |
 | 60008 | Api-keys are not enabled |
 | 60009 | Api-key limit of the project reached |
+| 60004 | Invitation not found |
+| 60010 | Domain not found |
+| 60011 | Identity provider not found |
+| 60012 | Role binding not found |
+| 60013 | DNS lookup failed; retrying is safe |
+| 60014 | Identity realm precondition missing |
+| 60015 | Tier group not provisioned yet; retrying is safe |
 | 60100 | Invalid organization_id |
-| 60101 | Invalid username |
+| 60101 | Invalid user id |
 | 60102 | Invalid email |
 | 60103 | Invalid first name |
 | 60104 | Invalid last name |
@@ -172,13 +193,50 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 60107 | Invalid api-key id |
 | 60108 | Invalid api-key name |
 | 60109 | Invalid api-key validity |
+| 60110 | Invalid domain |
+| 60111 | Public e-mail domain or public suffix |
+| 60112 | Invalid issuer or failed discovery |
+| 60113 | Invalid claim name or path |
+| 60114 | Invalid scope |
+| 60115 | Unknown tier |
+| 60116 | Reserved group or prefix |
+| 60117 | Invalid role-binding target |
+| 60118 | Value out of bounds |
+| 60119 | SAML not supported |
+| 60120 | Invalid invitation request |
+| 60200 | Domain not verified |
+| 60201 | Domain record missing; publish it again |
+| 60202 | Domain verified by another organization |
+| 60203 | Domain verification expired |
+| 60204 | Restart refused on a verified domain |
+| 60205 | Domain used by an SSO connection |
+| 60206 | Tier managed by the identity provider |
+| 60207 | Last superadmin with a password |
+| 60208 | Target holds a higher tier |
+| 60209 | Self-demotion refused |
+| 60210 | Last direct project admin |
+| 60211 | Superadmin target not eligible |
+| 60212 | Account not owned by the organization |
+| 60213 | Operation not allowed on an SSO account |
+| 60214 | Member limit reached |
+| 60215 | Pending-invitation limit reached |
+| 60216 | Invitation rate exceeded |
+| 60217 | E-mail already used |
+| 60218 | Organization already has an SSO connection |
+| 60219 | Account has access in another organization; transfer refused |
+| 60220 | Address outside the organization's verified domains; transfer refused |
+| 60221 | Invitation no longer pending |
+| 60222 | The owner of the account does not allow external collaboration |
+| 60223 | Role-binding external value already used on the connection |
 
 ### Organization
 
 | Code | Error |
 |------|-------|
 | 60001 | Organization not found |
+| 60005 | Organization platform unavailable, including the locking controller not installed |
 | 60100 | Invalid organization_id |
+| 60200 | The organization is being reactivated; retry the suspension in a few seconds |
 
 ### Kubernetes
 
@@ -212,6 +270,7 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 70206 | Version downgrade refused |
 | 70207 | Project etcd disabled by GitOps: do not retry |
 | 70208 | Project etcd failed to deploy: do not retry |
+| 70209 | Control plane size or replicas change does not fit in the project quota during its rollout: raise the quota |
 
 ### Postgres
 
@@ -274,6 +333,8 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 110203 | Version downgrade refused |
 | 110204 | Storage cannot be shrunk |
 | 110205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |
+| 110206 | User password rotation not available yet: the new password would not be applied |
+| 110207 | Cluster credentials not written yet (cluster just created): retry the user creation in a few seconds |
 
 ### Redis
 
@@ -323,6 +384,7 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 140203 | Version downgrade refused |
 | 140204 | Storage cannot be shrunk |
 | 140205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |
+| 140206 | User password rotation not available yet: the new password would not be applied |
 
 ### MongoDB
 
@@ -374,6 +436,8 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | Code | Error |
 |------|-------|
 | 170100 | Unknown currency |
+| 170101 | Invalid usage period (format, future, before 2026-11 or more than 12 months back) |
+| 170500 | Usage report unavailable |
 
 ### Backup
 
@@ -434,6 +498,18 @@ A code reads as a service prefix followed by three digits: `001`–`099` are pla
 | 180225 | A disk cannot be restored over itself |
 | 180226 | Postgres still coming up from its last restore |
 | 180227 | Nothing to cancel yet: cancel again in a few seconds |
+
+### Gate
+
+| Code | Error |
+|------|-------|
+| 210001 | Instance not found |
+| 210005 | Console unavailable: the service cannot issue nor accept console tickets |
+| 210006 | Console capacity reached; retry |
+| 210100 | Invalid project_id |
+| 210101 | Invalid instance name |
+| 210102 | Invalid console type (vnc or serial) |
+| 210200 | Instance not running: it has no console to open |
 
 <div
   style={{"marginBottom":"2rem"}}
