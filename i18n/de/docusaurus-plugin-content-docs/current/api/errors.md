@@ -81,6 +81,9 @@ Diese einheitliche Antwort ist gewollt: Sie verrät nichts über die Existenz ei
 | `10008` | 429 | Zu viele Anfragen: Warten Sie die Zeit aus `Retry-After` ab und versuchen Sie es dann erneut (siehe [Ratenbegrenzungen](#limites-de-debit)) |
 | `10005` | 403 oder 400 | Ablehnung durch eine Regel der Plattform: Die Meldung nennt das abgelehnte Feld, `details` die Regel und ihren Grund |
 | `10006` | 400 | Ein Pfad in `updateMask` bezeichnet kein änderbares Feld der `PATCH`-Anfrage (siehe [Teilweise Aktualisierungen](./overview.md#mises-a-jour-partielles)) |
+| `10009` | 400 | Ungültige Seitenanfrage: negatives `pageSize` oder ein `pageToken`, das nicht aus derselben Liste stammt (siehe [Paginierung](./overview.md#pagination)) |
+| `10010` | 400 | Die Ressource wird gerade gelöscht: Sie kann gelesen, aber nicht geändert werden, und ihr Name ist noch nicht wiederverwendbar. Versuchen Sie es erneut, sobald `GET` mit `404` antwortet |
+| `10011` | 400 | Die Organisation des Projekts ist gesperrt: Alle Anfragen zu ihren Projekten werden abgelehnt, auch Lesezugriffe. Wenden Sie sich an den Support |
 
 Ein Client, der seine Anfrage abbricht oder seine eigene Zeitüberschreitung erreicht, erhält `499` oder `504`, ohne numerischen Code.
 
@@ -153,17 +156,23 @@ Einige nützliche fachliche Codes:
 | `20201` / `20202` | 400 | Die VM ist bereits gestartet / bereits gestoppt |
 | `20204`, `20205`, `20207` | 400 | Angeforderte GPU nicht verfügbar, in unzureichender Anzahl oder nicht auf demselben Server zusammenführbar |
 | `20206` | 400 | Keine öffentliche IPv4-Adresse mehr verfügbar |
+| `20208` | 400 | Die Systemdisk kann nur ersetzt, getrennt oder verschoben werden, wenn die VM gestoppt ist: Stoppen Sie sie zuerst |
 | `20209` | 400 | Die VM kann noch nicht starten: Ihre letzte Änderung wird noch angewendet. Versuchen Sie es in einigen Sekunden erneut |
+| `20210`, `30202` | 400 | Das Speicherkontingent des Projekts reicht für die zu erstellenden oder zu vergrößernden Disks nicht aus; `details` nennt die angeforderte und die verfügbare Größe. Das Kopieren einer Disk benötigt währenddessen das Doppelte ihrer Größe |
 | `20211` | 400 | Eine Disk der VM wird gerade kopiert: Die VM kann starten, sobald die Kopie bereit ist |
 | `30007` | 400 | Die Disk ist an eine VM angehängt: Trennen Sie sie, bevor Sie sie löschen |
 | `30106` | 400 | Ungültige Quelle der Disk: Image und Disk zusammen gesendet, oder ungültiger Name der zu kopierenden Disk |
 | `30107` | 400 | Die zu kopierende Disk existiert nicht im Projekt |
+| `30201` | 400 | Die Disk ist getrennt, wird aber noch von einer laufenden VM verwendet: Sie kann nach dem Neustart oder Stopp der VM gelöscht werden |
 | `30203` | 400 | Die zu kopierende Disk ist von einer laufenden VM eingebunden: Stoppen Sie diese zuerst |
 | `30204` | 400 | Die zu kopierende Disk ist nicht bereit (wird noch erstellt oder ist fehlerhaft). Versuchen Sie es erneut, sobald die Disk bereit ist |
 | `30205` | 400 | Die zu kopierende Disk wird gerade gelöscht |
 | `30206` | 400 | Die zu kopierende Disk wird bereits kopiert. Versuchen Sie es erneut, sobald diese Kopie bereit ist |
+| `70209` | 400 | Das Kontingent des Projekts reicht nicht aus, um die Größe oder die Anzahl der Replikate der Control Plane zu ändern: Erhöhen Sie das Kontingent |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Wechsel von einer einzelnen Instanz zu einem replizierten Cluster (oder umgekehrt) nach der Erstellung nicht möglich |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Neustart einer Datenbank, die noch erstellt wird: Es gibt nichts neu zu starten, versuchen Sie es erneut, sobald der Cluster bereit ist |
+| `110206`, `140206` | 400 | Rotation des Benutzerpassworts noch nicht verfügbar: Das aktuelle Passwort bleibt gültig |
+| `110207` | 400 | Cluster gerade erst erstellt: Versuchen Sie die Erstellung des Benutzers in einigen Sekunden erneut |
 | `160003` / `160012` | 409 | Das VPC / das Subnetz wird noch von VMs verwendet, die in `details` aufgeführt sind |
 | `160152` | 400 | Der Adressbereich überschneidet sich mit einem bestehenden Subnetz |
 | `170101` | 400 | Ungültiger Verbrauchszeitraum: anderes Format als `JJJJ-MM`, Monat in der Zukunft, vor `2026-11` oder mehr als 12 Monate zurück |

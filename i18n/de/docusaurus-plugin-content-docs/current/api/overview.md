@@ -23,18 +23,18 @@ Die öffentliche API ist eine **Vorschauversion** (`v1alpha1`). Pfade, Felder un
 | Bereich | Pfadpräfix | Operationen |
 |---------|---------------------|------------|
 | Virtuelle Maschinen | `/instance/v1alpha1` | Erstellen, auflisten, abrufen, ändern, löschen; starten, stoppen, neu starten; cloud-init neu laden. Kataloge: Images (`/cloud-images`) und Instanztypen (`/instance-types`) |
-| Disks | `/disk/v1alpha1` | Erstellen, auflisten, abrufen, vergrößern, löschen |
+| Disks | `/disk/v1alpha1` | Erstellen (leer, aus einem Image oder als Kopie einer Disk), auflisten, abrufen, vergrößern, löschen |
 | S3-Buckets | `/bucket/v1alpha1` | Erstellen, auflisten, abrufen, löschen; die Benutzer eines Buckets verwalten und ihre Schlüssel rotieren |
-| Kubernetes | `/kubernetes/v1alpha1` | Einen Cluster erstellen, auflisten, abrufen, ändern, löschen; seine kubeconfig herunterladen. Kataloge: Versionen, Presets |
-| Netzwerk | `/network/v1alpha1` | VPCs und Subnetze: erstellen, auflisten, abrufen, löschen |
+| Kubernetes | `/kubernetes/v1alpha1` | Einen Cluster erstellen, auflisten, abrufen, ändern, löschen; seine kubeconfig herunterladen; den Zustand seiner Control Plane abrufen. Kataloge: Versionen, Presets |
+| Netzwerk | `/network/v1alpha1` | VPCs und Subnetze: erstellen, auflisten, abrufen, löschen; die mit einem Subnetz verbundenen Ressourcen auflisten |
 | PostgreSQL | `/postgres/v1alpha1` | Cluster (einschließlich Neustart), Datenbanken, Benutzer (einschließlich Passwortrotation). Kataloge: Presets, Erweiterungen |
-| MariaDB | `/mariadb/v1alpha1` | Cluster (einschließlich Neustart), Datenbanken, Benutzer (einschließlich Passwortrotation). Katalog: Presets |
+| MariaDB | `/mariadb/v1alpha1` | Cluster (einschließlich Neustart), Datenbanken, Benutzer. Katalog: Presets |
 | MongoDB | `/mongodb/v1alpha1` | Cluster (einschließlich Neustart), Datenbanken, Benutzer (einschließlich Passwortrotation). Katalog: Presets |
 | Redis | `/redis/v1alpha1` | Cluster (einschließlich Neustart), Passwortrotation. Katalog: Presets |
 | RabbitMQ | `/rabbitmq/v1alpha1` | Cluster (einschließlich Neustart), Benutzer, VHosts. Katalog: Presets |
 | Backups | `/backup/v1alpha1` | Ziele, Zeitpläne (`plans`), Backups auf Abruf und deren Verfolgung (`jobs`), Archive (`backups`), Wiederherstellungen (`restores`), einschließlich der PostgreSQL-Wiederherstellung zu einem bestimmten Zeitpunkt; ein laufendes Backup oder eine laufende Wiederherstellung abbrechen. Für VMs, Disks sowie PostgreSQL- und MariaDB-Datenbanken |
 | GPU | `/gpu/v1alpha1` | Katalog der verfügbaren GPUs (die Zuweisung erfolgt auf der VM oder der Knotengruppe) |
-| Preise | `/billing/v1alpha1` | Preislisten (VMs, Datenbanken, Kubernetes, Lizenzen, GPUs, Netzwerk, Block- und Objektspeicher) |
+| Preise und Verbrauch | `/billing/v1alpha1` | Preislisten (VMs, Datenbanken, Kubernetes, Lizenzen, GPUs, Netzwerk, Block- und Objektspeicher); Verbrauch eines Projekts über einen Monat, zum Katalogpreis |
 
 Die vollständige Liste der Operationen mit ihren Parametern und Antworten finden Sie in der [API-Referenz](/api/reference/hikube-api/).
 
@@ -96,6 +96,26 @@ Die Kataloge (Images, Instanztypen, Versionen, Presets, GPUs, Preise) hängen vo
 
 ---
 
+## Paginierung {#pagination}
+
+Die Listen der Ressourcen eines Projekts können seitenweise gelesen werden, mit zwei Query-Parametern:
+
+- `pageSize`: maximale Anzahl der Elemente pro Seite, höchstens 500 (ein größerer Wert wird auf 500 reduziert). Mit `pageToken` allein enthält eine Seite 100 Elemente.
+- `pageToken`: Wert von `nextPageToken` aus der vorherigen Antwort. Für die erste Seite weglassen.
+
+```bash
+curl -sS "$HIKUBE_API/disk/v1alpha1/projects/$PROJECT_ID/disks?pageSize=50" \
+  -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{totalCount, nextPageToken, names: [.disks[].name]}'
+```
+
+Wiederholen Sie die Anfrage mit dem erhaltenen `nextPageToken`, bis es leer ist: Das ist die letzte Seite. `totalCount` gibt die Gesamtzahl der Elemente an, auf jeder Seite gleich.
+
+Ohne diese Parameter wird die gesamte Liste zurückgegeben. Einzige Ausnahme: Die Liste der mit einem Subnetz verbundenen Ressourcen (`/members`) liefert immer Seiten, standardmäßig mit 100 Elementen.
+
+Die Kataloge und die Listen des Backup-Dienstes sind nicht paginiert. Ein negatives `pageSize` oder ein `pageToken` aus einer anderen Liste wird mit dem Code `10009` abgelehnt (siehe [Fehler](./errors.md)).
+
+---
+
 ## Teilweise Aktualisierungen {#mises-a-jour-partielles}
 
 Alle `PATCH`-Anfragen folgen derselben Regel: **Nur die gesendeten Felder werden geändert.** Es ist nicht nötig, die Ressource erneut zu lesen und vollständig zurückzusenden.
@@ -106,7 +126,7 @@ Alle `PATCH`-Anfragen folgen derselben Regel: **Nur die gesendeten Felder werden
 - **Liste oder Map**: Gesendet ersetzt sie die vorhandene, und `[]` oder `{}` leert sie. `{"network": {"vpcs": []}}` trennt alle VPCs einer VM; `{"config": {"databases": {}}}` entzieht einem Datenbankbenutzer alle Rechte.
 - **Freie Konfiguration** (Helm-Überschreibungen eines Kubernetes-Clusters: `config.cni`, `config.dns`, `config.verticalPodAutoscaler`, `configOverride` der Addons): Ein gesendetes Objekt ersetzt die vorhandene Überschreibung, `{}` ändert nichts, und `null` entfernt sie.
 - **Leerer Body**: `{}` ändert nichts und gibt die Ressource so zurück, wie sie gespeichert ist.
-- **Nicht änderbare Felder**: Der Name und die Kennungen aus dem Pfad werden ignoriert, wenn sie im Body stehen. Ein bei der Erstellung festgelegtes Feld (zum Beispiel der Modus eines Datenbankclusters, standalone oder repliziert) kann mit seinem aktuellen Wert zurückgesendet werden; ein anderer Wert wird mit einem dienstspezifischen Code abgelehnt. Ein Feld, das in der Änderungsanfrage nicht vorgesehen ist (wie `preset` bei MariaDB oder `image` bei einer VM), wird als unbekanntes Feld abgelehnt (`400`).
+- **Nicht änderbare Felder**: Der Name und die Kennungen aus dem Pfad werden ignoriert, wenn sie im Body stehen. Ein bei der Erstellung festgelegtes Feld (zum Beispiel der Modus eines Datenbankclusters, standalone oder repliziert) kann mit seinem aktuellen Wert zurückgesendet werden; ein anderer Wert wird mit einem dienstspezifischen Code abgelehnt. Ein Feld, das in der Änderungsanfrage nicht vorgesehen ist (wie `image` bei einer VM), wird als unbekanntes Feld abgelehnt (`400`).
 
 Zum Beispiel, um den externen Zugriff eines Redis-Clusters zu aktivieren, ohne etwas anderes zu ändern:
 

@@ -81,6 +81,9 @@ Questa risposta uniforme è voluta: non rivela nulla sull'esistenza di un proget
 | `10008` | 429 | Troppe richieste: attenda il tempo di `Retry-After`, poi riprovi (vedere [Limiti di frequenza](#limites-de-debit)) |
 | `10005` | 403 o 400 | Rifiuto da parte di una regola della piattaforma: il messaggio indica il campo rifiutato, `details` la regola e il suo motivo |
 | `10006` | 400 | Un percorso di `updateMask` non designa alcun campo modificabile della richiesta `PATCH` (vedere [Aggiornamenti parziali](./overview.md#mises-a-jour-partielles)) |
+| `10009` | 400 | Richiesta di pagina non valida: `pageSize` negativo, o `pageToken` che non proviene dallo stesso elenco (vedere [Paginazione](./overview.md#pagination)) |
+| `10010` | 400 | La risorsa è in fase di eliminazione: può essere letta, non modificata, e il suo nome non è ancora riutilizzabile. Riprovi quando `GET` risponde `404` |
+| `10011` | 400 | L'organizzazione del progetto è sospesa: tutte le richieste sui suoi progetti vengono rifiutate, letture comprese. Contatti il supporto |
 
 Un client che annulla la propria richiesta o supera il proprio timeout riceve `499` o `504`, senza codice numerico.
 
@@ -153,17 +156,23 @@ Alcuni codici di business utili:
 | `20201` / `20202` | 400 | La VM è già avviata / già arrestata |
 | `20204`, `20205`, `20207` | 400 | GPU richiesta non disponibile, in quantità insufficiente, o impossibile da riunire su uno stesso server |
 | `20206` | 400 | Nessun indirizzo IPv4 pubblico disponibile |
+| `20208` | 400 | Il disco di sistema può essere sostituito, scollegato o spostato solo se la VM è arrestata: la arresti prima |
 | `20209` | 400 | La VM non può ancora avviarsi: la sua ultima modifica è ancora in fase di applicazione. Riprovi tra qualche secondo |
+| `20210`, `30202` | 400 | La quota di storage del progetto non basta per i dischi da creare o da ingrandire; `details` indica la dimensione richiesta e quella disponibile. La copia di un disco richiede il doppio della sua dimensione durante la copia |
 | `20211` | 400 | Un disco della VM è in fase di copia: la VM può avviarsi quando la copia è pronta |
 | `30007` | 400 | Il disco è collegato a una VM: lo scolleghi prima di eliminarlo |
 | `30106` | 400 | Origine del disco non valida: immagine e disco inviati insieme, o nome del disco da copiare non valido |
 | `30107` | 400 | Il disco da copiare non esiste nel progetto |
+| `30201` | 400 | Il disco è scollegato, ma una VM avviata lo usa ancora: potrà essere eliminato dopo il riavvio o l'arresto della VM |
 | `30203` | 400 | Il disco da copiare è montato da una VM avviata: la arresti prima |
 | `30204` | 400 | Il disco da copiare non è pronto (in fase di creazione o in errore). Riprovi quando il disco è pronto |
 | `30205` | 400 | Il disco da copiare è in fase di eliminazione |
 | `30206` | 400 | Il disco da copiare è già in fase di copia. Riprovi quando tale copia è pronta |
+| `70209` | 400 | La quota del progetto non basta per modificare la dimensione o il numero di repliche del control plane: aumenti la quota |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Passaggio da un'istanza singola a un cluster replicato (o viceversa) impossibile dopo la creazione |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Riavvio di un database ancora in fase di creazione: nulla da riavviare, riprovi quando il cluster è pronto |
+| `110206`, `140206` | 400 | Rotazione della password di un utente non ancora disponibile: la password attuale resta valida |
+| `110207` | 400 | Cluster appena creato: riprovi la creazione dell'utente tra qualche secondo |
 | `160003` / `160012` | 409 | Il VPC / la sottorete è ancora utilizzato da VM, elencate in `details` |
 | `160152` | 400 | L'intervallo di indirizzi si sovrappone a una sottorete esistente |
 | `170101` | 400 | Periodo di consumo non valido: formato diverso da `AAAA-MM`, mese futuro, precedente a `2026-11` o più vecchio di 12 mesi |

@@ -23,18 +23,18 @@ The public API is in **preview** (`v1alpha1`). Paths, fields and behaviors may s
 | Domain | Path prefix | Operations |
 |--------|-------------|------------|
 | Virtual machines | `/instance/v1alpha1` | Create, list, get, update, delete; start, stop, restart; reload cloud-init. Catalogs: images (`/cloud-images`) and instance types (`/instance-types`) |
-| Disks | `/disk/v1alpha1` | Create, list, get, expand, delete |
+| Disks | `/disk/v1alpha1` | Create (empty, from an image or as a copy of a disk), list, get, expand, delete |
 | S3 buckets | `/bucket/v1alpha1` | Create, list, get, delete; manage a bucket's users and rotate their keys |
-| Kubernetes | `/kubernetes/v1alpha1` | Create, list, get, update, delete a cluster; download its kubeconfig. Catalogs: versions, presets |
-| Networking | `/network/v1alpha1` | VPCs and subnets: create, list, get, delete |
+| Kubernetes | `/kubernetes/v1alpha1` | Create, list, get, update, delete a cluster; download its kubeconfig; get the status of its control plane. Catalogs: versions, presets |
+| Networking | `/network/v1alpha1` | VPCs and subnets: create, list, get, delete; list the resources attached to a subnet |
 | PostgreSQL | `/postgres/v1alpha1` | Clusters (including restart), databases, users (including password rotation). Catalogs: presets, extensions |
-| MariaDB | `/mariadb/v1alpha1` | Clusters (including restart), databases, users (including password rotation). Catalog: presets |
+| MariaDB | `/mariadb/v1alpha1` | Clusters (including restart), databases, users. Catalog: presets |
 | MongoDB | `/mongodb/v1alpha1` | Clusters (including restart), databases, users (including password rotation). Catalog: presets |
 | Redis | `/redis/v1alpha1` | Clusters (including restart), password rotation. Catalog: presets |
 | RabbitMQ | `/rabbitmq/v1alpha1` | Clusters (including restart), users, vhosts. Catalog: presets |
 | Backups | `/backup/v1alpha1` | Destinations, schedules (`plans`), on-demand backups and their tracking (`jobs`), archives (`backups`), restores (`restores`), including PostgreSQL point-in-time restore; cancel a backup or restore in progress. For VMs, disks, and PostgreSQL and MariaDB databases |
 | GPU | `/gpu/v1alpha1` | Catalog of available GPUs (assignment is done on the VM or the node group) |
-| Pricing | `/billing/v1alpha1` | Price lists (VMs, databases, Kubernetes, licenses, GPUs, networking, block and object storage) |
+| Pricing and usage | `/billing/v1alpha1` | Price lists (VMs, databases, Kubernetes, licenses, GPUs, networking, block and object storage); usage of a project over a month, at catalog price |
 
 The complete list of operations, with their parameters and responses, is in the [API reference](/api/reference/hikube-api/).
 
@@ -96,6 +96,26 @@ Catalogs (images, instance types, versions, presets, GPUs, pricing) do not depen
 
 ---
 
+## Pagination {#pagination}
+
+The lists of a project's resources can be read page by page, with two query parameters:
+
+- `pageSize`: maximum number of items per page, at most 500 (a larger value is reduced to 500). With `pageToken` alone, a page holds 100 items.
+- `pageToken`: the value of `nextPageToken` in the previous response. Leave it out for the first page.
+
+```bash
+curl -sS "$HIKUBE_API/disk/v1alpha1/projects/$PROJECT_ID/disks?pageSize=50" \
+  -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{totalCount, nextPageToken, names: [.disks[].name]}'
+```
+
+Repeat the request with the `nextPageToken` you received until it is empty: that is the last page. `totalCount` gives the total number of items, the same on every page.
+
+Without either parameter, the whole list is returned. The only exception is the list of resources attached to a subnet (`/members`), which always returns pages, of 100 items by default.
+
+Catalogs and the lists of the backup service are not paginated. A negative `pageSize`, or a `pageToken` from another list, is rejected with code `10009` (see [Errors](./errors.md)).
+
+---
+
 ## Partial updates {#mises-a-jour-partielles}
 
 All `PATCH` requests follow the same rule: **only the fields sent are modified**. There is no need to read the resource and send it back in full.
@@ -106,7 +126,7 @@ All `PATCH` requests follow the same rule: **only the fields sent are modified**
 - **List or map**: when sent, it replaces the existing one, and `[]` or `{}` empties it. `{"network": {"vpcs": []}}` detaches all VPCs from a VM; `{"config": {"databases": {}}}` removes all privileges from a database user.
 - **Free-form configuration** (Helm overrides of a Kubernetes cluster: `config.cni`, `config.dns`, `config.verticalPodAutoscaler`, addons' `configOverride`): an object sent replaces the existing override, `{}` changes nothing, and `null` removes it.
 - **Empty body**: `{}` changes nothing and returns the resource as stored.
-- **Immutable fields**: the name and the path identifiers are ignored if they appear in the body. A field set at creation (for example the mode of a database cluster, standalone or replicated) may be sent back with its current value; any other value is rejected with a service-specific code. A field that is not part of the update request (such as `preset` on MariaDB or `image` on a VM) is rejected as an unknown field (`400`).
+- **Immutable fields**: the name and the path identifiers are ignored if they appear in the body. A field set at creation (for example the mode of a database cluster, standalone or replicated) may be sent back with its current value; any other value is rejected with a service-specific code. A field that is not part of the update request (such as `image` on a VM) is rejected as an unknown field (`400`).
 
 For example, to enable external access on a Redis cluster without changing anything else:
 

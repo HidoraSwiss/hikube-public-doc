@@ -81,6 +81,9 @@ Cette réponse uniforme est volontaire : elle ne révèle rien sur l'existence d
 | `10008` | 429 | Trop de requêtes : attendez le délai de `Retry-After`, puis réessayez (voir [Limites de débit](#limites-de-debit)) |
 | `10005` | 403 ou 400 | Refus d'une règle de la plateforme : le message nomme le champ refusé, `details` la règle et sa raison |
 | `10006` | 400 | Un chemin de `updateMask` ne désigne aucun champ modifiable de la requête `PATCH` (voir [Mises à jour partielles](./overview.md#mises-a-jour-partielles)) |
+| `10009` | 400 | Page demandée invalide : `pageSize` négatif, ou `pageToken` qui ne vient pas de la même liste (voir [Pagination](./overview.md#pagination)) |
+| `10010` | 400 | La ressource est en cours de suppression : elle peut être lue, pas modifiée, et son nom n'est pas encore réutilisable. Réessayez une fois que `GET` répond `404` |
+| `10011` | 400 | L'organisation du projet est suspendue : toutes les requêtes sur ses projets sont refusées, lectures comprises. Contactez le support |
 
 Un client qui annule sa requête ou dépasse son propre délai reçoit `499` ou `504`, sans code numérique.
 
@@ -153,17 +156,23 @@ Quelques codes métier utiles :
 | `20201` / `20202` | 400 | La VM est déjà démarrée / déjà arrêtée |
 | `20204`, `20205`, `20207` | 400 | GPU demandé indisponible, en quantité insuffisante, ou impossible à réunir sur un même serveur |
 | `20206` | 400 | Plus d'adresse IPv4 publique disponible |
+| `20208` | 400 | Le disque système ne peut être remplacé, détaché ou déplacé que si la VM est arrêtée : arrêtez-la d'abord |
 | `20209` | 400 | La VM ne peut pas encore démarrer : sa dernière modification est en cours d'application. Réessayez dans quelques secondes |
+| `20210`, `30202` | 400 | Le quota de stockage du projet ne suffit pas pour les disques à créer ou à agrandir ; `details` donne la taille demandée et la taille disponible. La copie d'un disque demande deux fois sa taille pendant la copie |
 | `20211` | 400 | Un disque de la VM est en cours de copie : la VM peut démarrer une fois la copie prête |
 | `30007` | 400 | Le disque est attaché à une VM : détachez-le avant de le supprimer |
 | `30106` | 400 | Source du disque invalide : image et disque envoyés ensemble, ou nom du disque à copier invalide |
 | `30107` | 400 | Le disque à copier n'existe pas dans le projet |
+| `30201` | 400 | Le disque est détaché, mais une VM démarrée l'utilise encore : il pourra être supprimé après le redémarrage ou l'arrêt de la VM |
 | `30203` | 400 | Le disque à copier est monté par une VM démarrée : arrêtez-la d'abord |
 | `30204` | 400 | Le disque à copier n'est pas prêt (en cours de création ou en erreur). Réessayez une fois le disque prêt |
 | `30205` | 400 | Le disque à copier est en cours de suppression |
 | `30206` | 400 | Le disque à copier est déjà en cours de copie. Réessayez une fois cette copie prête |
+| `70209` | 400 | Le quota du projet ne suffit pas pour changer la taille ou le nombre de réplicas du plan de contrôle : augmentez le quota |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Passage d'une instance unique à un cluster répliqué (ou l'inverse) impossible après la création |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Redémarrage d'une base encore en cours de création : rien à redémarrer, réessayez une fois le cluster prêt |
+| `110206`, `140206` | 400 | Rotation du mot de passe d'un utilisateur pas encore disponible : le mot de passe actuel reste valide |
+| `110207` | 400 | Cluster tout juste créé : réessayez la création de l'utilisateur dans quelques secondes |
 | `160003` / `160012` | 409 | Le VPC / le sous-réseau est encore utilisé par des VM, listées dans `details` |
 | `160152` | 400 | La plage d'adresses chevauche un sous-réseau existant |
 | `170101` | 400 | Période de consommation invalide : format autre que `AAAA-MM`, mois futur, antérieur à `2026-11` ou vieux de plus de 12 mois |
