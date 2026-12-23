@@ -83,7 +83,18 @@ nc -zv -w 5 <ip-pubblico> 3389
 
 **Risultato atteso:** `Connection to <ip-pubblico> 3389 port [tcp/ms-wbt-server] succeeded!`
 
-Una volta connesso, cambi la password e applichi gli aggiornamenti di Windows.
+Una volta connesso, cambi la password e applichi gli aggiornamenti di Windows. Windows si attiva da solo: vedere [Attivare Windows](./activate-windows.md).
+
+:::warning Aggiornamenti automatici
+Le VM create dalle immagini Windows attuali del catalogo installano gli aggiornamenti ogni **domenica alle 03:00**, nel fuso orario della VM, e si riavviano da sole se necessario. Per disattivarli, esegua in PowerShell come amministratore:
+
+```powershell
+$au = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU"
+Set-ItemProperty -Path $au -Name NoAutoUpdate -Value 1
+```
+
+Per cambiare fascia oraria, modifichi nello stesso punto `ScheduledInstallDay` (0: ogni giorno, 1: domenica, … 7: sabato) e `ScheduledInstallTime` (ora, da 0 a 23). Le VM create prima della disponibilità di queste immagini non cambiano.
+:::
 
 :::note Installazione dalla propria ISO
 Un'installazione di Windows da una ISO personalizzata si segue sullo schermo della VM, nella sua scheda **Console** (vedere [Aprire la console di una VM](./use-console.md)). Per preparare un'installazione di questo tipo, contatti il [supporto](mailto:support@hidora.io).
@@ -91,5 +102,6 @@ Un'installazione di Windows da una ISO personalizzata si segue sullo schermo del
 
 ## Per approfondire
 
+- [Attivare Windows](./activate-windows.md)
 - [Configurare la rete e il firewall](./configure-network.md)
 - [Collegare un disco supplementare](./attach-extra-disk.md)

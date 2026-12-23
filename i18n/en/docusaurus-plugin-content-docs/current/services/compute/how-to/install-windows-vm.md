@@ -83,7 +83,18 @@ nc -zv -w 5 <public-ip> 3389
 
 **Expected result:** `Connection to <public-ip> 3389 port [tcp/ms-wbt-server] succeeded!`
 
-Once connected, change the password and apply Windows updates.
+Once connected, change the password and apply Windows updates. Windows activates by itself: see [Activate Windows](./activate-windows.md).
+
+:::warning Automatic updates
+VMs created from the current Windows images of the catalog install updates every **Sunday at 03:00**, in the time zone of the VM, and restart by themselves when needed. To turn this off, run in PowerShell as administrator:
+
+```powershell
+$au = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU"
+Set-ItemProperty -Path $au -Name NoAutoUpdate -Value 1
+```
+
+To change the time slot, edit `ScheduledInstallDay` (0: every day, 1: Sunday, … 7: Saturday) and `ScheduledInstallTime` (hour, 0 to 23) in the same place. VMs created before these images were available do not change.
+:::
 
 :::note Installing from your own ISO
 An installation of Windows from a custom ISO is followed on the VM's screen, in its **Console** tab (see [Open the console of a VM](./use-console.md)). To prepare such an installation, contact [support](mailto:support@hidora.io).
@@ -91,5 +102,6 @@ An installation of Windows from a custom ISO is followed on the VM's screen, in 
 
 ## Further reading
 
+- [Activate Windows](./activate-windows.md)
 - [Configure the network and firewall](./configure-network.md)
 - [Attach an extra disk](./attach-extra-disk.md)
