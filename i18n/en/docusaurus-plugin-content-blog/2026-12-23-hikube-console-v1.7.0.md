@@ -22,4 +22,6 @@ This release encrypts managed databases and Kubernetes clusters at rest, lets yo
 
 ## Fixed
 
+- **Dashboard** — Texts that were too pale in the light theme, such as the quick creation buttons, are easier to read.
+
 - **Resource creation** — Creation pages no longer scroll into empty space below their content.

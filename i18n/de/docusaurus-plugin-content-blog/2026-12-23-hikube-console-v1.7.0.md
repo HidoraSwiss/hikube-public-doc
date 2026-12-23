@@ -22,4 +22,6 @@ Mit dieser Version lassen sich verwaltete Datenbanken und Kubernetes-Cluster im 
 
 ## Behoben
 
+- **Dashboard** — Zu blasse Texte im hellen Design, etwa die Schaltflächen zum schnellen Erstellen, sind besser lesbar.
+
 - **Erstellung von Ressourcen** — Die Erstellungsseiten scrollen nicht mehr ins Leere unterhalb ihres Inhalts.

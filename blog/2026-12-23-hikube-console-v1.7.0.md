@@ -22,4 +22,6 @@ Cette version permet de chiffrer au repos les bases de données managées et les
 
 ## Corrigé
 
+- **Tableau de bord** — Les textes trop pâles du thème clair, comme les boutons de création rapide, sont plus lisibles.
+
 - **Création de ressources** — Les pages de création ne défilent plus dans le vide sous leur contenu.
