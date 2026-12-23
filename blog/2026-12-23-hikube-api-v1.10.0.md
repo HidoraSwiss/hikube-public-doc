@@ -22,7 +22,7 @@ Dans cette version, la licence Windows d'une instance suit celle de son disque s
 
 - **Instances VM** — Les nouvelles instances Windows importées ont une puce TPM et des variables UEFI persistantes, comme celles du catalogue.
 
-- **Instances VM** — Un type d'instance trop petit pour l'instance est refusé avec le nouveau code 20118. Le message donne le minimum.
+- **Instances VM** — À la modification d'une instance, un type d'instance trop petit pour elle est refusé avec le nouveau code 20118. Le message donne le minimum.
 
 ## Corrigé
 
