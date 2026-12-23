@@ -114,8 +114,10 @@ A Windows system disk carries a license, chosen when it is created:
 The disk page shows its **System** and its **Windows licence**. This choice cannot be changed in the console: to change it, [contact support](mailto:support@hidora.io).
 
 :::note Imported disks
-For a disk created from a custom image, the Hikube licence is not billed yet. It will be from an upcoming version, announced in the [release notes](/blog). A disk imported before this choice existed is shown with the **Hikube licence**, without being billed for it.
+A disk imported before this choice existed is shown with the **Hikube licence**, but it is not billed as long as nobody has declared it. To declare it, [contact support](mailto:support@hidora.io).
 :::
+
+The license of the system disk is also that of the VM: see [Windows license of a VM](../../compute/concepts.md#windows-license).
 
 ---
 

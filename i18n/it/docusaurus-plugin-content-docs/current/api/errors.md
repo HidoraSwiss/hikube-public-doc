@@ -152,6 +152,7 @@ Alcuni codici di business utili:
 
 | Codice | HTTP | Significato |
 |------|------|---------------|
+| `20118` | 400 | Tipo di istanza troppo piccolo per questa VM; il messaggio indica il minimo |
 | `20200` | 400 | Il disco è già collegato a un'altra VM |
 | `20201` / `20202` | 400 | La VM è già avviata / già arrestata |
 | `20204`, `20205`, `20207` | 400 | GPU richiesta non disponibile, in quantità insufficiente, o impossibile da riunire su uno stesso server |

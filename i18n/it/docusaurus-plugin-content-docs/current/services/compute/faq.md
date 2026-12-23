@@ -27,7 +27,7 @@ AlmaLinux, CentOS Stream, CloudLinux, Debian, openSUSE, Oracle Linux, Rocky Linu
 
 ### Posso usare una mia immagine?
 
-Sì, in due fasi: crei prima un disco a partire dall'URL della sua immagine (ISO o QCOW2, in HTTPS) nel menu **Disks**, poi, nella procedura guidata di creazione della VM, scelga **Existing** per il **System Disk (Boot)** e selezioni questo disco. Nella procedura guidata della VM, la scheda **Custom Image** lo ricorda: «Create a disk first, then use it here.» Vedere [Creare un disco di sistema da un'immagine](../storage/disks/how-to/create-from-image.md).
+Sì, in due fasi: crei prima un disco a partire dall'URL della sua immagine (ISO o QCOW2, in HTTPS) nel menu **Disks**, poi, nella procedura guidata di creazione della VM, scelga **Existing** per il **System Disk (Boot)** e selezioni questo disco. Nella procedura guidata della VM, la scheda **Custom Image** lo ricorda: «Create a disk first, then use it here.» Vedere [Creare un disco di sistema da un'immagine](../storage/disks/how-to/create-from-image.md). Per un'immagine Windows, la licenza dichiarata sul disco decide la fatturazione: vedere [Licenza Windows](./concepts.md#licenza-windows).
 
 ---
 

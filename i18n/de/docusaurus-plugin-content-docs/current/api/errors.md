@@ -152,6 +152,7 @@ Einige nützliche fachliche Codes:
 
 | Code | HTTP | Bedeutung |
 |------|------|---------------|
+| `20118` | 400 | Instanztyp zu klein für diese VM; die Meldung nennt das Minimum |
 | `20200` | 400 | Die Disk ist bereits an eine andere VM angehängt |
 | `20201` / `20202` | 400 | Die VM ist bereits gestartet / bereits gestoppt |
 | `20204`, `20205`, `20207` | 400 | Angeforderte GPU nicht verfügbar, in unzureichender Anzahl oder nicht auf demselben Server zusammenführbar |

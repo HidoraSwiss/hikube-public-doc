@@ -152,6 +152,7 @@ Quelques codes métier utiles :
 
 | Code | HTTP | Signification |
 |------|------|---------------|
+| `20118` | 400 | Type d'instance trop petit pour cette VM ; le message donne le minimum |
 | `20200` | 400 | Le disque est déjà attaché à une autre VM |
 | `20201` / `20202` | 400 | La VM est déjà démarrée / déjà arrêtée |
 | `20204`, `20205`, `20207` | 400 | GPU demandé indisponible, en quantité insuffisante, ou impossible à réunir sur un même serveur |

@@ -113,8 +113,10 @@ Un disque système Windows porte une licence, choisie à sa création :
 La page du disque affiche son **Système** et sa **Licence Windows**. Ce choix ne se modifie pas dans la console : pour en changer, [contactez le support](mailto:support@hidora.io).
 
 :::note Disques importés
-Pour un disque créé depuis une image personnalisée, la Licence Hikube n'est pas encore facturée. Elle le sera à partir d'une prochaine version, annoncée dans les [notes de version](/blog). Un disque importé avant l'arrivée de ce choix s'affiche avec la **Licence Hikube**, sans être facturé à ce titre.
+Un disque importé avant l'arrivée de ce choix s'affiche avec la **Licence Hikube**, mais elle n'est pas facturée tant que personne ne l'a déclarée. Pour la déclarer, [contactez le support](mailto:support@hidora.io).
 :::
+
+La licence du disque système est aussi celle de la VM : voir [Licence Windows d'une VM](../../compute/concepts.md#licence-windows).
 
 ---
 
