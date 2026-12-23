@@ -72,7 +72,7 @@ The **Source** step of the wizard offers three choices:
 - **Copy of a disk**: "A new disk with the content of a disk of the project, which stays untouched." See [Copy a disk](./how-to/copy-disk.md).
 
 :::note Minimum size by image
-A system disk must be at least **40 GB** for Oracle Linux and **28 GB** for Windows Server; 20 GB is enough for the other images. The console raises the size to that minimum when you pick the image. The estimated cost of a Windows disk includes the Windows license.
+A system disk must be at least **40 GB** for Oracle Linux and **28 GB** for Windows Server; 20 GB is enough for the other images. The console raises the size to that minimum when you pick the image. The Windows license is not part of the estimated cost of the disk: see [Windows license](#windows-license).
 :::
 
 ---
@@ -98,6 +98,27 @@ The source, replication and encryption are chosen at creation. Only the **size**
 
 ---
 
+## Windows license
+
+A Windows system disk carries a license, chosen when it is created:
+
+| Disk source | License |
+|-------------|---------|
+| Windows image of the catalog | **Hikube licence**, no choice to make |
+| Custom Windows image | Your choice: **Hikube licence** or **Your own licence** |
+| Copy of a Windows disk | That of the copied disk |
+
+- **Hikube licence**: Hikube provides the license. It is billed per vCPU of the VM that boots from the disk.
+- **Your own licence**: you declare that you hold a license for this Windows. Hikube does not bill it.
+
+The disk page shows its **System** and its **Windows licence**. This choice cannot be changed in the console: to change it, [contact support](mailto:support@hidora.io).
+
+:::note Imported disks
+For a disk created from a custom image, the Hikube licence is not billed yet. It will be from an upcoming version, announced in the [release notes](/blog). A disk imported before this choice existed is shown with the **Hikube licence**, without being billed for it.
+:::
+
+---
+
 ## Size and quota
 
 - Minimum size: **20 GB**; for a system disk, 40 GB with Oracle Linux and 28 GB with Windows Server.
@@ -108,7 +129,7 @@ The source, replication and encryption are chosen at creation. Only the **size**
 
 ## Pricing
 
-The wizard displays an **Estimated Cost**: the rate per GB per month, and the monthly cost of the disk. The rate depends on encryption; a Windows system disk adds the license cost.
+The wizard displays an **Estimated Cost**: the rate per GB per month, and the monthly cost of the disk. The rate depends on encryption. It does not include the Windows license, billed per vCPU of the VM that boots from the disk.
 
 ---
 

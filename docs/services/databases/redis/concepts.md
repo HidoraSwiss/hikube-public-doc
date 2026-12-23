@@ -163,6 +163,7 @@ En plus des réplicas, le quota compte les trois sentinelles du cluster, chacune
 |-----------|--------|
 | Réplicas | 1 à 8 |
 | Taille du volume | 1 à 4 096 Go par nœud, dans la limite du quota du projet ; augmentation uniquement après création |
+| Chiffrement au repos (LUKS) | En option, à la création uniquement ; la page du cluster indique s'il est activé |
 | Bases Redis | Base logique `0` par défaut |
 
 ---

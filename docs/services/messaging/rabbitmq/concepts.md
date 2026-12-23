@@ -216,6 +216,7 @@ Un cluster créé avec un ancien preset (`nano`, `micro`, `small`, `medium`, `la
 | Nom du vhost | Minuscules, chiffres et tirets ; commence par une lettre, se termine par une lettre ou un chiffre |
 | Nom d'utilisateur | 3 à 16 caractères : minuscules, chiffres et tirets ; commence par une lettre, se termine par une lettre ou un chiffre. Certains noms, comme `admin` ou `root`, sont réservés |
 | Taille du disque | 1 à 4096 Go par nœud, dans la limite du quota de stockage du projet ; augmentation seulement |
+| Chiffrement au repos (LUKS) | En option, à la création uniquement ; la page du cluster indique s'il est activé |
 | Accès externe | Activable à la création ou ensuite |
 | Port AMQP | 5672, sans TLS |
 

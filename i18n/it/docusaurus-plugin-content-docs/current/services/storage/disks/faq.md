@@ -66,7 +66,7 @@ Dipende dall'immagine: 40 GB per Oracle Linux, 28 GB per Windows Server, 20 GB p
 
 ### Come viene fatturato un disco?
 
-La procedura guidata mostra un **Estimated Cost**: una tariffa per GB al mese e il costo mensile corrispondente alla dimensione scelta. La tariffa dipende dalla cifratura; un disco di sistema Windows aggiunge il costo della licenza.
+La procedura guidata mostra un **Estimated Cost**: una tariffa per GB al mese e il costo mensile corrispondente alla dimensione scelta. La tariffa dipende dalla cifratura. Non comprende la licenza Windows, fatturata per vCPU della VM che si avvia dal disco.
 
 ---
 

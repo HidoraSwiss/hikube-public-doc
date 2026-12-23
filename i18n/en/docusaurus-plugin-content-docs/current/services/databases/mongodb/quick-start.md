@@ -55,6 +55,7 @@ Enter the **Cluster Name**, for example `demo-mongo` (3 to 16 characters: lowerc
 | **Disk size (GB)** | `10` | Storage capacity per node |
 | **Number of replicas** | `3 (Max High Availability)` | `1` for a simple test; a standalone cannot become a replica set afterwards |
 | **External access** | Enabled | Required to connect from your workstation |
+| **Enable encryption at rest (LUKS)** | Disabled | Encrypts the data volumes; cannot be changed after creation |
 | **Sharding (Distributed Topology)** | Disabled | See [Configure sharding](./how-to/configure-sharding.md) |
 
 The banner at the top of the wizard shows the **Estimated cost** and the impact on the project quotas.

@@ -55,6 +55,7 @@ Geben Sie den **Cluster Name** ein, zum Beispiel `demo-mongo` (3 bis 16 Zeichen:
 | **Disk size (GB)** | `10` | Speicherkapazität pro Knoten |
 | **Number of replicas** | `3 (Max High Availability)` | `1` für einen einfachen Test; ein Standalone kann danach nicht mehr zu einem Replica Set werden |
 | **External access** | Aktiviert | Erforderlich, um sich von Ihrem Rechner aus zu verbinden |
+| **Enable encryption at rest (LUKS)** | Deaktiviert | Verschlüsselt die Datenvolumes; nach der Erstellung nicht mehr änderbar |
 | **Sharding (Distributed Topology)** | Deaktiviert | Siehe [Sharding konfigurieren](./how-to/configure-sharding.md) |
 
 Das Banner oben im Assistenten zeigt die **Estimated Cost** und die Auswirkung auf die Quotas des Projekts an.

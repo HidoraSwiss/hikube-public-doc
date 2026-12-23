@@ -57,6 +57,7 @@ Geben Sie den **Cluster Name** ein (standardmäßig wird ein Name vorgeschlagen)
 | **Disk size (GB)** | 10 | Kapazität pro Knoten |
 | **Number of replicas** | 3 (Max High Availability) | 1 (Standalone), 3 oder 5; ein Standalone kann danach nicht mehr zu einem Cluster werden |
 | **External access** | Aktiviert | Macht den Cluster im Internet erreichbar; erforderlich für den Test von Ihrem Rechner aus |
+| **Enable encryption at rest (LUKS)** | Deaktiviert | Verschlüsselt die Datenvolumes; nach der Erstellung nicht mehr änderbar |
 
 :::note
 Wenn die Speicher-Quota des Projekts überschritten ist, zeigt die Konsole „Storage quota exceeded for this project“ an und die Schaltfläche **Next** bleibt inaktiv. Verringern Sie die Größe oder die Anzahl der Replicas oder lassen Sie die Quota des Projekts erhöhen.

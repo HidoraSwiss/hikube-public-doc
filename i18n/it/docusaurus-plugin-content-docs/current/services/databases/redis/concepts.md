@@ -163,6 +163,7 @@ Oltre alle repliche, la quota conta i tre Sentinel del cluster, ciascuno con la 
 |-----------|--------|
 | Repliche | Da 1 a 8 |
 | Dimensione del volume | Da 1 a 4.096 GB per nodo, entro il limite della quota del progetto; dopo la creazione, solo aumento |
+| Cifratura a riposo (LUKS) | Facoltativa, solo alla creazione; la pagina del cluster indica se è attiva |
 | Database Redis | Database logico `0` per impostazione predefinita |
 
 ---

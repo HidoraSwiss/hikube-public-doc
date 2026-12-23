@@ -99,7 +99,7 @@ curl -sS -X POST "$HIKUBE_API/disk/v1alpha1/projects/$PROJECT_ID/disks" \
 - `asyncReplication` : `true` correspond à **Réplication Asynchrone** ; sans ce champ, la réplication est synchrone ;
 - `encrypted` : chiffrement du disque, non modifiable après la création.
 
-Pour créer le disque à partir d'une image, ajoutez `"data": {"image": {"name": "<image>"}}` ; `GET /instance/v1alpha1/cloud-images` renvoie la liste des images. Pour copier un disque du projet, voir [Copier un disque](./how-to/copy-disk.md).
+Pour créer le disque à partir d'une image, ajoutez `"data": {"image": {"name": "<image>"}}` ; `GET /instance/v1alpha1/cloud-images` renvoie la liste des images. Pour votre propre image, envoyez `"data": {"image": {"custom": {"url": "<url>", "os": "windows"}}}` ; `os` vaut `linux` s'il est absent. Avec `"os": "windows"`, ajoutez `windowsLicense` à la racine de la requête : `hikube` pour la licence fournie par Hikube, `byol` pour votre propre licence. Ce champ deviendra obligatoire dans une prochaine version. Pour copier un disque du projet, voir [Copier un disque](./how-to/copy-disk.md).
 
 La réponse décrit le disque créé, avec son `id` et son `status`.
 

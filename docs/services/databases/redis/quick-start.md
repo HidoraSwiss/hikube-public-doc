@@ -83,6 +83,7 @@ Saisissez le **Nom du cluster**, par exemple `demo-cache` (3 à 16 caractères :
 | **Nombre de réplicas** | `3` | 1 à 8 ; 2 minimum pour le failover automatique |
 | **Réseau public** | Activé | Nécessaire pour vous connecter depuis votre poste |
 | **Activer l'authentification** | Activé | Active par défaut ; à conserver |
+| **Activer le chiffrement au repos (LUKS)** | Désactivé | Chiffre les volumes de données ; ne peut pas être modifié après la création |
 
 Le bandeau en haut de l'assistant affiche le **Coût estimé** et l'impact sur les quotas du projet. Cet impact compte aussi les trois sentinelles du cluster, à la taille de la préconfiguration. Cliquez sur **Suivant**.
 
@@ -123,6 +124,7 @@ curl -sS -X POST "$HIKUBE_API/redis/v1alpha1/projects/$PROJECT_ID/clusters" \
 | `replicas` | `3` | 1 à 8 ; `1` = nœud unique, 2 et plus = mode cluster. Le mode ne peut plus changer après la création |
 | `external` | `true` | Accès depuis Internet (**Réseau public**) |
 | `authEnabled` | `true` | Authentification par mot de passe |
+| `encrypted` | `false` | Facultatif : chiffrement au repos. Ne peut pas être envoyé dans une mise à jour |
 
 :::warning Mot de passe renvoyé une seule fois
 Avec `"authEnabled": true`, la réponse de création contient le champ `password`. Il n'est renvoyé qu'ici : enregistrez-le aussitôt dans votre gestionnaire de secrets.

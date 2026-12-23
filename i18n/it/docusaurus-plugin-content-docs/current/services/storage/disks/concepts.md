@@ -72,7 +72,7 @@ Il passaggio **Source** della procedura guidata propone tre scelte:
 - **Copy of a disk**: «A new disk with the content of a disk of the project, which stays untouched.» Vedere [Copiare un disco](./how-to/copy-disk.md).
 
 :::note Dimensione minima secondo l'immagine
-Un disco di sistema deve avere almeno **40 GB** per Oracle Linux e **28 GB** per Windows Server; per le altre immagini bastano 20 GB. La console porta la dimensione a questo minimo quando sceglie l'immagine. Il costo stimato di un disco Windows include la licenza Windows.
+Un disco di sistema deve avere almeno **40 GB** per Oracle Linux e **28 GB** per Windows Server; per le altre immagini bastano 20 GB. La console porta la dimensione a questo minimo quando sceglie l'immagine. La licenza Windows non è compresa nel costo stimato del disco: vedere [Licenza Windows](#licenza-windows).
 :::
 
 ---
@@ -98,6 +98,27 @@ L'origine, la replica e la cifratura si scelgono alla creazione. In seguito è p
 
 ---
 
+## Licenza Windows
+
+Un disco di sistema Windows ha una licenza, scelta alla creazione:
+
+| Origine del disco | Licenza |
+|-------------------|---------|
+| Immagine Windows del catalogo | **Hikube licence**, senza alcuna scelta |
+| Immagine Windows personalizzata | A scelta: **Hikube licence** o **Your own licence** |
+| Copia di un disco Windows | Quella del disco copiato |
+
+- **Hikube licence**: Hikube fornisce la licenza. È fatturata per vCPU della VM che si avvia dal disco.
+- **Your own licence**: dichiara di possedere una licenza per questo Windows. Hikube non la fattura.
+
+La pagina del disco mostra **System** e **Windows licence**. Questa scelta non si modifica nella console: per cambiarla, [contatti il supporto](mailto:support@hidora.io).
+
+:::note Dischi importati
+Per un disco creato da un'immagine personalizzata, la licenza Hikube non è ancora fatturata. Lo sarà a partire da una prossima versione, annunciata nelle [note di rilascio](/blog). Un disco importato prima dell'introduzione di questa scelta appare con **Hikube licence**, senza essere fatturato per questo.
+:::
+
+---
+
 ## Dimensione e quota
 
 - Dimensione minima: **20 GB**; per un disco di sistema, 40 GB con Oracle Linux e 28 GB con Windows Server.
@@ -108,7 +129,7 @@ L'origine, la replica e la cifratura si scelgono alla creazione. In seguito è p
 
 ## Tariffe
 
-La procedura guidata mostra un **Estimated Cost**: la tariffa per GB al mese e il costo mensile del disco. La tariffa dipende dalla cifratura; un disco di sistema Windows aggiunge il costo della licenza.
+La procedura guidata mostra un **Estimated Cost**: la tariffa per GB al mese e il costo mensile del disco. La tariffa dipende dalla cifratura. Non comprende la licenza Windows, fatturata per vCPU della VM che si avvia dal disco.
 
 ---
 

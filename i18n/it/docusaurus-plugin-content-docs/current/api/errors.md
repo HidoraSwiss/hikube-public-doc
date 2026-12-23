@@ -163,12 +163,14 @@ Alcuni codici di business utili:
 | `30007` | 400 | Il disco è collegato a una VM: lo scolleghi prima di eliminarlo |
 | `30106` | 400 | Origine del disco non valida: immagine e disco inviati insieme, o nome del disco da copiare non valido |
 | `30107` | 400 | Il disco da copiare non esiste nel progetto |
+| `30110` | 400 | Licenza Windows non valida: valore sconosciuto, disco non creato da un'immagine Windows, o `byol` su un'immagine del catalogo |
 | `30201` | 400 | Il disco è scollegato, ma una VM avviata lo usa ancora: potrà essere eliminato dopo il riavvio o l'arresto della VM |
 | `30203` | 400 | Il disco da copiare è montato da una VM avviata: la arresti prima |
 | `30204` | 400 | Il disco da copiare non è pronto (in fase di creazione o in errore). Riprovi quando il disco è pronto |
 | `30205` | 400 | Il disco da copiare è in fase di eliminazione |
 | `30206` | 400 | Il disco da copiare è già in fase di copia. Riprovi quando tale copia è pronta |
 | `70209` | 400 | La quota del progetto non basta per modificare la dimensione o il numero di repliche del control plane: aumenti la quota |
+| `70210`, `80206`, `110208`, `120208`, `140207`, `150206` | 400 | La cifratura a riposo si sceglie alla creazione: `encrypted` non può essere inviato in un aggiornamento |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Passaggio da un'istanza singola a un cluster replicato (o viceversa) impossibile dopo la creazione |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Riavvio di un database ancora in fase di creazione: nulla da riavviare, riprovi quando il cluster è pronto |
 | `110206`, `140206` | 400 | Rotazione della password di un utente non ancora disponibile: la password attuale resta valida |

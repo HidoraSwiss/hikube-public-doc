@@ -17,6 +17,19 @@ description: "Fix common Hikube Kubernetes problems: a cluster stuck in creation
 2. On the detail page, check in **Node Pools** that nodes are becoming active.
 3. If the status does not change, or if the cluster is in **Error**, [contact support](mailto:support@hidora.io), specifying the cluster name and the project.
 
+The console shows the cause under the cluster status. The API gives it in `statusDetail.reason`:
+
+| Cause shown | `statusDetail.reason` | What to do |
+|---|---|---|
+| **Waiting for nodes** | `nodes_not_joined` | Wait a few minutes after a creation or a change; beyond that, contact support |
+| **Replacing nodes** | `nodes_replacing` | Nothing: a normal operation, for example after a change of version or instance type |
+| **Quota reached** | `quota_exceeded` | Free up resources in the project, reduce the node groups or ask for more quota |
+| **Node in error** | `node_failed` | Contact support if this persists |
+| **Component failed** | `addon_failed` | The network, name resolution or storage of the cluster may be disrupted: contact support if this persists |
+| **Change not applied** | `update_failed` | Check the last change and try again |
+| **Creation failed** | `install_failed` | Check the configuration, then contact support if this persists |
+| **Components unavailable** | `workloads_not_ready` | Contact support if this persists |
+
 ---
 
 ### Creating the first cluster waits on "Preparing the Kubernetes environment"

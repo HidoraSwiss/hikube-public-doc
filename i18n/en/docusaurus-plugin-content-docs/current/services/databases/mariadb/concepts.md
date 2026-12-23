@@ -175,6 +175,7 @@ The wizard displays the **Estimated Cost** and the cluster's impact on the proje
 | Versions | 10.6, 10.11, 11.4, 11.8; upgrade only after creation |
 | Replicas | 1, 3 or 5 |
 | Disk size | 1 to 4,096 GB, within the project's storage quota; increase only after creation |
+| Encryption at rest (LUKS) | Optional, at creation only; the cluster page shows whether it is enabled |
 
 ---
 

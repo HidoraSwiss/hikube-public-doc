@@ -66,7 +66,7 @@ It depends on the image: 40 GB for Oracle Linux, 28 GB for Windows Server, 20 GB
 
 ### How is a disk billed?
 
-The wizard displays an **Estimated Cost**: a rate per GB per month, and the monthly cost for the chosen size. The rate depends on encryption; a Windows system disk adds the license cost.
+The wizard displays an **Estimated Cost**: a rate per GB per month, and the monthly cost for the chosen size. The rate depends on encryption. It does not include the Windows license, billed per vCPU of the VM that boots from the disk.
 
 ---
 

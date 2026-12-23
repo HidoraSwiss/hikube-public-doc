@@ -66,7 +66,7 @@ Elle dépend de l'image : 40 Go pour Oracle Linux, 28 Go pour Windows Server, 20
 
 ### Comment est facturé un disque ?
 
-L'assistant affiche un **Coût estimé** : un tarif par Go et par mois, et le coût mensuel correspondant à la taille choisie. Le tarif dépend du chiffrement ; un disque système Windows ajoute le coût de la licence.
+L'assistant affiche un **Coût estimé** : un tarif par Go et par mois, et le coût mensuel correspondant à la taille choisie. Le tarif dépend du chiffrement. La licence Windows n'y est pas comprise : elle est facturée par vCPU de la VM qui démarre sur le disque.
 
 ---
 

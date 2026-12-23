@@ -71,7 +71,7 @@ L'étape **Source** de l'assistant propose trois choix :
 - **Copie d'un disque** : « Un nouveau disque avec le contenu d'un disque du projet, qui reste intact. » Voir [Copier un disque](./how-to/copy-disk.md).
 
 :::note Taille minimale selon l'image
-Un disque système doit faire au moins **40 Go** pour Oracle Linux et **28 Go** pour Windows Server ; 20 Go suffisent pour les autres images. La console relève la taille à ce minimum quand vous choisissez l'image. Le coût estimé d'un disque Windows inclut la licence Windows.
+Un disque système doit faire au moins **40 Go** pour Oracle Linux et **28 Go** pour Windows Server ; 20 Go suffisent pour les autres images. La console relève la taille à ce minimum quand vous choisissez l'image. La licence Windows n'est pas comprise dans le coût estimé du disque : voir [Licence Windows](#licence-windows).
 :::
 
 ---
@@ -97,6 +97,27 @@ La source, la réplication et le chiffrement se choisissent à la création. Seu
 
 ---
 
+## Licence Windows
+
+Un disque système Windows porte une licence, choisie à sa création :
+
+| Source du disque | Licence |
+|------------------|---------|
+| Image Windows du catalogue | **Licence Hikube**, sans choix à faire |
+| Image personnalisée Windows | Au choix : **Licence Hikube** ou **Votre propre licence** |
+| Copie d'un disque Windows | Celle du disque copié |
+
+- **Licence Hikube** : Hikube fournit la licence. Elle est facturée par vCPU de la VM qui démarre sur le disque.
+- **Votre propre licence** : vous déclarez détenir une licence pour ce Windows. Hikube ne la facture pas.
+
+La page du disque affiche son **Système** et sa **Licence Windows**. Ce choix ne se modifie pas dans la console : pour en changer, [contactez le support](mailto:support@hidora.io).
+
+:::note Disques importés
+Pour un disque créé depuis une image personnalisée, la Licence Hikube n'est pas encore facturée. Elle le sera à partir d'une prochaine version, annoncée dans les [notes de version](/blog). Un disque importé avant l'arrivée de ce choix s'affiche avec la **Licence Hikube**, sans être facturé à ce titre.
+:::
+
+---
+
 ## Taille et quota
 
 - Taille minimale : **20 Go** ; pour un disque système, 40 Go avec Oracle Linux et 28 Go avec Windows Server.
@@ -107,7 +128,7 @@ La source, la réplication et le chiffrement se choisissent à la création. Seu
 
 ## Tarification
 
-L'assistant affiche un **Coût estimé** : le tarif par Go et par mois, et le coût mensuel du disque. Le tarif dépend du chiffrement ; un disque système Windows ajoute le coût de la licence.
+L'assistant affiche un **Coût estimé** : le tarif par Go et par mois, et le coût mensuel du disque. Le tarif dépend du chiffrement. La licence Windows n'y est pas comprise : elle est facturée par vCPU de la VM qui démarre sur le disque.
 
 ---
 

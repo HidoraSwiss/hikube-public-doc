@@ -56,6 +56,7 @@ Enter the **Cluster Name**, for example `demo-cache` (3 to 16 characters: lowerc
 | **Number of replicas** | `3` | 1 to 8; 2 minimum for automatic failover |
 | **Public network** | Enabled | Required to connect from your workstation |
 | **Enable authentication** | Enabled | On by default; keep it |
+| **Enable encryption at rest (LUKS)** | Disabled | Encrypts the data volumes; cannot be changed after creation |
 
 The banner at the top of the wizard shows the **Estimated cost** and the impact on the project quotas. This impact also counts the cluster's three sentinels, at the size of the preset. Click **Next**.
 

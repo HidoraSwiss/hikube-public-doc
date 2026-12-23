@@ -17,6 +17,19 @@ description: "Résolvez les problèmes courants du Kubernetes Hikube : cluster b
 2. Sur la page de détail, vérifiez dans **Pools de Nœuds** que des nœuds deviennent actifs.
 3. Si le statut ne change pas, ou si le cluster est en **Erreur**, [contactez le support](mailto:support@hidora.io) en indiquant le nom du cluster et le projet.
 
+La console affiche la cause sous le statut du cluster. L'API la donne dans `statusDetail.reason` :
+
+| Cause affichée | `statusDetail.reason` | Que faire |
+|---|---|---|
+| **Nœuds en attente** | `nodes_not_joined` | Attendez quelques minutes après une création ou une modification ; au-delà, contactez le support |
+| **Remplacement de nœuds** | `nodes_replacing` | Rien : opération normale, par exemple après un changement de version ou de type d'instance |
+| **Quota atteint** | `quota_exceeded` | Libérez des ressources dans le projet, réduisez les groupes de nœuds ou demandez plus de quota |
+| **Nœud en erreur** | `node_failed` | Contactez le support si l'état persiste |
+| **Composant en échec** | `addon_failed` | Le réseau, la résolution de noms ou le stockage du cluster peuvent être perturbés : contactez le support si l'état persiste |
+| **Modification non appliquée** | `update_failed` | Vérifiez la dernière modification et réessayez |
+| **Création échouée** | `install_failed` | Vérifiez la configuration, puis contactez le support si l'état persiste |
+| **Composants indisponibles** | `workloads_not_ready` | Contactez le support si l'état persiste |
+
 ---
 
 ### La création du premier cluster attend « Préparation de l'environnement Kubernetes »

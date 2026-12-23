@@ -32,6 +32,8 @@ Regole di convalida dell'URL:
 | Solo HTTPS | «URL must use the HTTPS protocol» |
 | Nessun indirizzo privato o locale | «Private or local IP addresses are not allowed» |
 
+Per un'immagine personalizzata, indichi anche l'**Image system**, **Linux** o **Windows**: non può più essere cambiato una volta creato il disco. Per Windows, scelga la **Windows licence**: **Hikube licence** o **Your own licence** (vedere [Licenza Windows](../concepts.md#licenza-windows)).
+
 ### 3. Configurare la dimensione e la sicurezza
 
 Al passaggio **Configuration**:
@@ -42,7 +44,7 @@ Al passaggio **Configuration**:
 
 ### 4. Verificare e creare
 
-Al passaggio **Summary**, la sezione **Source & Content** indica **System Disk** e l'immagine scelta (**Cloud Image: …** o **Custom image (ISO/QCOW2)** con l'URL). L'**Estimated Cost** include la licenza per un'immagine Windows. Faccia clic su **Create disk**.
+Al passaggio **Summary**, la sezione **Source & Content** indica **System Disk** e l'immagine scelta (**Cloud Image: …** o **Custom image (ISO/QCOW2)** con l'URL). Per un'immagine Windows, la licenza non è compresa nell'**Estimated Cost** del disco. Faccia clic su **Create disk**.
 
 ### 5. Seguire il download
 

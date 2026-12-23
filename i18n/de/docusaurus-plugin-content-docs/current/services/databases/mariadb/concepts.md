@@ -175,6 +175,7 @@ Der Assistent zeigt die **Estimated cost** und die Auswirkung des Clusters auf d
 | Versionen | 10.6, 10.11, 11.4, 11.8; nach der Erstellung nur Versions-Upgrade |
 | Replicas | 1, 3 oder 5 |
 | Disk-Größe | 1 bis 4 096 GB, im Rahmen des Speicher-Quotas des Projekts; nach der Erstellung nur Vergrößerung |
+| Verschlüsselung im Ruhezustand (LUKS) | Optional, nur bei der Erstellung; die Seite des Clusters zeigt, ob sie aktiv ist |
 
 ---
 

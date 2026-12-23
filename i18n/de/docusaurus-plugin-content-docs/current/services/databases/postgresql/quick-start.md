@@ -56,6 +56,7 @@ Geben Sie den **Cluster Name** ein (standardmäßig wird ein zufälliger Name vo
 | **Disk size (GB)** | `10` | Speicherkapazität pro Knoten |
 | **Number of replicas** | `1 (Standalone)` | `2` oder `3` für Hochverfügbarkeit |
 | **External access** | Aktiviert | Erforderlich, um sich von Ihrem Rechner aus zu verbinden |
+| **Enable encryption at rest (LUKS)** | Deaktiviert | Verschlüsselt die Datenvolumes; nach der Erstellung nicht mehr änderbar |
 
 ![PostgreSQL-Assistent, Schritt Configuration](/img/console/postgresql/wizard-configuration.en.png)
 
