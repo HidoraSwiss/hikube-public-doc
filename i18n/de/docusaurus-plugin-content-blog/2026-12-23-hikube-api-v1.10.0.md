@@ -22,7 +22,7 @@ In dieser Version richtet sich die Windows-Lizenz einer Instanz nach der ihrer S
 
 - **VM-Instanzen** — Neue importierte Windows-Instanzen haben ein TPM und persistente UEFI-Variablen, wie die des Katalogs.
 
-- **VM-Instanzen** — Ein für die Instanz zu kleiner Instanztyp wird mit dem neuen Code 20118 abgelehnt. Die Meldung nennt das Minimum.
+- **VM-Instanzen** — Bei der Aktualisierung einer Instanz wird ein für sie zu kleiner Instanztyp mit dem neuen Code 20118 abgelehnt. Die Meldung nennt das Minimum.
 
 ## Behoben
 

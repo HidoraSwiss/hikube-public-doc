@@ -22,7 +22,7 @@ In questa versione, la licenza Windows di un'istanza segue quella del suo disco 
 
 - **Istanze VM** — Le nuove istanze Windows importate hanno un TPM e variabili UEFI persistenti, come quelle del catalogo.
 
-- **Istanze VM** — Un tipo di istanza troppo piccolo per l'istanza è rifiutato con il nuovo codice 20118. Il messaggio indica il minimo.
+- **Istanze VM** — Alla modifica di un'istanza, un tipo di istanza troppo piccolo per essa è rifiutato con il nuovo codice 20118. Il messaggio indica il minimo.
 
 ## Corretto
 

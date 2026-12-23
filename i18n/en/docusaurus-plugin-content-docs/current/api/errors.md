@@ -152,7 +152,7 @@ A few useful business codes:
 
 | Code | HTTP | Meaning |
 |------|------|---------|
-| `20118` | 400 | Instance type too small for this VM; the message gives the minimum |
+| `20118` | 400 | When updating a VM: instance type too small for it; the message gives the minimum |
 | `20200` | 400 | The disk is already attached to another VM |
 | `20201` / `20202` | 400 | The VM is already started / already stopped |
 | `20204`, `20205`, `20207` | 400 | Requested GPU unavailable, insufficient quantity, or impossible to gather on a single server |

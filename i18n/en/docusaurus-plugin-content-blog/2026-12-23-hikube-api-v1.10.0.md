@@ -22,7 +22,7 @@ In this release, the Windows licence of an instance follows that of its system d
 
 - **VM instances** — New imported Windows instances have a TPM and persistent UEFI variables, like those of the catalogue.
 
-- **VM instances** — An instance type too small for the instance is refused with the new code 20118. The message gives the minimum.
+- **VM instances** — When an instance is updated, an instance type too small for it is refused with the new code 20118. The message gives the minimum.
 
 ## Fixed
 
