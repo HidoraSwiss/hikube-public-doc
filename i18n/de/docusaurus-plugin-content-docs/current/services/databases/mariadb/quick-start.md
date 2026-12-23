@@ -55,6 +55,7 @@ Geben Sie den **Cluster Name** ein, zum Beispiel `demo-mariadb` (3 bis 16 Zeiche
 | **Disk size (GB)** | `10` | Speicherkapazität pro Knoten |
 | **Number of replicas** | `1 (Standalone)` | `3` oder `5` für Hochverfügbarkeit; ein Standalone kann danach nicht mehr zu einem Cluster werden |
 | **External access** | Aktiviert | Erforderlich, um sich von Ihrem Rechner aus zu verbinden |
+| **Enable encryption at rest (LUKS)** | Deaktiviert | Verschlüsselt die Datenvolumes; nach der Erstellung nicht mehr änderbar |
 
 Das Banner oben im Assistenten zeigt die **Estimated cost** und die Auswirkung auf die Quotas des Projekts an.
 

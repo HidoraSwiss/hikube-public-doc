@@ -84,6 +84,7 @@ Saisissez le **Nom du cluster** (un nom est proposé par défaut). Il doit compo
 | **Taille du disque (Go)** | 10 | Capacité par nœud |
 | **Nombre de réplicas** | 3 (Haute disponibilité max) | 1 (Standalone), 3 ou 5 ; un standalone ne peut pas devenir un cluster ensuite |
 | **Accès externe** | Activé | Expose le cluster sur Internet ; nécessaire pour le test depuis votre poste |
+| **Activer le chiffrement au repos (LUKS)** | Désactivé | Chiffre les volumes de données ; ne peut pas être modifié après la création |
 
 :::note
 Si le quota de stockage du projet est dépassé, la console affiche « Quota de stockage dépassé pour ce projet » et le bouton **Suivant** reste inactif. Réduisez la taille ou le nombre de réplicas, ou faites augmenter le quota du projet.
@@ -144,6 +145,7 @@ curl -sS -X POST "$HIKUBE_API/rabbitmq/v1alpha1/projects/$PROJECT_ID/clusters" \
 | `size` | `10` | Taille du disque de chaque nœud, en Go (1 à 4096) |
 | `replicas` | `3` | La console propose 1, 3 ou 5 ; le mode (un nœud ou plusieurs) ne peut plus changer après la création |
 | `external` | `true` | **Accès externe** depuis Internet |
+| `encrypted` | `false` | Facultatif : chiffrement au repos. Ne peut pas être envoyé dans une mise à jour |
 
 **2. Créer le vhost** `demo` :
 

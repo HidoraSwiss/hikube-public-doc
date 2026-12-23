@@ -163,6 +163,7 @@ Neben den Replicas zählen die Quotas auch die drei Sentinels des Clusters, jewe
 |-----------|--------|
 | Replicas | 1 bis 8 |
 | Volume-Größe | 1 bis 4 096 GB pro Knoten, im Rahmen des Quotas des Projekts; nach der Erstellung nur Vergrößerung |
+| Verschlüsselung im Ruhezustand (LUKS) | Optional, nur bei der Erstellung; die Seite des Clusters zeigt, ob sie aktiv ist |
 | Redis-Datenbanken | Standardmäßig logische Datenbank `0` |
 
 ---

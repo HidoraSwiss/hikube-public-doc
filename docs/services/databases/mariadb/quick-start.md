@@ -82,6 +82,7 @@ Saisissez le **Nom du cluster**, par exemple `demo-mariadb` (3 à 16 caractères
 | **Taille du disque (Go)** | `10` | Capacité de stockage par nœud |
 | **Nombre de réplicas** | `1 (Standalone)` | `3` ou `5` pour la haute disponibilité ; un standalone ne peut pas devenir un cluster ensuite |
 | **Accès externe** | Activé | Nécessaire pour vous connecter depuis votre poste |
+| **Activer le chiffrement au repos (LUKS)** | Désactivé | Chiffre les volumes de données ; ne peut pas être modifié après la création |
 
 Le bandeau en haut de l'assistant affiche le **Coût estimé** et l'impact sur les quotas du projet.
 
@@ -129,6 +130,7 @@ curl -sS -X POST "$HIKUBE_API/mariadb/v1alpha1/projects/$PROJECT_ID/clusters" \
 | `size` | **Taille du disque (Go)** | 1 à 4096 |
 | `preset` | **Préconfiguration (Preset)** | Une préconfiguration de `GET /mariadb/v1alpha1/presets` (séries `u1`, `s1` et `m1`) ; modifiable ensuite, avec un redémarrage |
 | `external` | **Accès externe** | `true` pour exposer le cluster sur Internet |
+| `encrypted` | **Activer le chiffrement au repos (LUKS)** | facultatif, `false` par défaut ; ne peut pas être envoyé dans une mise à jour |
 
 L'utilisateur est créé à l'étape 4, car son mot de passe n'est renvoyé que dans la réponse de création.
 

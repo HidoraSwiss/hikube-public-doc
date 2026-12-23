@@ -82,6 +82,7 @@ Saisissez le **Nom du cluster**, par exemple `demo-mongo` (3 à 16 caractères :
 | **Taille du disque (Go)** | `10` | Capacité de stockage par nœud |
 | **Nombre de réplicas** | `3 (Haute disponibilité max)` | `1` pour un simple test ; un standalone ne peut pas devenir un replica set ensuite |
 | **Accès externe** | Activé | Nécessaire pour vous connecter depuis votre poste |
+| **Activer le chiffrement au repos (LUKS)** | Désactivé | Chiffre les volumes de données ; ne peut pas être modifié après la création |
 | **Sharding (Topologie distribuée)** | Désactivé | Voir [Configurer le sharding](./how-to/configure-sharding.md) |
 
 Le bandeau en haut de l'assistant affiche le **Coût estimé** et l'impact sur les quotas du projet.
@@ -130,6 +131,7 @@ curl -sS -X POST "$HIKUBE_API/mongodb/v1alpha1/projects/$PROJECT_ID/clusters" \
 | `size` | **Taille du disque (Go)** | 1 à 4096 |
 | `preset` | **Préconfiguration (Preset)** | Une préconfiguration de `GET /mongodb/v1alpha1/presets` (séries `u1`, `s1` et `m1`) ; modifiable ensuite, avec un redémarrage |
 | `external` | **Accès externe** | `true` pour exposer le cluster sur Internet |
+| `encrypted` | **Activer le chiffrement au repos (LUKS)** | facultatif, `false` par défaut ; ne peut pas être envoyé dans une mise à jour |
 | `sharding` | **Sharding (Topologie distribuée)** | facultatif ; absent, le sharding est désactivé. Voir [Configurer le sharding](./how-to/configure-sharding.md) |
 
 L'utilisateur est créé à l'étape 4, car son mot de passe n'est renvoyé que dans la réponse de création.

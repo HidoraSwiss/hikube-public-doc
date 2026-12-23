@@ -180,6 +180,7 @@ Der Erstellungsassistent zeigt ab dem Schritt **Configuration** die **Estimated 
 | Parameter | Wert |
 |-----------|--------|
 | Disk-Größe | 1 bis 4 096 GB, im Rahmen des Speicher-Quotas des Projekts; nach der Erstellung nur Vergrößerung |
+| Verschlüsselung im Ruhezustand (LUKS) | Optional, nur bei der Erstellung; die Seite des Clusters zeigt, ob sie aktiv ist |
 | Replicas | 1, 2 oder 3 |
 
 ---

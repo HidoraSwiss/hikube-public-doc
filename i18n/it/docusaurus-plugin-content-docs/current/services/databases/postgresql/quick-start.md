@@ -56,6 +56,7 @@ Inserisca il **Cluster Name** (per impostazione predefinita viene proposto un no
 | **Disk size (GB)** | `10` | Capacità di storage per nodo |
 | **Number of replicas** | `1 (Standalone)` | `2` o `3` per l'alta disponibilità |
 | **External access** | Attivato | Necessario per connettersi dal suo computer |
+| **Enable encryption at rest (LUKS)** | Disattivato | Cifra i volumi di dati; non modificabile dopo la creazione |
 
 ![Procedura guidata PostgreSQL, passo Configuration](/img/console/postgresql/wizard-configuration.en.png)
 

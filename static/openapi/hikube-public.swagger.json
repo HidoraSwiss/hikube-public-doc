@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "title": "Hikube API",
-    "description": "Manage the resources of the Hikube platform.\n\n## Errors\n\nAn error response carries an HTTP status for the class of the error and a JSON body (`ErrorResponse`) whose `code` identifies the precise error:\n\n```json\n{\"requestId\": \"4bf92f3577b34da6a3ce929d0e0e4736\", \"code\": 20101, \"message\": \"invalid name: must be at least 3 characters\", \"details\": []}\n```\n\nA code reads as a service prefix followed by three digits: `001`–`099` are platform errors (not found, already exists, unavailable…), `100`–`199` invalid input, `200`–`299` business rules. Handle errors on `code`: the wording of `message` may change.\n\n### Common\n\n| Code | Error |\n|------|-------|\n| 10001 | Authentication failed: invalid bearer token |\n| 10002 | Permission denied: missing or invalid credentials, or credentials that do not allow this operation |\n| 10003 | Ticket expired (event stream, console); request a new one |\n| 10004 | The api-key could not be checked (temporary); retry, the key is not known to be invalid |\n| 10005 | Refused by a platform admission policy; the message names the field, `details` the policy and its reason |\n| 10006 | Invalid update_mask: a path names no updatable field, or one key of a collection |\n| 10007 | Second factor required (HTTP 401): sign in again with a second factor |\n| 10008 | Too many requests (HTTP 429); wait for the `Retry-After` header, then retry |\n| 10009 | Invalid page request: a negative pageSize, or a pageToken the list operation did not issue |\n| 10010 | The resource is being deleted (HTTP 400): it can be read, not changed, and its name cannot be reused yet; retry once it is gone |\n| 10011 | Organization suspended: the call is scoped to a suspended organization or one of its projects |\n\n### Instance\n\n| Code | Error |\n|------|-------|\n| 20001 | Instance not found |\n| 20002 | Instance already exists |\n| 20003 | Permission denied on the instance |\n| 20004 | Instance modified concurrently; retry |\n| 20005 | Instance platform unavailable |\n| 20006 | Instance provisioning failed |\n| 20007 | A dependency of the instance is not ready |\n| 20008 | The disks of the instance could not be read |\n| 20009 | A disk of the instance could not be created or updated |\n| 20100 | Invalid project_id |\n| 20101 | Invalid instance name |\n| 20102 | Invalid instance_type |\n| 20103 | Unknown instance_type |\n| 20104 | Invalid image, or image missing while the first disk has none |\n| 20105 | Unknown cloud image |\n| 20106 | disks is required |\n| 20107 | Invalid disk name |\n| 20108 | Invalid disk size |\n| 20109 | Duplicate disk name |\n| 20110 | Invalid SSH key |\n| 20111 | Invalid port number (above 65535) |\n| 20112 | Unknown GPU type |\n| 20113 | VPC not found in the project |\n| 20114 | The instance type has too little RAM for a GPU (4 GiB minimum) |\n| 20115 | User data cannot be set on a Windows instance: the platform generates it |\n| 20200 | Disk already attached to another instance |\n| 20201 | Instance already running |\n| 20202 | Instance already stopped |\n| 20203 | Instance cannot be restarted in its current state |\n| 20204 | GPU type not available |\n| 20205 | Not enough GPUs available to start the instance |\n| 20206 | No public IPv4 address available |\n| 20207 | No single node can host all the requested GPUs |\n| 20208 | The system disk of an instance can only be replaced, detached or moved while the instance is stopped: stop it first |\n| 20209 | The instance cannot start yet: its latest update is still being applied, retry in a few seconds |\n| 20210 | The disks to create or grow do not fit in what the project storage quota has left |\n| 20211 | A disk of the instance is being copied: the instance can start once the copy is ready |\n\n### Disk\n\n| Code | Error |\n|------|-------|\n| 30001 | Disk not found |\n| 30002 | Disk already exists |\n| 30003 | Permission denied on the disk |\n| 30005 | Disk platform unavailable |\n| 30006 | Disk provisioning failed |\n| 30007 | Disk attached to an instance |\n| 30100 | Invalid project_id |\n| 30101 | Invalid disk name |\n| 30102 | Invalid disk size |\n| 30103 | Unknown cloud image |\n| 30104 | Invalid custom image URL |\n| 30105 | Invalid custom image OS |\n| 30106 | Invalid disk source: image and disk both sent, or invalid source disk name |\n| 30107 | Source disk not found in the project |\n| 30200 | Disk cannot be shrunk |\n| 30201 | Disk detached but still used by a running instance until it restarts |\n| 30202 | The disk, or the size it grows to, does not fit in what the project storage quota has left |\n| 30203 | The disk to copy is mounted by a running instance: stop it first |\n| 30204 | The disk to copy is not ready: still being created, or in error |\n| 30205 | The disk to copy is being deleted |\n| 30206 | The disk to copy is already being copied: copy it again once that copy is ready |\n\n### Project\n\n| Code | Error |\n|------|-------|\n| 40001 | Project not found |\n| 40002 | Project already exists |\n| 40003 | Permission denied on the project |\n| 40005 | Project platform unavailable |\n| 40006 | Project provisioning failed |\n| 40100 | Invalid organization_id |\n| 40101 | Invalid project name |\n| 40102 | Invalid hostname |\n| 40103 | Invalid CPU quota |\n| 40104 | Invalid memory quota |\n| 40105 | Invalid storage quota |\n| 40200 | etcd cannot be disabled while Kubernetes clusters exist |\n| 40201 | A quota cannot be lowered below current usage, plus what the other projects are allocated for an organization's own project |\n| 40202 | A quota cannot exceed what the organization has left |\n\n### Bucket\n\n| Code | Error |\n|------|-------|\n| 50001 | Bucket not found |\n| 50002 | Bucket already exists |\n| 50003 | Permission denied on the bucket |\n| 50005 | Bucket platform unavailable |\n| 50010 | Bucket user not found |\n| 50011 | Bucket user already exists |\n| 50100 | Invalid project_id |\n| 50101 | Invalid bucket name |\n| 50102 | Invalid bucket username |\n\n### IAM\n\n| Code | Error |\n|------|-------|\n| 60001 | User not found |\n| 60002 | User already exists |\n| 60003 | Permission denied, including an api-key scope above the caller's own |\n| 60005 | IAM platform unavailable |\n| 60006 | Api-key not found |\n| 60007 | Api-key store failure; retrying is safe |\n| 60008 | Api-keys are not enabled |\n| 60009 | Api-key limit of the project reached |\n| 60004 | Invitation not found |\n| 60010 | Domain not found |\n| 60011 | Identity provider not found |\n| 60012 | Role binding not found |\n| 60013 | DNS lookup failed; retrying is safe |\n| 60014 | Identity realm precondition missing |\n| 60015 | Tier group not provisioned yet; retrying is safe |\n| 60100 | Invalid organization_id |\n| 60101 | Invalid user id |\n| 60102 | Invalid email |\n| 60103 | Invalid first name |\n| 60104 | Invalid last name |\n| 60105 | Invalid project_id |\n| 60106 | Invalid api-key scope |\n| 60107 | Invalid api-key id |\n| 60108 | Invalid api-key name |\n| 60109 | Invalid api-key validity |\n| 60110 | Invalid domain |\n| 60111 | Public e-mail domain or public suffix |\n| 60112 | Invalid issuer or failed discovery |\n| 60113 | Invalid claim name or path |\n| 60114 | Invalid scope |\n| 60115 | Unknown tier |\n| 60116 | Reserved group or prefix |\n| 60117 | Invalid role-binding target |\n| 60118 | Value out of bounds |\n| 60119 | SAML not supported |\n| 60120 | Invalid invitation request |\n| 60200 | Domain not verified |\n| 60201 | Domain record missing; publish it again |\n| 60202 | Domain verified by another organization |\n| 60203 | Domain verification expired |\n| 60204 | Restart refused on a verified domain |\n| 60205 | Domain used by an SSO connection |\n| 60206 | Tier managed by the identity provider |\n| 60207 | Last superadmin with a password |\n| 60208 | Target holds a higher tier |\n| 60209 | Self-demotion refused |\n| 60210 | Last direct project admin |\n| 60211 | Superadmin target not eligible |\n| 60212 | Account not owned by the organization |\n| 60213 | Operation not allowed on an SSO account |\n| 60214 | Member limit reached |\n| 60215 | Pending-invitation limit reached |\n| 60216 | Invitation rate exceeded |\n| 60217 | E-mail already used |\n| 60218 | Organization already has an SSO connection |\n| 60219 | Account has access in another organization; transfer refused |\n| 60220 | Address outside the organization's verified domains; transfer refused |\n| 60221 | Invitation no longer pending |\n| 60222 | The owner of the account does not allow external collaboration |\n| 60223 | Role-binding external value already used on the connection |\n\n### Organization\n\n| Code | Error |\n|------|-------|\n| 60001 | Organization not found |\n| 60005 | Organization platform unavailable, including the locking controller not installed |\n| 60100 | Invalid organization_id |\n| 60200 | The organization is being reactivated; retry the suspension in a few seconds |\n\n### Kubernetes\n\n| Code | Error |\n|------|-------|\n| 70001 | Cluster not found |\n| 70002 | Cluster already exists |\n| 70003 | Permission denied on the cluster |\n| 70005 | Kubernetes platform unavailable |\n| 70006 | Cluster provisioning failed |\n| 70100 | Invalid project_id |\n| 70101 | Invalid cluster name |\n| 70102 | Invalid version |\n| 70103 | Unsupported Kubernetes version |\n| 70104 | Invalid control plane replicas |\n| 70105 | Node groups are required |\n| 70106 | Invalid node group name |\n| 70107 | Unknown node group instance_type |\n| 70108 | Invalid node group replicas |\n| 70109 | max_replicas lower than min_replicas |\n| 70110 | Unknown GPU type |\n| 70111 | Unknown control plane preset |\n| 70112 | Invalid hostname |\n| 70113 | Invalid node group storage size |\n| 70200 | GPU type not available |\n| 70201 | No public IPv4 address available |\n| 70202 | No single node can host the GPUs of a node group |\n| 70203 | An addon is enabled without the addon it requires |\n| 70204 | GPUs cannot be added to or all removed from an existing node group |\n| 70205 | Project datastore being provisioned: retry later |\n| 70206 | Version downgrade refused |\n| 70207 | Project etcd disabled by GitOps: do not retry |\n| 70208 | Project etcd failed to deploy: do not retry |\n| 70209 | Control plane size or replicas change does not fit in the project quota during its rollout: raise the quota |\n\n### Postgres\n\n| Code | Error |\n|------|-------|\n| 80001 | Cluster not found |\n| 80002 | Cluster already exists |\n| 80003 | Permission denied on the cluster |\n| 80005 | Postgres platform unavailable |\n| 80006 | Cluster provisioning failed |\n| 80100 | Invalid project_id |\n| 80101 | Invalid cluster name |\n| 80102 | Invalid or unsupported version |\n| 80103 | Invalid replicas |\n| 80104 | Invalid storage size |\n| 80105 | Invalid database name |\n| 80106 | Invalid max_connections |\n| 80107 | Invalid quorum configuration |\n| 80108 | Unknown preset |\n| 80109 | Unknown extension |\n| 80150 | Invalid username |\n| 80151 | Unknown user role |\n| 80152 | Unknown database role |\n| 80200 | Password generation failed |\n| 80201 | The cluster mode cannot be changed after creation |\n| 80202 | No public IPv4 address available |\n| 80203 | Version downgrade refused |\n| 80204 | Storage cannot be shrunk |\n| 80205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n\n### Account\n\n| Code | Error |\n|------|-------|\n| 90001 | Account not found |\n| 90005 | Account service unavailable |\n\n### MariaDB\n\n| Code | Error |\n|------|-------|\n| 110001 | Cluster not found |\n| 110002 | Cluster already exists |\n| 110003 | Permission denied on the cluster |\n| 110005 | MariaDB platform unavailable |\n| 110006 | Cluster provisioning failed |\n| 110100 | Invalid project_id |\n| 110101 | Invalid cluster name |\n| 110102 | Invalid or unsupported version |\n| 110103 | Invalid replicas |\n| 110104 | Invalid storage size |\n| 110105 | Invalid database name |\n| 110106 | Invalid max_user_connections |\n| 110107 | Unknown preset |\n| 110150 | Invalid username |\n| 110151 | Unknown database role |\n| 110200 | Password generation failed |\n| 110201 | The cluster mode cannot be changed after creation |\n| 110202 | No public IPv4 address available |\n| 110203 | Version downgrade refused |\n| 110204 | Storage cannot be shrunk |\n| 110205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 110206 | User password rotation not available yet: the new password would not be applied |\n| 110207 | Cluster credentials not written yet (cluster just created): retry the user creation in a few seconds |\n\n### Redis\n\n| Code | Error |\n|------|-------|\n| 120001 | Cluster not found |\n| 120002 | Cluster already exists |\n| 120003 | Permission denied on the cluster |\n| 120005 | Redis platform unavailable |\n| 120006 | Cluster provisioning failed |\n| 120100 | Invalid project_id |\n| 120101 | Invalid cluster name |\n| 120102 | Invalid or unsupported version |\n| 120103 | Invalid replicas |\n| 120104 | Invalid storage size |\n| 120105 | Unknown preset |\n| 120200 | Password generation failed |\n| 120201 | The cluster mode cannot be changed after creation |\n| 120202 | No public IPv4 address available |\n| 120203 | Version downgrade refused |\n| 120204 | Storage cannot be shrunk |\n| 120205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 120206 | Password rotation refused: authentication is disabled on the cluster |\n| 120207 | Password rotation refused: authentication was just enabled and is still being set up, retry in a few seconds |\n\n### RabbitMQ\n\n| Code | Error |\n|------|-------|\n| 140001 | Cluster not found |\n| 140002 | Cluster already exists |\n| 140003 | Permission denied on the cluster |\n| 140005 | RabbitMQ platform unavailable |\n| 140006 | Cluster provisioning failed |\n| 140100 | Invalid project_id |\n| 140101 | Invalid cluster name |\n| 140102 | Invalid replicas |\n| 140103 | Invalid storage size |\n| 140104 | Invalid or unsupported version |\n| 140105 | Unknown preset |\n| 140150 | Invalid username |\n| 140160 | Invalid vhost name |\n| 140161 | Unknown vhost role |\n| 140200 | Password generation failed |\n| 140201 | The cluster mode cannot be changed after creation |\n| 140202 | No public IPv4 address available |\n| 140203 | Version downgrade refused |\n| 140204 | Storage cannot be shrunk |\n| 140205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 140206 | User password rotation not available yet: the new password would not be applied |\n\n### MongoDB\n\n| Code | Error |\n|------|-------|\n| 150001 | Cluster not found |\n| 150002 | Cluster already exists |\n| 150003 | Permission denied on the cluster |\n| 150005 | MongoDB platform unavailable |\n| 150006 | Cluster provisioning failed |\n| 150100 | Invalid project_id |\n| 150101 | Invalid cluster name |\n| 150102 | Invalid or unsupported version |\n| 150103 | Invalid replicas |\n| 150104 | Invalid storage size |\n| 150105 | Invalid database name |\n| 150106 | Invalid sharding configuration |\n| 150107 | Unknown preset |\n| 150150 | Invalid username |\n| 150151 | Unknown database role |\n| 150200 | Password generation failed |\n| 150201 | The cluster mode cannot be changed after creation |\n| 150202 | No public IPv4 address available |\n| 150203 | Version downgrade refused |\n| 150204 | Storage cannot be shrunk |\n| 150205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n\n### Network\n\n| Code | Error |\n|------|-------|\n| 160001 | VPC not found |\n| 160002 | VPC already exists |\n| 160003 | VPC used by instances; detach them first |\n| 160005 | Network platform unavailable |\n| 160010 | Subnet not found |\n| 160011 | Subnet already exists |\n| 160012 | Subnet used by instances; detach them first |\n| 160100 | Invalid project_id |\n| 160101 | Invalid VPC name |\n| 160150 | Invalid subnet name |\n| 160151 | Invalid CIDR |\n| 160152 | CIDR overlaps another subnet or a reserved range |\n| 160153 | CIDR is not a private range |\n| 160154 | CIDR is not IPv4 |\n\n### Billing\n\n| Code | Error |\n|------|-------|\n| 170100 | Unknown currency |\n| 170101 | Invalid usage period (format, future, before 2026-11 or more than 12 months back) |\n| 170500 | Usage report unavailable |\n\n### Backup\n\n| Code | Error |\n|------|-------|\n| 180001 | Destination not found |\n| 180002 | Plan not found |\n| 180003 | Backup run not found |\n| 180004 | Backup not found |\n| 180005 | Restore not found |\n| 180006 | Destination already exists |\n| 180007 | Plan already exists |\n| 180008 | Conflict: a name taken in the same second, or a concurrent change |\n| 180009 | Platform unavailable |\n| 180010 | Provisioning failed |\n| 180011 | Bucket not found in the project |\n| 180012 | Bucket user not found on the bucket |\n| 180013 | Application not found |\n| 180014 | Teardown incomplete: delete the destination again |\n| 180015 | Cancellation incomplete: cancel again to finish |\n| 180100 | project_id missing |\n| 180101 | Invalid destination name |\n| 180102 | Invalid plan name |\n| 180103 | Retention out of range |\n| 180105 | Schedule cannot be parsed, is an interval, or names a time zone |\n| 180106 | Schedule fires more than once an hour |\n| 180107 | Kind with no backup driver |\n| 180108 | Malformed recovery time, or combined with a restore point |\n| 180109 | Destructive confirmation missing |\n| 180110 | Invalid storage source |\n| 180111 | Application required |\n| 180112 | Value outside the accepted set |\n| 180113 | Name required |\n| 180200 | Destination not ready |\n| 180201 | Destination in use |\n| 180203 | Kind not supported by the destination |\n| 180204 | Backup not restorable, with the reason |\n| 180205 | A restore is already in progress for the application |\n| 180206 | Target kind does not match the backup |\n| 180207 | Point in time, or latest, on a kind other than Postgres |\n| 180208 | Separate target unsupported for the VM kinds |\n| 180209 | Destination being deleted |\n| 180210 | Backup being read by a restore |\n| 180211 | Source application gone: name a target |\n| 180212 | Postgres already written to another destination |\n| 180213 | No original disks to keep |\n| 180214 | Recovery time outside the window |\n| 180215 | Log archiving down |\n| 180216 | Run cannot be cancelled |\n| 180217 | Backup locked by its write-once bucket |\n| 180218 | Retention shorter than the bucket's lock |\n| 180219 | No transaction after the recovery time |\n| 180220 | Backup state cannot be verified now |\n| 180221 | The restore would leave the backup's history |\n| 180222 | The VM, or one of its disks, was created again since the backup |\n| 180223 | Restore cannot be cancelled |\n| 180224 | Postgres backup and target of different major versions |\n| 180225 | A disk cannot be restored over itself |\n| 180226 | Postgres still coming up from its last restore |\n| 180227 | Nothing to cancel yet: cancel again in a few seconds |\n\n### Gate\n\n| Code | Error |\n|------|-------|\n| 210001 | Instance not found |\n| 210005 | Console unavailable: the service cannot issue nor accept console tickets |\n| 210006 | Console capacity reached; retry |\n| 210100 | Invalid project_id |\n| 210101 | Invalid instance name |\n| 210102 | Invalid console type (vnc or serial) |\n| 210200 | Instance not running: it has no console to open |",
+    "description": "Manage the resources of the Hikube platform.\n\n## Errors\n\nAn error response carries an HTTP status for the class of the error and a JSON body (`ErrorResponse`) whose `code` identifies the precise error:\n\n```json\n{\"requestId\": \"4bf92f3577b34da6a3ce929d0e0e4736\", \"code\": 20101, \"message\": \"invalid name: must be at least 3 characters\", \"details\": []}\n```\n\nA code reads as a service prefix followed by three digits: `001`–`099` are platform errors (not found, already exists, unavailable…), `100`–`199` invalid input, `200`–`299` business rules. Handle errors on `code`: the wording of `message` may change.\n\n### Common\n\n| Code | Error |\n|------|-------|\n| 10001 | Authentication failed: invalid bearer token |\n| 10002 | Permission denied: missing or invalid credentials, or credentials that do not allow this operation |\n| 10003 | Ticket expired (event stream, console); request a new one |\n| 10004 | The api-key could not be checked (temporary); retry, the key is not known to be invalid |\n| 10005 | Refused by a platform admission policy; the message names the field, `details` the policy and its reason |\n| 10006 | Invalid update_mask: a path names no updatable field, or one key of a collection |\n| 10007 | Second factor required (HTTP 401): sign in again with a second factor |\n| 10008 | Too many requests (HTTP 429); wait for the `Retry-After` header, then retry |\n| 10009 | Invalid page request: a negative pageSize, or a pageToken the list operation did not issue |\n| 10010 | The resource is being deleted (HTTP 400): it can be read, not changed, and its name cannot be reused yet; retry once it is gone |\n| 10011 | Organization suspended: the call is scoped to a suspended organization or one of its projects |\n\n### Instance\n\n| Code | Error |\n|------|-------|\n| 20001 | Instance not found |\n| 20002 | Instance already exists |\n| 20003 | Permission denied on the instance |\n| 20004 | Instance modified concurrently; retry |\n| 20005 | Instance platform unavailable |\n| 20006 | Instance provisioning failed |\n| 20007 | A dependency of the instance is not ready |\n| 20008 | The disks of the instance could not be read |\n| 20009 | A disk of the instance could not be created or updated |\n| 20100 | Invalid project_id |\n| 20101 | Invalid instance name |\n| 20102 | Invalid instance_type |\n| 20103 | Unknown instance_type |\n| 20104 | Invalid image, or image missing while the first disk has none |\n| 20105 | Unknown cloud image |\n| 20106 | disks is required |\n| 20107 | Invalid disk name |\n| 20108 | Invalid disk size |\n| 20109 | Duplicate disk name |\n| 20110 | Invalid SSH key |\n| 20111 | Invalid port number (above 65535) |\n| 20112 | Unknown GPU type |\n| 20113 | VPC not found in the project |\n| 20114 | The instance type has too little RAM for a GPU (4 GiB minimum) |\n| 20115 | User data cannot be set on a Windows instance: the platform generates it |\n| 20200 | Disk already attached to another instance |\n| 20201 | Instance already running |\n| 20202 | Instance already stopped |\n| 20203 | Instance cannot be restarted in its current state |\n| 20204 | GPU type not available |\n| 20205 | Not enough GPUs available to start the instance |\n| 20206 | No public IPv4 address available |\n| 20207 | No single node can host all the requested GPUs |\n| 20208 | The system disk of an instance can only be replaced, detached or moved while the instance is stopped: stop it first |\n| 20209 | The instance cannot start yet: its latest update is still being applied, retry in a few seconds |\n| 20210 | The disks to create or grow do not fit in what the project storage quota has left |\n| 20211 | A disk of the instance is being copied: the instance can start once the copy is ready |\n\n### Disk\n\n| Code | Error |\n|------|-------|\n| 30001 | Disk not found |\n| 30002 | Disk already exists |\n| 30003 | Permission denied on the disk |\n| 30005 | Disk platform unavailable |\n| 30006 | Disk provisioning failed |\n| 30007 | Disk attached to an instance |\n| 30100 | Invalid project_id |\n| 30101 | Invalid disk name |\n| 30102 | Invalid disk size |\n| 30103 | Unknown cloud image |\n| 30104 | Invalid custom image URL |\n| 30105 | Invalid custom image OS |\n| 30106 | Invalid disk source: image and disk both sent, or invalid source disk name |\n| 30107 | Source disk not found in the project |\n| 30110 | Invalid Windows licence: unknown value, disk not created from a Windows image, byol on a catalog image, or missing where it is required |\n| 30200 | Disk cannot be shrunk |\n| 30201 | Disk detached but still used by a running instance until it restarts |\n| 30202 | The disk, or the size it grows to, does not fit in what the project storage quota has left |\n| 30203 | The disk to copy is mounted by a running instance: stop it first |\n| 30204 | The disk to copy is not ready: still being created, or in error |\n| 30205 | The disk to copy is being deleted |\n| 30206 | The disk to copy is already being copied: copy it again once that copy is ready |\n\n### Project\n\n| Code | Error |\n|------|-------|\n| 40001 | Project not found |\n| 40002 | Project already exists |\n| 40003 | Permission denied on the project |\n| 40005 | Project platform unavailable |\n| 40006 | Project provisioning failed |\n| 40100 | Invalid organization_id |\n| 40101 | Invalid project name |\n| 40102 | Invalid hostname |\n| 40103 | Invalid CPU quota |\n| 40104 | Invalid memory quota |\n| 40105 | Invalid storage quota |\n| 40200 | etcd cannot be disabled while Kubernetes clusters exist |\n| 40201 | A quota cannot be lowered below current usage, plus what the other projects are allocated for an organization's own project |\n| 40202 | A quota cannot exceed what the organization has left |\n\n### Bucket\n\n| Code | Error |\n|------|-------|\n| 50001 | Bucket not found |\n| 50002 | Bucket already exists |\n| 50003 | Permission denied on the bucket |\n| 50005 | Bucket platform unavailable |\n| 50010 | Bucket user not found |\n| 50011 | Bucket user already exists |\n| 50100 | Invalid project_id |\n| 50101 | Invalid bucket name |\n| 50102 | Invalid bucket username |\n\n### IAM\n\n| Code | Error |\n|------|-------|\n| 60001 | User not found |\n| 60002 | User already exists |\n| 60003 | Permission denied, including an api-key scope above the caller's own |\n| 60005 | IAM platform unavailable |\n| 60006 | Api-key not found |\n| 60007 | Api-key store failure; retrying is safe |\n| 60008 | Api-keys are not enabled |\n| 60009 | Api-key limit of the project reached |\n| 60004 | Invitation not found |\n| 60010 | Domain not found |\n| 60011 | Identity provider not found |\n| 60012 | Role binding not found |\n| 60013 | DNS lookup failed; retrying is safe |\n| 60014 | Identity realm precondition missing |\n| 60015 | Tier group not provisioned yet; retrying is safe |\n| 60100 | Invalid organization_id |\n| 60101 | Invalid user id |\n| 60102 | Invalid email |\n| 60103 | Invalid first name |\n| 60104 | Invalid last name |\n| 60105 | Invalid project_id |\n| 60106 | Invalid api-key scope |\n| 60107 | Invalid api-key id |\n| 60108 | Invalid api-key name |\n| 60109 | Invalid api-key validity |\n| 60110 | Invalid domain |\n| 60111 | Public e-mail domain or public suffix |\n| 60112 | Invalid issuer or failed discovery |\n| 60113 | Invalid claim name or path |\n| 60114 | Invalid scope |\n| 60115 | Unknown tier |\n| 60116 | Reserved group or prefix |\n| 60117 | Invalid role-binding target |\n| 60118 | Value out of bounds |\n| 60119 | SAML not supported |\n| 60120 | Invalid invitation request |\n| 60200 | Domain not verified |\n| 60201 | Domain record missing; publish it again |\n| 60202 | Domain verified by another organization |\n| 60203 | Domain verification expired |\n| 60204 | Restart refused on a verified domain |\n| 60205 | Domain used by an SSO connection |\n| 60206 | Tier managed by the identity provider |\n| 60207 | Last superadmin with a password |\n| 60208 | Target holds a higher tier |\n| 60209 | Self-demotion refused |\n| 60210 | Last direct project admin |\n| 60211 | Superadmin target not eligible |\n| 60212 | Account not owned by the organization |\n| 60213 | Operation not allowed on an SSO account |\n| 60214 | Member limit reached |\n| 60215 | Pending-invitation limit reached |\n| 60216 | Invitation rate exceeded |\n| 60217 | E-mail already used |\n| 60218 | Organization already has an SSO connection |\n| 60219 | Account has access in another organization; transfer refused |\n| 60220 | Address outside the organization's verified domains; transfer refused |\n| 60221 | Invitation no longer pending |\n| 60222 | The owner of the account does not allow external collaboration |\n| 60223 | Role-binding external value already used on the connection |\n\n### Organization\n\n| Code | Error |\n|------|-------|\n| 60001 | Organization not found |\n| 60005 | Organization platform unavailable, including the locking controller not installed |\n| 60100 | Invalid organization_id |\n| 60200 | The organization is being reactivated; retry the suspension in a few seconds |\n\n### Kubernetes\n\n| Code | Error |\n|------|-------|\n| 70001 | Cluster not found |\n| 70002 | Cluster already exists |\n| 70003 | Permission denied on the cluster |\n| 70005 | Kubernetes platform unavailable |\n| 70006 | Cluster provisioning failed |\n| 70100 | Invalid project_id |\n| 70101 | Invalid cluster name |\n| 70102 | Invalid version |\n| 70103 | Unsupported Kubernetes version |\n| 70104 | Invalid control plane replicas |\n| 70105 | Node groups are required |\n| 70106 | Invalid node group name |\n| 70107 | Unknown node group instance_type |\n| 70108 | Invalid node group replicas |\n| 70109 | max_replicas lower than min_replicas |\n| 70110 | Unknown GPU type |\n| 70111 | Unknown control plane preset |\n| 70112 | Invalid hostname |\n| 70113 | Invalid node group storage size |\n| 70200 | GPU type not available |\n| 70201 | No public IPv4 address available |\n| 70202 | No single node can host the GPUs of a node group |\n| 70203 | An addon is enabled without the addon it requires |\n| 70204 | GPUs cannot be added to or all removed from an existing node group |\n| 70205 | Project datastore being provisioned: retry later |\n| 70206 | Version downgrade refused |\n| 70207 | Project etcd disabled by GitOps: do not retry |\n| 70208 | Project etcd failed to deploy: do not retry |\n| 70209 | Control plane size or replicas change does not fit in the project quota during its rollout: raise the quota |\n| 70210 | Encryption at rest is set at creation: an update cannot send encrypted |\n\n### Postgres\n\n| Code | Error |\n|------|-------|\n| 80001 | Cluster not found |\n| 80002 | Cluster already exists |\n| 80003 | Permission denied on the cluster |\n| 80005 | Postgres platform unavailable |\n| 80006 | Cluster provisioning failed |\n| 80100 | Invalid project_id |\n| 80101 | Invalid cluster name |\n| 80102 | Invalid or unsupported version |\n| 80103 | Invalid replicas |\n| 80104 | Invalid storage size |\n| 80105 | Invalid database name |\n| 80106 | Invalid max_connections |\n| 80107 | Invalid quorum configuration |\n| 80108 | Unknown preset |\n| 80109 | Unknown extension |\n| 80150 | Invalid username |\n| 80151 | Unknown user role |\n| 80152 | Unknown database role |\n| 80200 | Password generation failed |\n| 80201 | The cluster mode cannot be changed after creation |\n| 80202 | No public IPv4 address available |\n| 80203 | Version downgrade refused |\n| 80204 | Storage cannot be shrunk |\n| 80205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 80206 | Encryption at rest is set at creation: an update cannot send encrypted |\n\n### Account\n\n| Code | Error |\n|------|-------|\n| 90001 | Account not found |\n| 90005 | Account service unavailable |\n\n### MariaDB\n\n| Code | Error |\n|------|-------|\n| 110001 | Cluster not found |\n| 110002 | Cluster already exists |\n| 110003 | Permission denied on the cluster |\n| 110005 | MariaDB platform unavailable |\n| 110006 | Cluster provisioning failed |\n| 110100 | Invalid project_id |\n| 110101 | Invalid cluster name |\n| 110102 | Invalid or unsupported version |\n| 110103 | Invalid replicas |\n| 110104 | Invalid storage size |\n| 110105 | Invalid database name |\n| 110106 | Invalid max_user_connections |\n| 110107 | Unknown preset |\n| 110150 | Invalid username |\n| 110151 | Unknown database role |\n| 110200 | Password generation failed |\n| 110201 | The cluster mode cannot be changed after creation |\n| 110202 | No public IPv4 address available |\n| 110203 | Version downgrade refused |\n| 110204 | Storage cannot be shrunk |\n| 110205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 110206 | User password rotation not available yet: the new password would not be applied |\n| 110207 | Cluster credentials not written yet (cluster just created): retry the user creation in a few seconds |\n| 110208 | Encryption at rest is set at creation: an update cannot send encrypted |\n\n### Redis\n\n| Code | Error |\n|------|-------|\n| 120001 | Cluster not found |\n| 120002 | Cluster already exists |\n| 120003 | Permission denied on the cluster |\n| 120005 | Redis platform unavailable |\n| 120006 | Cluster provisioning failed |\n| 120100 | Invalid project_id |\n| 120101 | Invalid cluster name |\n| 120102 | Invalid or unsupported version |\n| 120103 | Invalid replicas |\n| 120104 | Invalid storage size |\n| 120105 | Unknown preset |\n| 120200 | Password generation failed |\n| 120201 | The cluster mode cannot be changed after creation |\n| 120202 | No public IPv4 address available |\n| 120203 | Version downgrade refused |\n| 120204 | Storage cannot be shrunk |\n| 120205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 120206 | Password rotation refused: authentication is disabled on the cluster |\n| 120207 | Password rotation refused: authentication was just enabled and is still being set up, retry in a few seconds |\n| 120208 | Encryption at rest is set at creation: an update cannot send encrypted |\n\n### RabbitMQ\n\n| Code | Error |\n|------|-------|\n| 140001 | Cluster not found |\n| 140002 | Cluster already exists |\n| 140003 | Permission denied on the cluster |\n| 140005 | RabbitMQ platform unavailable |\n| 140006 | Cluster provisioning failed |\n| 140100 | Invalid project_id |\n| 140101 | Invalid cluster name |\n| 140102 | Invalid replicas |\n| 140103 | Invalid storage size |\n| 140104 | Invalid or unsupported version |\n| 140105 | Unknown preset |\n| 140150 | Invalid username |\n| 140160 | Invalid vhost name |\n| 140161 | Unknown vhost role |\n| 140200 | Password generation failed |\n| 140201 | The cluster mode cannot be changed after creation |\n| 140202 | No public IPv4 address available |\n| 140203 | Version downgrade refused |\n| 140204 | Storage cannot be shrunk |\n| 140205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 140206 | User password rotation not available yet: the new password would not be applied |\n| 140207 | Encryption at rest is set at creation: an update cannot send encrypted |\n\n### MongoDB\n\n| Code | Error |\n|------|-------|\n| 150001 | Cluster not found |\n| 150002 | Cluster already exists |\n| 150003 | Permission denied on the cluster |\n| 150005 | MongoDB platform unavailable |\n| 150006 | Cluster provisioning failed |\n| 150100 | Invalid project_id |\n| 150101 | Invalid cluster name |\n| 150102 | Invalid or unsupported version |\n| 150103 | Invalid replicas |\n| 150104 | Invalid storage size |\n| 150105 | Invalid database name |\n| 150106 | Invalid sharding configuration |\n| 150107 | Unknown preset |\n| 150150 | Invalid username |\n| 150151 | Unknown database role |\n| 150200 | Password generation failed |\n| 150201 | The cluster mode cannot be changed after creation |\n| 150202 | No public IPv4 address available |\n| 150203 | Version downgrade refused |\n| 150204 | Storage cannot be shrunk |\n| 150205 | Cluster has nothing to restart yet (still provisioning): retry once it is provisioned |\n| 150206 | Encryption at rest is set at creation: an update cannot send encrypted |\n\n### Network\n\n| Code | Error |\n|------|-------|\n| 160001 | VPC not found |\n| 160002 | VPC already exists |\n| 160003 | VPC used by instances; detach them first |\n| 160005 | Network platform unavailable |\n| 160010 | Subnet not found |\n| 160011 | Subnet already exists |\n| 160012 | Subnet used by instances; detach them first |\n| 160100 | Invalid project_id |\n| 160101 | Invalid VPC name |\n| 160150 | Invalid subnet name |\n| 160151 | Invalid CIDR |\n| 160152 | CIDR overlaps another subnet or a reserved range |\n| 160153 | CIDR is not a private range |\n| 160154 | CIDR is not IPv4 |\n\n### Billing\n\n| Code | Error |\n|------|-------|\n| 170100 | Unknown currency |\n| 170101 | Invalid usage period (format, future, before 2026-11 or more than 12 months back) |\n| 170500 | Usage report unavailable |\n\n### Backup\n\n| Code | Error |\n|------|-------|\n| 180001 | Destination not found |\n| 180002 | Plan not found |\n| 180003 | Backup run not found |\n| 180004 | Backup not found |\n| 180005 | Restore not found |\n| 180006 | Destination already exists |\n| 180007 | Plan already exists |\n| 180008 | Conflict: a name taken in the same second, or a concurrent change |\n| 180009 | Platform unavailable |\n| 180010 | Provisioning failed |\n| 180011 | Bucket not found in the project |\n| 180012 | Bucket user not found on the bucket |\n| 180013 | Application not found |\n| 180014 | Teardown incomplete: delete the destination again |\n| 180015 | Cancellation incomplete: cancel again to finish |\n| 180100 | project_id missing |\n| 180101 | Invalid destination name |\n| 180102 | Invalid plan name |\n| 180103 | Retention out of range |\n| 180105 | Schedule cannot be parsed, is an interval, or names a time zone |\n| 180106 | Schedule fires more than once an hour |\n| 180107 | Kind with no backup driver |\n| 180108 | Malformed recovery time, or combined with a restore point |\n| 180109 | Destructive confirmation missing |\n| 180110 | Invalid storage source |\n| 180111 | Application required |\n| 180112 | Value outside the accepted set |\n| 180113 | Name required |\n| 180200 | Destination not ready |\n| 180201 | Destination in use |\n| 180203 | Kind not supported by the destination |\n| 180204 | Backup not restorable, with the reason |\n| 180205 | A restore is already in progress for the application |\n| 180206 | Target kind does not match the backup |\n| 180207 | Point in time, or latest, on a kind other than Postgres |\n| 180208 | Separate target unsupported for the VM kinds |\n| 180209 | Destination being deleted |\n| 180210 | Backup being read by a restore |\n| 180211 | Source application gone: name a target |\n| 180212 | Postgres already written to another destination |\n| 180213 | No original disks to keep |\n| 180214 | Recovery time outside the window |\n| 180215 | Log archiving down |\n| 180216 | Run cannot be cancelled |\n| 180217 | Backup locked by its write-once bucket |\n| 180218 | Retention shorter than the bucket's lock |\n| 180219 | No transaction after the recovery time |\n| 180220 | Backup state cannot be verified now |\n| 180221 | The restore would leave the backup's history |\n| 180222 | The VM, or one of its disks, was created again since the backup |\n| 180223 | Restore cannot be cancelled |\n| 180224 | Postgres backup and target of different major versions |\n| 180225 | A disk cannot be restored over itself |\n| 180226 | Postgres still coming up from its last restore |\n| 180227 | Nothing to cancel yet: cancel again in a few seconds |\n\n### Gate\n\n| Code | Error |\n|------|-------|\n| 210001 | Instance not found |\n| 210005 | Console unavailable: the service cannot issue nor accept console tickets |\n| 210006 | Console capacity reached; retry |\n| 210100 | Invalid project_id |\n| 210101 | Invalid instance name |\n| 210102 | Invalid console type (vnc or serial) |\n| 210200 | Instance not running: it has no console to open |",
     "version": "v0.1.0",
     "contact": {
       "name": "Hikube - HIDORA",
@@ -21384,6 +21384,15 @@
         },
         "data": {
           "$ref": "#/definitions/v1Data"
+        },
+        "windowsLicense": {
+          "type": "string",
+          "enum": [
+            "",
+            "hikube",
+            "byol"
+          ],
+          "description": "Windows licence of a disk created from a Windows image. hikube: the licence Hikube provides, billed per vCPU of the instance that boots from the disk. byol: your own licence; accepted only with a custom image whose os is windows, and records that the caller declares holding a licence for this Windows. Required with a custom image whose os is windows: a request without it is still accepted during the transition announced in the changelog, and will be refused after it. Optional on a Windows image of the catalog, which is always hikube. Must be empty for any other disk, a copy included: a copy keeps the licence of its source."
         }
       }
     },
@@ -21551,6 +21560,10 @@
         },
         "addons": {
           "$ref": "#/definitions/v1Addons"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "Encrypt at rest (LUKS) the disks of the cluster's nodes, and make the encrypted class the cluster's default for volumes created without a storage class. Cannot be changed after creation."
         }
       }
     },
@@ -21629,6 +21642,10 @@
           "type": "string",
           "example": "s1.small",
           "description": "Size of the cluster. The sizes available for MariaDB, with their CPU and memory limits, are given by \"List resource presets allowed for mariadb\". A read may return a size that is no longer offered: it is kept as long as it is not changed."
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "Encryption at rest (LUKS) of the cluster storage. Cannot be changed after creation."
         }
       }
     },
@@ -21710,6 +21727,10 @@
         "sharding": {
           "$ref": "#/definitions/v1Sharding",
           "description": "Sharding configuration. When enabled, deploys config servers, mongos routers, and shards."
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "Encryption at rest (LUKS) of the cluster storage. Cannot be changed after creation."
         }
       }
     },
@@ -21826,6 +21847,10 @@
         },
         "quorum": {
           "$ref": "#/definitions/v1QuorumConfig"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "Encryption at rest (LUKS) of the cluster storage. Cannot be changed after creation."
         }
       }
     },
@@ -21925,6 +21950,10 @@
           "type": "string",
           "example": "s1.small",
           "description": "Size of the cluster. The sizes available for RabbitMQ, with their CPU and memory limits, are given by \"List resource presets allowed for rabbitmq\". A read may return a size that is no longer offered: it is kept as long as it is not changed."
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "Encryption at rest (LUKS) of the cluster storage. Cannot be changed after creation."
         }
       }
     },
@@ -22018,6 +22047,10 @@
         "authEnabled": {
           "type": "boolean",
           "description": "Enable Redis authentication. When enabled, a password is generated and returned on creation."
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "Encryption at rest (LUKS) of the cluster storage. Cannot be changed after creation."
         }
       }
     },
@@ -22315,6 +22348,24 @@
         "attachedTo": {
           "type": "string",
           "description": "Name of the instance this disk is attached to"
+        },
+        "os": {
+          "type": "string",
+          "enum": [
+            "",
+            "linux",
+            "windows"
+          ],
+          "description": "OS family of the disk. \"\" means a data disk; any other value means a system disk. Taken from the image the disk was created from; a custom image without os is linux. A copy has the OS of its source."
+        },
+        "windowsLicense": {
+          "type": "string",
+          "enum": [
+            "",
+            "hikube",
+            "byol"
+          ],
+          "description": "Windows licence of the disk. \"\" when os is not windows. hikube: the licence Hikube provides, billed per vCPU of the instance that boots from the disk. byol: the customer's own licence. A Windows disk whose licence was never declared reads hikube; an instance is not billed on that ground until the licence is declared."
         }
       }
     },
@@ -22380,6 +22431,24 @@
             "deleting"
           ],
           "description": "Lifecycle state of the disk. Always set.\n\n- unknown: the state of the disk could not be read\n- provisioning: the disk is being created\n- downloading: its image is being downloaded or copied; downloadProgress gives the progress\n- ready: the disk is provisioned and attached to no instance\n- in_use: the disk is attached to the instance named by attachedTo\n- error: the download or the creation failed\n- deleting: the deletion was accepted and is in progress; the disk only leaves this state by disappearing\n\nNew values are announced in the changelog before they are returned."
+        },
+        "os": {
+          "type": "string",
+          "enum": [
+            "",
+            "linux",
+            "windows"
+          ],
+          "description": "OS family of the disk. \"\" means a data disk; any other value means a system disk. Taken from the image the disk was created from; a custom image without os is linux. A copy has the OS of its source."
+        },
+        "windowsLicense": {
+          "type": "string",
+          "enum": [
+            "",
+            "hikube",
+            "byol"
+          ],
+          "description": "Windows licence of the disk. \"\" when os is not windows. hikube: the licence Hikube provides, billed per vCPU of the instance that boots from the disk. byol: the customer's own licence. A Windows disk whose licence was never declared reads hikube; an instance is not billed on that ground until the licence is declared."
         }
       }
     },
@@ -22458,6 +22527,24 @@
         "attachedTo": {
           "type": "string",
           "description": "Name of the instance this disk is attached to"
+        },
+        "os": {
+          "type": "string",
+          "enum": [
+            "",
+            "linux",
+            "windows"
+          ],
+          "description": "OS family of the disk. \"\" means a data disk; any other value means a system disk. Taken from the image the disk was created from; a custom image without os is linux. A copy has the OS of its source."
+        },
+        "windowsLicense": {
+          "type": "string",
+          "enum": [
+            "",
+            "hikube",
+            "byol"
+          ],
+          "description": "Windows licence of the disk. \"\" when os is not windows. hikube: the licence Hikube provides, billed per vCPU of the instance that boots from the disk. byol: the customer's own licence. A Windows disk whose licence was never declared reads hikube; an instance is not billed on that ground until the licence is declared."
         }
       }
     },
@@ -22781,6 +22868,10 @@
         "version": {
           "type": "string"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the disks of the cluster's nodes are encrypted at rest (LUKS) and the encrypted class is the cluster's default for volumes created without a storage class. Set at creation, cannot be changed."
+        },
         "host": {
           "type": "string"
         },
@@ -22850,6 +22941,10 @@
         },
         "version": {
           "type": "string"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the disks of the cluster's nodes are encrypted at rest (LUKS) and the encrypted class is the cluster's default for volumes created without a storage class. Set at creation, cannot be changed."
         },
         "host": {
           "type": "string"
@@ -22957,6 +23052,10 @@
         "version": {
           "type": "string"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the disks of the cluster's nodes are encrypted at rest (LUKS) and the encrypted class is the cluster's default for volumes created without a storage class. Set at creation, cannot be changed."
+        },
         "host": {
           "type": "string"
         },
@@ -23041,6 +23140,10 @@
         },
         "external": {
           "type": "boolean"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
         },
         "size": {
           "type": "integer",
@@ -23160,6 +23263,10 @@
         },
         "external": {
           "type": "boolean"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
         },
         "size": {
           "type": "integer",
@@ -23332,6 +23439,10 @@
         "external": {
           "type": "boolean"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
+        },
         "size": {
           "type": "integer",
           "format": "int64"
@@ -23451,6 +23562,10 @@
         },
         "external": {
           "type": "boolean"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
         },
         "size": {
           "type": "integer",
@@ -23588,6 +23703,10 @@
         },
         "external": {
           "type": "boolean"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
         },
         "size": {
           "type": "integer",
@@ -23778,6 +23897,10 @@
         "external": {
           "type": "boolean"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
+        },
         "size": {
           "type": "integer",
           "format": "int64"
@@ -23915,6 +24038,10 @@
         "external": {
           "type": "boolean"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
+        },
         "size": {
           "type": "integer",
           "format": "int64"
@@ -24045,6 +24172,10 @@
         },
         "external": {
           "type": "boolean"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
         },
         "size": {
           "type": "integer",
@@ -24223,6 +24354,10 @@
         "external": {
           "type": "boolean"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
+        },
         "size": {
           "type": "integer",
           "format": "int64"
@@ -24343,6 +24478,10 @@
         "external": {
           "type": "boolean"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
+        },
         "size": {
           "type": "integer",
           "format": "int64"
@@ -24428,6 +24567,10 @@
         },
         "external": {
           "type": "boolean"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
         },
         "size": {
           "type": "integer",
@@ -24578,6 +24721,10 @@
         "external": {
           "type": "boolean"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
+        },
         "size": {
           "type": "integer",
           "format": "int64"
@@ -24670,6 +24817,10 @@
         "external": {
           "type": "boolean"
         },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
+        },
         "authEnabled": {
           "type": "boolean"
         },
@@ -24744,6 +24895,10 @@
         },
         "external": {
           "type": "boolean"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
         },
         "authEnabled": {
           "type": "boolean"
@@ -24855,6 +25010,10 @@
         },
         "external": {
           "type": "boolean"
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "True when the cluster storage is encrypted at rest (LUKS). Set at creation, cannot be changed."
         },
         "authEnabled": {
           "type": "boolean"
@@ -26876,6 +27035,17 @@
         "isExposed": {
           "type": "boolean",
           "description": "Whether this node group is exposed externally"
+        },
+        "joinedNodes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Number of nodes of this group that have joined the cluster. Nodes still being created, or being removed, are not counted: with autoscaling, it lies between minReplicas and maxReplicas once the group is settled, and may be below minReplicas while nodes are added. Always present; read it only when joinedNodesKnown is true: otherwise it is 0 and says nothing of the nodes. Output only: ignored on create and update",
+          "readOnly": true
+        },
+        "joinedNodesKnown": {
+          "type": "boolean",
+          "description": "Whether joinedNodes was counted. False when the nodes of the group could not be read, and in the response of a create, which does not read them: joinedNodes is then 0. Output only: ignored on create and update",
+          "readOnly": true
         }
       }
     },
@@ -27310,9 +27480,12 @@
             "update_failed",
             "workloads_not_ready",
             "quota_exceeded",
-            "node_failed"
+            "node_failed",
+            "nodes_replacing",
+            "nodes_not_joined",
+            "addon_failed"
           ],
-          "description": "Why the resource is not plainly ready. Empty when there is nothing to report.\n\n- install_failed: the platform could not create the resource\n- update_failed: the latest change could not be applied, or was rolled back; the resource may still serve with its previous configuration, as its status says\n- workloads_not_ready: the resource is applied, but some of its workloads are not running\n- quota_exceeded: Kubernetes clusters only, worker nodes cannot start because the project quota is exhausted\n- node_failed: Kubernetes clusters only, a worker node is in error\n\nValues may be added: treat an unknown value as a generic failure."
+          "description": "Why the resource is not plainly ready. Empty when there is nothing to report.\n\n- install_failed: the platform could not create the resource\n- update_failed: the latest change could not be applied, or was rolled back; the resource may still serve with its previous configuration, as its status says\n- workloads_not_ready: the resource is applied, but some of its workloads are not running\n- quota_exceeded: Kubernetes clusters only, worker nodes cannot start because the project quota is exhausted\n- node_failed: Kubernetes clusters only, a worker node is in error\n- nodes_replacing: Kubernetes clusters only, a node group has fewer nodes in the cluster than its minimum while its nodes are being replaced\n- nodes_not_joined: Kubernetes clusters only, a node group has fewer nodes in the cluster than its minimum\n- addon_failed: Kubernetes clusters only, an essential component of the cluster (network, DNS, storage driver) could not be installed or updated\n\nValues may be added: treat an unknown value as a generic failure."
         },
         "message": {
           "type": "string",
@@ -27322,7 +27495,7 @@
         "since": {
           "type": "string",
           "format": "date-time",
-          "description": "Since when this cause applies. Null when reason is empty, and for the worker-node reasons of a Kubernetes cluster."
+          "description": "Since when this cause applies. Null when reason is empty, and for the node reasons of a Kubernetes cluster (quota_exceeded, node_failed, nodes_replacing, nodes_not_joined)."
         }
       },
       "description": "StatusDetail says why a resource is not plainly ready. Output only.",

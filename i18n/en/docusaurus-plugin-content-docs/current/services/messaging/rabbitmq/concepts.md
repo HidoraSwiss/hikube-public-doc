@@ -216,6 +216,7 @@ A cluster created with a former preset (`nano`, `micro`, `small`, `medium`, `lar
 | Vhost name | Lowercase letters, digits and hyphens; starts with a letter, ends with a letter or a digit |
 | Username | 3 to 16 characters: lowercase letters, digits and hyphens; starts with a letter, ends with a letter or a digit. Some names, such as `admin` or `root`, are reserved |
 | Disk size | 1 to 4096 GB per node, within the project's storage quota; increase only |
+| Encryption at rest (LUKS) | Optional, at creation only; the cluster page shows whether it is enabled |
 | External access | Can be enabled at creation or later |
 | AMQP port | 5672, without TLS |
 

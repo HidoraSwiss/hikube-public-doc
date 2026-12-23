@@ -57,6 +57,7 @@ Inserisca il **Cluster Name** (viene proposto un nome predefinito). Deve contene
 | **Disk size (GB)** | 10 | Capacità per nodo |
 | **Number of replicas** | 3 (Max High Availability) | 1 (Standalone), 3 o 5; uno standalone non può poi diventare un cluster |
 | **External access** | Attivato | Espone il cluster su Internet; necessario per il test dal suo computer |
+| **Enable encryption at rest (LUKS)** | Disattivato | Cifra i volumi di dati; non modificabile dopo la creazione |
 
 :::note
 Se la quota di storage del progetto viene superata, la console mostra « Storage quota exceeded for this project » e il pulsante **Next** resta inattivo. Riduca la dimensione o il numero di repliche, oppure faccia aumentare la quota del progetto.

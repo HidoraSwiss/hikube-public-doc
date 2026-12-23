@@ -44,6 +44,7 @@ Der Assistent umfasst vier Schritte: **General**, **Nodes**, **Addons** und **Su
 | **API Endpoint (Host)** | Leer lassen: Die Adresse wird automatisch von der Plattform erzeugt, ohne dass Sie DNS konfigurieren müssen |
 | **Control Plane Instance Size** | **s1.small — 1 CPU / 2Gi** (es ist keine Größe vorausgewählt: Wählen Sie eine aus) |
 | **Control Plane High Availability** | **3 (HA)** |
+| **Enable encryption at rest (LUKS)** | Deaktiviert (nach der Erstellung nicht mehr änderbar) |
 
 ![Assistent zum Erstellen eines Kubernetes-Clusters, Schritt General](/img/console/kubernetes/wizard-general.en.png)
 

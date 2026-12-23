@@ -164,6 +164,7 @@ La procedura guidata mostra l'**Estimated Cost** e l'impatto del cluster sulle q
 | Versioni | 6.0, 7.0, 8.0; dopo la creazione, solo aggiornamento di versione |
 | Repliche | 1, 3 o 5 |
 | Dimensione del disco | Da 1 a 4.096 GB, entro il limite della quota di storage del progetto; dopo la creazione, solo aumento |
+| Cifratura a riposo (LUKS) | Facoltativa, solo alla creazione; la pagina del cluster indica se è attiva |
 
 ---
 

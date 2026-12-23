@@ -71,6 +71,7 @@ L'assistant comporte quatre étapes : **Général**, **Nœuds**, **Addons** et *
 | **Endpoint API (Host)** | Laissez vide : l'adresse est générée automatiquement par la plateforme, sans configuration DNS de votre part |
 | **Taille de l'instance Control Plane** | **s1.small — 1 CPU / 2Gi** (aucune taille n'est présélectionnée : choisissez-en une) |
 | **Haute Disponibilité du Control Plane** | **3 (HA)** |
+| **Activer le chiffrement au repos (LUKS)** | Désactivé (ne peut pas être modifié après la création) |
 
 ![Assistant de création de cluster Kubernetes, étape Général](/img/console/kubernetes/wizard-general.fr.png)
 
@@ -145,6 +146,7 @@ curl -sS -X POST "$HIKUBE_API/kubernetes/v1alpha1/projects/$PROJECT_ID/clusters"
 - `host` (facultatif) : omis, l'adresse de l'API du cluster est générée automatiquement ;
 - `controlPlane.replicas` : de 1 à 5 ; `3` correspond à **3 (HA)** ;
 - `nodeGroups` : un objet dont chaque clé est le nom d'un groupe ; au moins un groupe. `storage` est la taille du stockage éphémère en Go (20 par défaut), `minReplicas` et `maxReplicas` bornent l'auto-scaling (0 à 128) ;
+- `encrypted` (facultatif) : `true` chiffre au repos les disques des nœuds et, par défaut, les volumes créés sans classe de stockage ; ne peut pas être modifié ensuite ;
 - `addons` : un addon absent n'est pas installé.
 
 La réponse décrit le cluster créé, avec son `id` et son `status`.
@@ -179,7 +181,7 @@ curl -sS "$HIKUBE_API/kubernetes/v1alpha1/projects/$PROJECT_ID/clusters/democlus
   -H "X-Hikube-Api-Key: $HIKUBE_API_KEY" | jq '{name, status, version, controlPlane, nodeGroups}'
 ```
 
-**Résultat attendu :** `status` passe de `provisioning` à `ready` (**Prêt** dans la console) au bout de quelques minutes ; `error` signale un échec. Pour suivre les nœuds actifs eux-mêmes, utilisez `kubectl get nodes` à l'étape 5.
+**Résultat attendu :** `status` passe de `provisioning` à `ready` (**Prêt** dans la console) au bout de quelques minutes ; `error` signale un échec, dont `statusDetail.reason` donne la cause. Le cluster n'est `ready` qu'une fois le nombre minimum de nœuds atteint : `joinedNodes`, dans chaque groupe, compte ceux qui l'ont rejoint (à lire quand `joinedNodesKnown` vaut `true`).
 
 </TabItem>
 </Tabs>

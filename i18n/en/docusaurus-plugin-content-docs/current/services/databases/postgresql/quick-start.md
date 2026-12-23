@@ -56,6 +56,7 @@ Enter the **Cluster Name** (a random name is suggested by default), for example 
 | **Disk size (GB)** | `10` | Storage capacity per node |
 | **Number of replicas** | `1 (Standalone)` | `2` or `3` for high availability |
 | **External access** | Enabled | Required to connect from your workstation |
+| **Enable encryption at rest (LUKS)** | Disabled | Encrypts the data volumes; cannot be changed after creation |
 
 ![PostgreSQL wizard, Configuration step](/img/console/postgresql/wizard-configuration.en.png)
 

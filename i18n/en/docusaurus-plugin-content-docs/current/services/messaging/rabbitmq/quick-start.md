@@ -57,6 +57,7 @@ Enter the **Cluster Name** (a name is suggested by default). It must be 3 to 16 
 | **Disk size (GB)** | 10 | Capacity per node |
 | **Number of replicas** | 3 (Max High Availability) | 1 (Standalone), 3 or 5; a standalone cannot become a cluster afterwards |
 | **External access** | Enabled | Exposes the cluster on the Internet; needed for the test from your workstation |
+| **Enable encryption at rest (LUKS)** | Disabled | Encrypts the data volumes; cannot be changed after creation |
 
 :::note
 If the project's storage quota is exceeded, the console displays "Storage quota exceeded for this project" and the **Next** button stays disabled. Reduce the size or the number of replicas, or have the project quota increased.

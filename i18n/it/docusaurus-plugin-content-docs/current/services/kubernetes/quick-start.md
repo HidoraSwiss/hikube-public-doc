@@ -44,6 +44,7 @@ La procedura guidata comprende quattro passaggi: **General**, **Nodes**, **Addon
 | **API Endpoint (Host)** | Lasci vuoto: l'indirizzo viene generato automaticamente dalla piattaforma, senza alcuna configurazione DNS da parte sua |
 | **Control Plane Instance Size** | **s1.small — 1 CPU / 2Gi** (nessuna dimensione è preselezionata: ne scelga una) |
 | **Control Plane High Availability** | **3 (HA)** |
+| **Enable encryption at rest (LUKS)** | Disattivato (non modificabile dopo la creazione) |
 
 ![Procedura guidata di creazione del cluster Kubernetes, passo General](/img/console/kubernetes/wizard-general.en.png)
 

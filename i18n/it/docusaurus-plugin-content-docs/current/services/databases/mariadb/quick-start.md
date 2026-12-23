@@ -55,6 +55,7 @@ Inserisca il **Cluster Name**, ad esempio `demo-mariadb` (da 3 a 16 caratteri: l
 | **Disk size (GB)** | `10` | Capacità di storage per nodo |
 | **Number of replicas** | `1 (Standalone)` | `3` o `5` per l'alta disponibilità; uno standalone non può poi diventare un cluster |
 | **External access** | Attivato | Necessario per connettersi dal suo computer |
+| **Enable encryption at rest (LUKS)** | Disattivato | Cifra i volumi di dati; non modificabile dopo la creazione |
 
 Il banner nella parte superiore della procedura guidata mostra l'**Estimated cost** e l'impatto sulla quota del progetto.
 

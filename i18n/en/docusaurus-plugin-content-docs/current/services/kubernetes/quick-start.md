@@ -44,6 +44,7 @@ The wizard has four steps: **General**, **Nodes**, **Addons** and **Summary**. T
 | **API Endpoint (Host)** | Leave empty: the address is generated automatically by the platform, with no DNS configuration on your part |
 | **Control Plane Instance Size** | **s1.small — 1 CPU / 2Gi** (no size is preselected: choose one) |
 | **Control Plane High Availability** | **3 (HA)** |
+| **Enable encryption at rest (LUKS)** | Disabled (cannot be changed after creation) |
 
 ![Kubernetes cluster creation wizard, General step](/img/console/kubernetes/wizard-general.en.png)
 

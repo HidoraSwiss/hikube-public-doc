@@ -164,6 +164,7 @@ L'assistant affiche le **Coût estimé** et l'impact du cluster sur les quotas d
 | Versions | 6.0, 7.0, 8.0 ; montée de version uniquement après création |
 | Réplicas | 1, 3 ou 5 |
 | Taille du disque | 1 à 4 096 Go, dans la limite du quota de stockage du projet ; augmentation uniquement après création |
+| Chiffrement au repos (LUKS) | En option, à la création uniquement ; la page du cluster indique s'il est activé |
 
 ---
 

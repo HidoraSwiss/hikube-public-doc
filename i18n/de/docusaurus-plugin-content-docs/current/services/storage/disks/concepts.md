@@ -72,7 +72,7 @@ Der Schritt **Source** des Assistenten bietet drei Möglichkeiten:
 - **Copy of a disk**: „A new disk with the content of a disk of the project, which stays untouched.“ Siehe [Eine Disk kopieren](./how-to/copy-disk.md).
 
 :::note Mindestgröße je nach Image
-Eine System-Disk muss für Oracle Linux mindestens **40 GB** und für Windows Server mindestens **28 GB** groß sein; für die übrigen Images genügen 20 GB. Die Konsole hebt die Größe bei der Wahl des Images auf dieses Minimum an. Die geschätzten Kosten einer Windows-Disk enthalten die Windows-Lizenz.
+Eine System-Disk muss für Oracle Linux mindestens **40 GB** und für Windows Server mindestens **28 GB** groß sein; für die übrigen Images genügen 20 GB. Die Konsole hebt die Größe bei der Wahl des Images auf dieses Minimum an. Die Windows-Lizenz ist nicht in den geschätzten Kosten der Disk enthalten: siehe [Windows-Lizenz](#windows-lizenz).
 :::
 
 ---
@@ -98,6 +98,27 @@ Quelle, Replikation und Verschlüsselung werden bei der Erstellung gewählt. Dan
 
 ---
 
+## Windows-Lizenz
+
+Eine Windows-System-Disk hat eine Lizenz, die bei der Erstellung gewählt wird:
+
+| Quelle der Disk | Lizenz |
+|-----------------|--------|
+| Windows-Image aus dem Katalog | **Hikube licence**, ohne Auswahl |
+| Eigenes Windows-Image | Zur Wahl: **Hikube licence** oder **Your own licence** |
+| Kopie einer Windows-Disk | Die der kopierten Disk |
+
+- **Hikube licence**: Hikube stellt die Lizenz bereit. Sie wird pro vCPU der VM abgerechnet, die von der Disk startet.
+- **Your own licence**: Sie erklären, eine Lizenz für dieses Windows zu besitzen. Hikube rechnet sie nicht ab.
+
+Die Seite der Disk zeigt **System** und **Windows licence** an. Diese Wahl lässt sich in der Konsole nicht ändern: [Wenden Sie sich dafür an den Support](mailto:support@hidora.io).
+
+:::note Importierte Disks
+Für eine Disk aus einem eigenen Image wird die Hikube-Lizenz noch nicht abgerechnet. Das geschieht ab einer kommenden Version, die in den [Versionshinweisen](/blog) angekündigt wird. Eine Disk, die vor der Einführung dieser Auswahl importiert wurde, erscheint mit **Hikube licence**, ohne dafür abgerechnet zu werden.
+:::
+
+---
+
 ## Größe und Quota
 
 - Mindestgröße: **20 GB**; für eine System-Disk 40 GB mit Oracle Linux und 28 GB mit Windows Server.
@@ -108,7 +129,7 @@ Quelle, Replikation und Verschlüsselung werden bei der Erstellung gewählt. Dan
 
 ## Preisgestaltung
 
-Der Assistent zeigt **Estimated Cost** an: den Tarif pro GB und Monat und die monatlichen Kosten der Disk. Der Tarif hängt von der Verschlüsselung ab; eine Windows-System-Disk fügt die Kosten der Lizenz hinzu.
+Der Assistent zeigt **Estimated Cost** an: den Tarif pro GB und Monat und die monatlichen Kosten der Disk. Der Tarif hängt von der Verschlüsselung ab. Die Windows-Lizenz ist nicht enthalten: Sie wird pro vCPU der VM abgerechnet, die von der Disk startet.
 
 ---
 

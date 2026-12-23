@@ -163,12 +163,14 @@ Quelques codes métier utiles :
 | `30007` | 400 | Le disque est attaché à une VM : détachez-le avant de le supprimer |
 | `30106` | 400 | Source du disque invalide : image et disque envoyés ensemble, ou nom du disque à copier invalide |
 | `30107` | 400 | Le disque à copier n'existe pas dans le projet |
+| `30110` | 400 | Licence Windows invalide : valeur inconnue, disque qui n'est pas créé depuis une image Windows, ou `byol` sur une image du catalogue |
 | `30201` | 400 | Le disque est détaché, mais une VM démarrée l'utilise encore : il pourra être supprimé après le redémarrage ou l'arrêt de la VM |
 | `30203` | 400 | Le disque à copier est monté par une VM démarrée : arrêtez-la d'abord |
 | `30204` | 400 | Le disque à copier n'est pas prêt (en cours de création ou en erreur). Réessayez une fois le disque prêt |
 | `30205` | 400 | Le disque à copier est en cours de suppression |
 | `30206` | 400 | Le disque à copier est déjà en cours de copie. Réessayez une fois cette copie prête |
 | `70209` | 400 | Le quota du projet ne suffit pas pour changer la taille ou le nombre de réplicas du plan de contrôle : augmentez le quota |
+| `70210`, `80206`, `110208`, `120208`, `140207`, `150206` | 400 | Le chiffrement au repos se choisit à la création : `encrypted` ne peut pas être envoyé dans une mise à jour |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Passage d'une instance unique à un cluster répliqué (ou l'inverse) impossible après la création |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Redémarrage d'une base encore en cours de création : rien à redémarrer, réessayez une fois le cluster prêt |
 | `110206`, `140206` | 400 | Rotation du mot de passe d'un utilisateur pas encore disponible : le mot de passe actuel reste valide |

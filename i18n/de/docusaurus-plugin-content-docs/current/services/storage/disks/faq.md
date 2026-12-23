@@ -66,7 +66,7 @@ Das hängt vom Image ab: 40 GB für Oracle Linux, 28 GB für Windows Server, 20 
 
 ### Wie wird eine Disk abgerechnet?
 
-Der Assistent zeigt **Estimated Cost** an: einen Tarif pro GB und Monat und die monatlichen Kosten für die gewählte Größe. Der Tarif hängt von der Verschlüsselung ab; eine Windows-System-Disk fügt die Kosten der Lizenz hinzu.
+Der Assistent zeigt **Estimated Cost** an: einen Tarif pro GB und Monat und die monatlichen Kosten für die gewählte Größe. Der Tarif hängt von der Verschlüsselung ab. Die Windows-Lizenz ist nicht enthalten: Sie wird pro vCPU der VM abgerechnet, die von der Disk startet.
 
 ---
 

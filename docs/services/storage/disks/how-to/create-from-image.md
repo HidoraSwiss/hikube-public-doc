@@ -32,6 +32,8 @@ Règles de validation de l'URL :
 | HTTPS uniquement | « L'URL doit utiliser le protocole HTTPS » |
 | Pas d'adresse privée ou locale | « Les adresses IP privées ou locales ne sont pas autorisées » |
 
+Pour une image personnalisée, indiquez aussi le **Système de l'image**, **Linux** ou **Windows** : il ne peut plus être changé une fois le disque créé. Pour Windows, choisissez la **Licence Windows** : **Licence Hikube** ou **Votre propre licence** (voir [Licence Windows](../concepts.md#licence-windows)).
+
 ### 3. Configurer la taille et la sécurité
 
 À l'étape **Configuration** :
@@ -42,7 +44,7 @@ Règles de validation de l'URL :
 
 ### 4. Vérifier et créer
 
-À l'étape **Vérification**, la rubrique **Source & Contenu** indique **Disque Système** et l'image choisie (**Image Cloud : …** ou **Image personnalisée (ISO/QCOW2)** avec l'URL). Le **Coût estimé** inclut la licence pour une image Windows. Cliquez sur **Créer le disque**.
+À l'étape **Vérification**, la rubrique **Source & Contenu** indique **Disque Système** et l'image choisie (**Image Cloud : …** ou **Image personnalisée (ISO/QCOW2)** avec l'URL). Pour une image Windows, la licence n'est pas comprise dans le **Coût estimé** du disque. Cliquez sur **Créer le disque**.
 
 ### 5. Suivre le téléchargement
 

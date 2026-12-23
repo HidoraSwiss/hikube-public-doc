@@ -55,6 +55,7 @@ Enter the **Cluster Name**, for example `demo-mariadb` (3 to 16 characters: lowe
 | **Disk size (GB)** | `10` | Storage capacity per node |
 | **Number of replicas** | `1 (Standalone)` | `3` or `5` for high availability; a standalone cannot become a cluster afterwards |
 | **External access** | Enabled | Required to connect from your workstation |
+| **Enable encryption at rest (LUKS)** | Disabled | Encrypts the data volumes; cannot be changed after creation |
 
 The banner at the top of the wizard shows the **Estimated Cost** and the impact on the project quotas.
 

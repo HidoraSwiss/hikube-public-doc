@@ -163,12 +163,14 @@ Einige nützliche fachliche Codes:
 | `30007` | 400 | Die Disk ist an eine VM angehängt: Trennen Sie sie, bevor Sie sie löschen |
 | `30106` | 400 | Ungültige Quelle der Disk: Image und Disk zusammen gesendet, oder ungültiger Name der zu kopierenden Disk |
 | `30107` | 400 | Die zu kopierende Disk existiert nicht im Projekt |
+| `30110` | 400 | Ungültige Windows-Lizenz: unbekannter Wert, Disk nicht aus einem Windows-Image erstellt, oder `byol` bei einem Image aus dem Katalog |
 | `30201` | 400 | Die Disk ist getrennt, wird aber noch von einer laufenden VM verwendet: Sie kann nach dem Neustart oder Stopp der VM gelöscht werden |
 | `30203` | 400 | Die zu kopierende Disk ist von einer laufenden VM eingebunden: Stoppen Sie diese zuerst |
 | `30204` | 400 | Die zu kopierende Disk ist nicht bereit (wird noch erstellt oder ist fehlerhaft). Versuchen Sie es erneut, sobald die Disk bereit ist |
 | `30205` | 400 | Die zu kopierende Disk wird gerade gelöscht |
 | `30206` | 400 | Die zu kopierende Disk wird bereits kopiert. Versuchen Sie es erneut, sobald diese Kopie bereit ist |
 | `70209` | 400 | Das Kontingent des Projekts reicht nicht aus, um die Größe oder die Anzahl der Replikate der Control Plane zu ändern: Erhöhen Sie das Kontingent |
+| `70210`, `80206`, `110208`, `120208`, `140207`, `150206` | 400 | Die Verschlüsselung im Ruhezustand wird bei der Erstellung gewählt: `encrypted` darf nicht in einer Aktualisierung gesendet werden |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Wechsel von einer einzelnen Instanz zu einem replizierten Cluster (oder umgekehrt) nach der Erstellung nicht möglich |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Neustart einer Datenbank, die noch erstellt wird: Es gibt nichts neu zu starten, versuchen Sie es erneut, sobald der Cluster bereit ist |
 | `110206`, `140206` | 400 | Rotation des Benutzerpassworts noch nicht verfügbar: Das aktuelle Passwort bleibt gültig |

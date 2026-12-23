@@ -17,6 +17,19 @@ description: "Beheben Sie häufige Kubernetes-Probleme auf Hikube: hängende Clu
 2. Prüfen Sie auf der Detailseite unter **Node Pools**, ob Nodes aktiv werden.
 3. Wenn sich der Status nicht ändert oder der Cluster im Status **Error** ist, [wenden Sie sich an den Support](mailto:support@hidora.io) und geben Sie den Namen des Clusters und das Projekt an.
 
+Die Konsole zeigt die Ursache unter dem Status des Clusters an. Die API liefert sie in `statusDetail.reason`:
+
+| Angezeigte Ursache | `statusDetail.reason` | Was tun |
+|---|---|---|
+| **Waiting for nodes** | `nodes_not_joined` | Warten Sie nach einer Erstellung oder Änderung einige Minuten; wenden Sie sich danach an den Support |
+| **Replacing nodes** | `nodes_replacing` | Nichts: ein normaler Vorgang, zum Beispiel nach einem Wechsel der Version oder des Instanztyps |
+| **Quota reached** | `quota_exceeded` | Geben Sie Ressourcen im Projekt frei, verkleinern Sie die Node-Gruppen oder beantragen Sie mehr Quota |
+| **Node in error** | `node_failed` | Wenden Sie sich an den Support, wenn der Zustand anhält |
+| **Component failed** | `addon_failed` | Netzwerk, Namensauflösung oder Speicher des Clusters können gestört sein: Wenden Sie sich an den Support, wenn der Zustand anhält |
+| **Change not applied** | `update_failed` | Prüfen Sie die letzte Änderung und versuchen Sie es erneut |
+| **Creation failed** | `install_failed` | Prüfen Sie die Konfiguration und wenden Sie sich an den Support, wenn der Zustand anhält |
+| **Components unavailable** | `workloads_not_ready` | Wenden Sie sich an den Support, wenn der Zustand anhält |
+
 ---
 
 ### Die Erstellung des ersten Clusters wartet auf „Preparing the Kubernetes environment“

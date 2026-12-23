@@ -17,6 +17,19 @@ description: "Risolvete i problemi comuni del Kubernetes Hikube: cluster bloccat
 2. Nella pagina di dettaglio, verifichi in **Node Pools** che i nodi diventino attivi.
 3. Se lo stato non cambia, oppure se il cluster è in **Error**, [contatti il supporto](mailto:support@hidora.io) indicando il nome del cluster e il progetto.
 
+La console mostra la causa sotto lo stato del cluster. L'API la fornisce in `statusDetail.reason`:
+
+| Causa mostrata | `statusDetail.reason` | Cosa fare |
+|---|---|---|
+| **Waiting for nodes** | `nodes_not_joined` | Attenda qualche minuto dopo una creazione o una modifica; oltre, contatti il supporto |
+| **Replacing nodes** | `nodes_replacing` | Nulla: operazione normale, per esempio dopo un cambio di versione o di tipo di istanza |
+| **Quota reached** | `quota_exceeded` | Liberi risorse nel progetto, riduca i gruppi di nodi o richieda più quota |
+| **Node in error** | `node_failed` | Contatti il supporto se lo stato persiste |
+| **Component failed** | `addon_failed` | La rete, la risoluzione dei nomi o lo storage del cluster possono essere perturbati: contatti il supporto se lo stato persiste |
+| **Change not applied** | `update_failed` | Verifichi l'ultima modifica e riprovi |
+| **Creation failed** | `install_failed` | Verifichi la configurazione, poi contatti il supporto se lo stato persiste |
+| **Components unavailable** | `workloads_not_ready` | Contatti il supporto se lo stato persiste |
+
 ---
 
 ### La creazione del primo cluster attende «Preparing the Kubernetes environment»

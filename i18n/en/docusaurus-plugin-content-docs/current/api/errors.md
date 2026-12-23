@@ -163,12 +163,14 @@ A few useful business codes:
 | `30007` | 400 | The disk is attached to a VM: detach it before deleting it |
 | `30106` | 400 | Invalid disk source: image and disk both sent, or invalid name for the disk to copy |
 | `30107` | 400 | The disk to copy does not exist in the project |
+| `30110` | 400 | Invalid Windows license: unknown value, disk not created from a Windows image, or `byol` on a catalog image |
 | `30201` | 400 | The disk is detached, but a running VM still uses it: it can be deleted once the VM has restarted or stopped |
 | `30203` | 400 | The disk to copy is mounted by a running VM: stop it first |
 | `30204` | 400 | The disk to copy is not ready (still being created, or in error). Retry once the disk is ready |
 | `30205` | 400 | The disk to copy is being deleted |
 | `30206` | 400 | The disk to copy is already being copied. Retry once that copy is ready |
 | `70209` | 400 | The project's quota is not enough to change the size or the number of replicas of the control plane: raise the quota |
+| `70210`, `80206`, `110208`, `120208`, `140207`, `150206` | 400 | Encryption at rest is set at creation: `encrypted` cannot be sent in an update |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Switching from a single instance to a replicated cluster (or the reverse) is not possible after creation |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Restart of a database still being created: nothing to restart, retry once the cluster is ready |
 | `110206`, `140206` | 400 | User password rotation not available yet: the current password stays valid |

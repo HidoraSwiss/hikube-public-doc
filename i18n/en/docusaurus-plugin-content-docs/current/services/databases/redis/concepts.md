@@ -163,6 +163,7 @@ Besides the replicas, the quota counts the cluster's three sentinels, each with 
 |-----------|-------|
 | Replicas | 1 to 8 |
 | Volume size | 1 to 4,096 GB per node, within the project quota; increase only after creation |
+| Encryption at rest (LUKS) | Optional, at creation only; the cluster page shows whether it is enabled |
 | Redis databases | Logical database `0` by default |
 
 ---

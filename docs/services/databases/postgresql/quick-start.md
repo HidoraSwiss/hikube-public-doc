@@ -83,6 +83,7 @@ Saisissez le **Nom du cluster** (un nom aléatoire est proposé par défaut), pa
 | **Taille du disque (Go)** | `10` | Capacité de stockage par nœud |
 | **Nombre de réplicas** | `1 (Standalone)` | `2` ou `3` pour la haute disponibilité |
 | **Accès externe** | Activé | Nécessaire pour vous connecter depuis votre poste |
+| **Activer le chiffrement au repos (LUKS)** | Désactivé | Chiffre les volumes de données ; ne peut pas être modifié après la création |
 
 ![Assistant PostgreSQL, étape Configuration](/img/console/postgresql/wizard-configuration.fr.png)
 
@@ -143,6 +144,7 @@ curl -sS -X POST "$HIKUBE_API/postgres/v1alpha1/projects/$PROJECT_ID/clusters" \
 | `size` | **Taille du disque (Go)** | 1 à 4096 |
 | `preset` | **Preset d'instance** | un nom renvoyé par `GET /postgres/v1alpha1/presets` |
 | `external` | **Accès externe** | `true` pour exposer le cluster sur Internet |
+| `encrypted` | **Activer le chiffrement au repos (LUKS)** | facultatif, `false` par défaut ; ne peut pas être envoyé dans une mise à jour |
 
 Les champs facultatifs `config.maxConnections` (1 à 10000) et `quorum` (`minSyncReplicas`, `maxSyncReplicas`, pour un cluster à plusieurs réplicas) règlent le nombre maximal de connexions et la réplication synchrone.
 

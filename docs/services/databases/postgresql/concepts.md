@@ -180,6 +180,7 @@ L'assistant de création affiche, dès l'étape **Configuration**, le **Coût es
 | Paramètre | Valeur |
 |-----------|--------|
 | Taille du disque | 1 à 4 096 Go, dans la limite du quota de stockage du projet ; augmentation uniquement après création |
+| Chiffrement au repos (LUKS) | En option, à la création uniquement ; la page du cluster indique s'il est activé |
 | Réplicas | 1, 2 ou 3 |
 
 ---
