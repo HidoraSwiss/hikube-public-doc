@@ -22,6 +22,6 @@ Cette version permet de chiffrer au repos les bases de données managées et les
 
 ## Corrigé
 
-- **Tableau de bord** — Les textes trop pâles du thème clair, comme les boutons de création rapide, sont plus lisibles.
+- **Lisibilité** — Les textes trop pâles du thème clair sont plus lisibles, sur le tableau de bord, dans la barre latérale et dans les menus.
 
 - **Création de ressources** — Les pages de création ne défilent plus dans le vide sous leur contenu.

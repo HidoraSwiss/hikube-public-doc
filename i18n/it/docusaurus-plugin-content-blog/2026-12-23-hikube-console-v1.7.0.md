@@ -22,6 +22,6 @@ Questa versione permette di cifrare a riposo i database gestiti e i cluster Kube
 
 ## Corretto
 
-- **Dashboard** — I testi troppo chiari del tema chiaro, come i pulsanti di creazione rapida, sono più leggibili.
+- **Leggibilità** — I testi troppo chiari del tema chiaro sono più leggibili, nella dashboard, nella barra laterale e nei menu.
 
 - **Creazione di risorse** — Le pagine di creazione non scorrono più nel vuoto sotto il loro contenuto.

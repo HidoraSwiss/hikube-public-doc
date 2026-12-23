@@ -22,6 +22,6 @@ This release encrypts managed databases and Kubernetes clusters at rest, lets yo
 
 ## Fixed
 
-- **Dashboard** — Texts that were too pale in the light theme, such as the quick creation buttons, are easier to read.
+- **Readability** — Texts that were too pale in the light theme are easier to read, on the dashboard, in the sidebar and in the menus.
 
 - **Resource creation** — Creation pages no longer scroll into empty space below their content.
