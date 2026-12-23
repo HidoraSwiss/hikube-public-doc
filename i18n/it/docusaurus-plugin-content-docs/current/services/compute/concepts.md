@@ -152,6 +152,8 @@ La licenza di una VM Windows è quella del suo **disco di sistema**. È questa a
 - Sostituire il disco di sistema di una VM arrestata può cambiarne la licenza, quindi la fatturazione, all'avvio successivo.
 - La licenza di un disco si sceglie alla creazione: vedere [Licenza Windows di un disco](../storage/disks/concepts.md#licenza-windows).
 
+Nella console, la pagina della VM mostra la sua licenza: **Hikube licence**, **Your own licence**, o **Not billed** quando la licenza di questo Windows non ha potuto essere confermata.
+
 Nell'API, il campo `windowsLicense` di un'istanza indica la sua licenza: `hikube`, `byol` (la propria licenza, o nessuna dichiarata), oppure vuoto se la VM non usa Windows.
 
 ---
@@ -160,7 +162,7 @@ Nell'API, il campo `windowsLicense` di un'istanza indica la sua licenza: `hikube
 
 Ogni progetto dispone di quote **CPU**, **Memory** e **Storage**. La procedura guidata mostra il consumo attuale, l'aggiunta prevista e il totale; il pulsante **Next** resta disattivato finché la nuova VM supera una quota. Lo stesso controllo si applica al pulsante **Save** durante una modifica.
 
-La procedura guidata mostra anche una stima del costo della VM: tipo di istanza, nuovi dischi, GPU, licenza Windows per un'immagine del catalogo e IP pubblico. Per una VM creata su un disco Windows esistente con Hikube licence, aggiunga la licenza a questa stima.
+La procedura guidata mostra anche una stima del costo della VM: tipo di istanza, nuovi dischi, GPU, licenza Windows e IP pubblico. Per una VM creata su un disco esistente, la licenza Windows di quel disco è compresa; se la console non può confermarla, la esclude dall'importo e lo segnala.
 
 ---
 
