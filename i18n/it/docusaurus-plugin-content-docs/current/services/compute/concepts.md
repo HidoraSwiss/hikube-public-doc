@@ -137,11 +137,30 @@ Dopo aver salvato una modifica del tipo di istanza, dei dischi o delle GPU, la c
 
 ---
 
+## Licenza Windows
+
+La licenza di una VM Windows è quella del suo **disco di sistema**. È questa a decidere la fatturazione:
+
+| Disco di sistema | Licenza Windows |
+|------------------|-----------------|
+| Immagine Windows del catalogo, o copia di un tale disco | Fatturata per vCPU della VM |
+| Immagine Windows personalizzata, dichiarata **Hikube licence** | Fatturata per vCPU della VM |
+| Immagine Windows personalizzata, dichiarata **Your own licence** | Non fatturata |
+| Immagine Windows personalizzata, senza licenza dichiarata | Non fatturata |
+
+- Gli altri dischi collegati alla VM non incidono sulla sua licenza.
+- Sostituire il disco di sistema di una VM arrestata può cambiarne la licenza, quindi la fatturazione, all'avvio successivo.
+- La licenza di un disco si sceglie alla creazione: vedere [Licenza Windows di un disco](../storage/disks/concepts.md#licenza-windows).
+
+Nell'API, il campo `windowsLicense` di un'istanza indica la sua licenza: `hikube`, `byol` (la propria licenza, o nessuna dichiarata), oppure vuoto se la VM non usa Windows.
+
+---
+
 ## Quote
 
 Ogni progetto dispone di quote **CPU**, **Memory** e **Storage**. La procedura guidata mostra il consumo attuale, l'aggiunta prevista e il totale; il pulsante **Next** resta disattivato finché la nuova VM supera una quota. Lo stesso controllo si applica al pulsante **Save** durante una modifica.
 
-La procedura guidata mostra anche una stima del costo della VM: tipo di istanza, nuovi dischi, GPU, licenza Windows se applicabile e IP pubblico.
+La procedura guidata mostra anche una stima del costo della VM: tipo di istanza, nuovi dischi, GPU, licenza Windows per un'immagine del catalogo e IP pubblico. Per una VM creata su un disco Windows esistente con Hikube licence, aggiunga la licenza a questa stima.
 
 ---
 

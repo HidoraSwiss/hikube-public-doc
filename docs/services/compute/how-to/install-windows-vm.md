@@ -23,7 +23,7 @@ Ouvrez **Infrastructure** > **Instances VM** et cliquez sur **Créer une Instanc
 À l'étape **Configuration**, choisissez au moins **Universel (U)** > **XLARGE** (4 vCPU, 16 Go). Cliquez sur **Suivant**.
 
 :::note Licence Windows
-La licence Windows est facturée en fonction du nombre de vCPU. Elle est incluse dans le coût estimé affiché en haut de l'assistant.
+La licence Windows est facturée en fonction du nombre de vCPU (voir [Licence Windows](../concepts.md#licence-windows)). Elle est incluse dans le coût estimé affiché en haut de l'assistant.
 :::
 
 ### 3. Choisir l'image et le disque système

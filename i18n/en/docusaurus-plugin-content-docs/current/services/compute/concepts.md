@@ -144,11 +144,30 @@ After you save a change of instance type, disks or GPUs, the console shows **Res
 
 ---
 
+## Windows license
+
+The license of a Windows VM is that of its **system disk**. It decides what is billed:
+
+| System disk | Windows license |
+|-------------|-----------------|
+| Windows image of the catalog, or a copy of such a disk | Billed per vCPU of the VM |
+| Custom Windows image, declared **Hikube licence** | Billed per vCPU of the VM |
+| Custom Windows image, declared **Your own licence** | Not billed |
+| Custom Windows image, no license declared | Not billed |
+
+- The other disks attached to the VM do not affect its license.
+- Replacing the system disk of a stopped VM may change its license, and therefore its billing, at the next start.
+- The license of a disk is chosen when it is created: see [Windows license of a disk](../storage/disks/concepts.md#windows-license).
+
+In the API, the `windowsLicense` field of an instance gives its license: `hikube`, `byol` (your own license, or none declared), or empty when the VM does not run Windows.
+
+---
+
 ## Quotas
 
 Each project has **CPU**, **Memory** and **Storage** quotas. The wizard shows the current usage, the planned addition and the total; the **Next** button stays disabled as long as the new VM exceeds a quota. The same check applies to the **Save** button when editing.
 
-The wizard also shows an estimate of the VM cost: instance type, new disks, GPUs, Windows license if applicable, and public IP.
+The wizard also shows an estimate of the VM cost: instance type, new disks, GPUs, Windows license for a catalog image, and public IP. For a VM created on an existing Windows disk under the Hikube licence, add the license to this estimate.
 
 ---
 

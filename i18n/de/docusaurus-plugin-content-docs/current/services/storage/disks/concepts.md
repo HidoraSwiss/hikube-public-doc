@@ -114,8 +114,10 @@ Eine Windows-System-Disk hat eine Lizenz, die bei der Erstellung gewählt wird:
 Die Seite der Disk zeigt **System** und **Windows licence** an. Diese Wahl lässt sich in der Konsole nicht ändern: [Wenden Sie sich dafür an den Support](mailto:support@hidora.io).
 
 :::note Importierte Disks
-Für eine Disk aus einem eigenen Image wird die Hikube-Lizenz noch nicht abgerechnet. Das geschieht ab einer kommenden Version, die in den [Versionshinweisen](/blog) angekündigt wird. Eine Disk, die vor der Einführung dieser Auswahl importiert wurde, erscheint mit **Hikube licence**, ohne dafür abgerechnet zu werden.
+Eine Disk, die vor der Einführung dieser Auswahl importiert wurde, erscheint mit **Hikube licence**. Sie wird aber nicht abgerechnet, solange niemand sie angegeben hat. Um sie anzugeben, [wenden Sie sich an den Support](mailto:support@hidora.io).
 :::
+
+Die Lizenz der System-Disk ist auch die der VM: siehe [Windows-Lizenz einer VM](../../compute/concepts.md#windows-lizenz).
 
 ---
 

@@ -23,7 +23,7 @@ Die Hikube-Konsole bietet sofort einsatzbereite **Windows Server**-Images. Diese
 Wählen Sie im Schritt **Configuration** mindestens **Universal (U)** > **XLarge** (4 vCPU, 16 GB). Klicken Sie auf **Next**.
 
 :::note Windows-Lizenz
-Die Windows-Lizenz wird nach der Anzahl der vCPU abgerechnet. Sie ist in den geschätzten Kosten enthalten, die oben im Assistenten angezeigt werden.
+Die Windows-Lizenz wird nach der Anzahl der vCPU abgerechnet (siehe [Windows-Lizenz](../concepts.md#windows-lizenz)). Sie ist in den geschätzten Kosten enthalten, die oben im Assistenten angezeigt werden.
 :::
 
 ### 3. Image und System-Disk wählen

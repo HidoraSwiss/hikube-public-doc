@@ -23,7 +23,7 @@ Open **Infrastructure** > **VM Instances** and click **Create an Instance**. At 
 At the **Configuration** step, choose at least **Universal (U)** > **XLARGE** (4 vCPU, 16 GB). Click **Next**.
 
 :::note Windows license
-The Windows license is billed according to the number of vCPUs. It is included in the estimated cost shown at the top of the wizard.
+The Windows license is billed according to the number of vCPUs (see [Windows license](../concepts.md#windows-license)). It is included in the estimated cost shown at the top of the wizard.
 :::
 
 ### 3. Choose the image and the system disk
