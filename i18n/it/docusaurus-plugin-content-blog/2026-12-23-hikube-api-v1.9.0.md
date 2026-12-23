@@ -10,7 +10,7 @@ Questa versione permette di dichiarare la licenza Windows di un disco, di cifrar
 
 ## Aggiunto
 
-- **Dischi** — `POST /disk/v1alpha1/projects/{projectId}/disks` accetta `windowsLicense` per un disco creato da un'immagine Windows personalizzata: `hikube` per la licenza fornita da Hikube, `byol` se possedete una vostra licenza. Un'immagine Windows del catalogo è sempre `hikube`. Una copia mantiene la licenza della sua sorgente. Nuovo codice di errore: 30110 (valore sconosciuto, disco non Windows, o `byol` su un'immagine del catalogo).
+- **Dischi** — `POST /disk/v1alpha1/projects/{projectId}/disks` accetta `windowsLicense` per un disco creato da un'immagine Windows personalizzata: `hikube` per la licenza fornita da Hikube, `byol` se possiede una propria licenza. Un'immagine Windows del catalogo è sempre `hikube`. Una copia mantiene la licenza della sua sorgente. Nuovo codice di errore: 30110 (valore sconosciuto, disco non Windows, o `byol` su un'immagine del catalogo).
 
 - **Dischi** — Le risposte contengono `os` (`linux`, `windows`, o vuoto per un disco dati) e `windowsLicense`. Un disco Windows la cui licenza non è mai stata dichiarata risulta `hikube`; questo non cambia nulla nella sua fatturazione.
 
@@ -34,7 +34,7 @@ Questa versione permette di dichiarare la licenza Windows di un disco, di cifrar
 
 ## Deprecato
 
-- **Dischi** — Creare un disco da un'immagine Windows personalizzata senza `windowsLicense` è ancora accettato per ora, e sarà rifiutato in una prossima versione. Inviate fin d'ora `hikube` o `byol`.
+- **Dischi** — Creare un disco da un'immagine Windows personalizzata senza `windowsLicense` è ancora accettato per ora, e sarà rifiutato in una prossima versione. Invii fin d'ora `hikube` o `byol`.
 
 :::warning Modifiche in arrivo per le istanze Windows
 In una prossima versione, la licenza di un'istanza seguirà quella del suo disco di sistema:
@@ -45,5 +45,5 @@ In una prossima versione, la licenza di un'istanza seguirà quella del suo disco
 - le istanze Windows importate riceveranno un TPM e variabili UEFI persistenti, come quelle del catalogo;
 - un tipo di istanza troppo piccolo per Windows sarà rifiutato in aggiornamento.
 
-Se usate una vostra licenza, dichiarate `byol` alla creazione dei vostri dischi.
+Se usa una propria licenza, dichiari `byol` alla creazione dei suoi dischi.
 :::
