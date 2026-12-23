@@ -152,6 +152,8 @@ Die Lizenz einer Windows-VM ist die ihrer **System-Disk**. Sie bestimmt, was abg
 - Der Austausch der System-Disk einer gestoppten VM kann beim nächsten Start ihre Lizenz und damit ihre Abrechnung ändern.
 - Die Lizenz einer Disk wird bei der Erstellung gewählt: siehe [Windows-Lizenz einer Disk](../storage/disks/concepts.md#windows-lizenz).
 
+In der Konsole zeigt die Seite der VM ihre Lizenz an: **Hikube licence**, **Your own licence** oder **Not billed**, wenn die Lizenz dieses Windows nicht bestätigt werden konnte.
+
 In der API gibt das Feld `windowsLicense` einer Instanz ihre Lizenz an: `hikube`, `byol` (Ihre eigene Lizenz oder keine angegeben) oder leer, wenn die VM nicht unter Windows läuft.
 
 ---
@@ -160,7 +162,7 @@ In der API gibt das Feld `windowsLicense` einer Instanz ihre Lizenz an: `hikube`
 
 Jedes Projekt verfügt über Quotas für **CPU**, **Memory** und **Storage**. Der Assistent zeigt den aktuellen Verbrauch, den geplanten Zuwachs und die Summe an; die Schaltfläche **Next** bleibt deaktiviert, solange die neue VM ein Quota überschreitet. Dieselbe Prüfung gilt für die Schaltfläche **Save** beim Bearbeiten.
 
-Der Assistent zeigt außerdem eine Kostenschätzung für die VM an: Instanztyp, neue Disks, GPUs, Windows-Lizenz bei einem Image aus dem Katalog und öffentliche IP. Rechnen Sie für eine VM auf einer vorhandenen Windows-Disk unter Hikube licence die Lizenz zu dieser Schätzung hinzu.
+Der Assistent zeigt außerdem eine Kostenschätzung für die VM an: Instanztyp, neue Disks, GPUs, Windows-Lizenz und öffentliche IP. Bei einer VM auf einer vorhandenen Disk ist die Windows-Lizenz dieser Disk enthalten; kann die Konsole sie nicht bestätigen, rechnet sie sie nicht ein und weist darauf hin.
 
 ---
 

@@ -159,6 +159,8 @@ The license of a Windows VM is that of its **system disk**. It decides what is b
 - Replacing the system disk of a stopped VM may change its license, and therefore its billing, at the next start.
 - The license of a disk is chosen when it is created: see [Windows license of a disk](../storage/disks/concepts.md#windows-license).
 
+In the console, the page of the VM shows its license: **Hikube licence**, **Your own licence**, or **Not billed** when the license of this Windows could not be confirmed.
+
 In the API, the `windowsLicense` field of an instance gives its license: `hikube`, `byol` (your own license, or none declared), or empty when the VM does not run Windows.
 
 ---
@@ -167,7 +169,7 @@ In the API, the `windowsLicense` field of an instance gives its license: `hikube
 
 Each project has **CPU**, **Memory** and **Storage** quotas. The wizard shows the current usage, the planned addition and the total; the **Next** button stays disabled as long as the new VM exceeds a quota. The same check applies to the **Save** button when editing.
 
-The wizard also shows an estimate of the VM cost: instance type, new disks, GPUs, Windows license for a catalog image, and public IP. For a VM created on an existing Windows disk under the Hikube licence, add the license to this estimate.
+The wizard also shows an estimate of the VM cost: instance type, new disks, GPUs, Windows license, and public IP. For a VM created on an existing disk, the Windows license of that disk is included; if the console cannot confirm it, it leaves it out of the amount and says so.
 
 ---
 
