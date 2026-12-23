@@ -93,7 +93,7 @@ $au = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU"
 Set-ItemProperty -Path $au -Name NoAutoUpdate -Value 1
 ```
 
-Um das Zeitfenster zu ändern, passen Sie an derselben Stelle `ScheduledInstallDay` (0: täglich, 1: Sonntag, … 7: Samstag) und `ScheduledInstallTime` (Stunde, 0 bis 23) an. VMs, die vor der Verfügbarkeit dieser Images erstellt wurden, ändern sich nicht.
+Um das Zeitfenster zu ändern, passen Sie an derselben Stelle `ScheduledInstallDay` (0: täglich, 1: Sonntag, … 7: Samstag) und `ScheduledInstallTime` (Stunde, 0 bis 23) an.
 :::
 
 :::note Installation von Ihrem eigenen ISO

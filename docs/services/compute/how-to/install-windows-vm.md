@@ -93,7 +93,7 @@ $au = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU"
 Set-ItemProperty -Path $au -Name NoAutoUpdate -Value 1
 ```
 
-Pour changer de créneau, modifiez au même endroit `ScheduledInstallDay` (0 : tous les jours, 1 : dimanche, … 7 : samedi) et `ScheduledInstallTime` (heure, de 0 à 23). Les VM créées avant l'arrivée de ces images ne changent pas.
+Pour changer de créneau, modifiez au même endroit `ScheduledInstallDay` (0 : tous les jours, 1 : dimanche, … 7 : samedi) et `ScheduledInstallTime` (heure, de 0 à 23).
 :::
 
 :::note Installation depuis votre propre ISO

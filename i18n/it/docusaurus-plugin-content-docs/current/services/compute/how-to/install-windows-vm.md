@@ -93,7 +93,7 @@ $au = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU"
 Set-ItemProperty -Path $au -Name NoAutoUpdate -Value 1
 ```
 
-Per cambiare fascia oraria, modifichi nello stesso punto `ScheduledInstallDay` (0: ogni giorno, 1: domenica, … 7: sabato) e `ScheduledInstallTime` (ora, da 0 a 23). Le VM create prima della disponibilità di queste immagini non cambiano.
+Per cambiare fascia oraria, modifichi nello stesso punto `ScheduledInstallDay` (0: ogni giorno, 1: domenica, … 7: sabato) e `ScheduledInstallTime` (ora, da 0 a 23).
 :::
 
 :::note Installazione dalla propria ISO
