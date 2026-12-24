@@ -174,6 +174,7 @@ Quelques codes métier utiles :
 | `70210`, `80206`, `110208`, `120208`, `140207`, `150206` | 400 | Le chiffrement au repos se choisit à la création : `encrypted` ne peut pas être envoyé dans une mise à jour |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Passage d'une instance unique à un cluster répliqué (ou l'inverse) impossible après la création |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Redémarrage d'une base encore en cours de création : rien à redémarrer, réessayez une fois le cluster prêt |
+| `80207`, `110209`, `120209`, `140208`, `150207` | 400 | Le quota de CPU ou de mémoire du projet ne suffit pas pour créer le cluster : le message indique de combien l'augmenter, et `details` donne les quantités manquantes |
 | `110206`, `140206` | 400 | Rotation du mot de passe d'un utilisateur pas encore disponible : le mot de passe actuel reste valide |
 | `110207` | 400 | Cluster tout juste créé : réessayez la création de l'utilisateur dans quelques secondes |
 | `160003` / `160012` | 409 | Le VPC / le sous-réseau est encore utilisé par des VM, listées dans `details` |

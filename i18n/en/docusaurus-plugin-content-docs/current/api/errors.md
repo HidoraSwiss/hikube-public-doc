@@ -174,6 +174,7 @@ A few useful business codes:
 | `70210`, `80206`, `110208`, `120208`, `140207`, `150206` | 400 | Encryption at rest is set at creation: `encrypted` cannot be sent in an update |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Switching from a single instance to a replicated cluster (or the reverse) is not possible after creation |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Restart of a database still being created: nothing to restart, retry once the cluster is ready |
+| `80207`, `110209`, `120209`, `140208`, `150207` | 400 | The project's CPU or memory quota is not enough to create the cluster: the message says how much to raise it by, and `details` gives the missing amounts |
 | `110206`, `140206` | 400 | User password rotation not available yet: the current password stays valid |
 | `110207` | 400 | Cluster just created: retry the user creation in a few seconds |
 | `160003` / `160012` | 409 | The VPC / the subnet is still used by VMs, listed in `details` |
