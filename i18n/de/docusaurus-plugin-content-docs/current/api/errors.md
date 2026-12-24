@@ -174,6 +174,7 @@ Einige nützliche fachliche Codes:
 | `70210`, `80206`, `110208`, `120208`, `140207`, `150206` | 400 | Die Verschlüsselung im Ruhezustand wird bei der Erstellung gewählt: `encrypted` darf nicht in einer Aktualisierung gesendet werden |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Wechsel von einer einzelnen Instanz zu einem replizierten Cluster (oder umgekehrt) nach der Erstellung nicht möglich |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Neustart einer Datenbank, die noch erstellt wird: Es gibt nichts neu zu starten, versuchen Sie es erneut, sobald der Cluster bereit ist |
+| `80207`, `110209`, `120209`, `140208`, `150207` | 400 | Das CPU- oder Arbeitsspeicherkontingent des Projekts reicht nicht aus, um den Cluster zu erstellen: Die Meldung gibt an, um wie viel es zu erhöhen ist, und `details` nennt die fehlenden Mengen |
 | `110206`, `140206` | 400 | Rotation des Benutzerpassworts noch nicht verfügbar: Das aktuelle Passwort bleibt gültig |
 | `110207` | 400 | Cluster gerade erst erstellt: Versuchen Sie die Erstellung des Benutzers in einigen Sekunden erneut |
 | `160003` / `160012` | 409 | Das VPC / das Subnetz wird noch von VMs verwendet, die in `details` aufgeführt sind |

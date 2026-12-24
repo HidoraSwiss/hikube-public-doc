@@ -174,6 +174,7 @@ Alcuni codici di business utili:
 | `70210`, `80206`, `110208`, `120208`, `140207`, `150206` | 400 | La cifratura a riposo si sceglie alla creazione: `encrypted` non può essere inviato in un aggiornamento |
 | `80201`, `110201`, `120201`, `140201`, `150201` | 400 | Passaggio da un'istanza singola a un cluster replicato (o viceversa) impossibile dopo la creazione |
 | `80205`, `110205`, `120205`, `140205`, `150205` | 400 | Riavvio di un database ancora in fase di creazione: nulla da riavviare, riprovi quando il cluster è pronto |
+| `80207`, `110209`, `120209`, `140208`, `150207` | 400 | La quota di CPU o di memoria del progetto non basta per creare il cluster: il messaggio indica di quanto aumentarla, e `details` riporta le quantità mancanti |
 | `110206`, `140206` | 400 | Rotazione della password di un utente non ancora disponibile: la password attuale resta valida |
 | `110207` | 400 | Cluster appena creato: riprovi la creazione dell'utente tra qualche secondo |
 | `160003` / `160012` | 409 | Il VPC / la sottorete è ancora utilizzato da VM, elencate in `details` |
